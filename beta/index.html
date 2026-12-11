@@ -169,6 +169,8 @@ body.quiet .rec span{display:none}
 body.quiet .rec.off{display:none}
 .flash{position:absolute;inset:0;z-index:4;border-radius:28px;overflow:hidden;opacity:0;transition:opacity .4s;pointer-events:none}
 .flash.on{opacity:1;pointer-events:auto}
+/* tap guard: the page-end buttons ignore taps for a moment so a stray double tap cannot skip the sentence */
+.bar.wait{opacity:.5}
 .flash img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* portrait */
@@ -1307,6 +1309,11 @@ function stars(){
 function reward(){ chime(); stars(); }
 
 /* ---------- flow ---------- */
+/* Tap guard. A second tap that lands right after a screen change is a stray double tap, not a judgement:
+   nobody can hear a unit in 350 ms or a whole sentence in 900 ms (seen in the 2026-11-15 log: sentence marked after 222 ms). */
+const STEP_GUARD_MS=350, END_GUARD_MS=900;
+function tooSoon(ms){ const d=now()-S.t0; if(d>=ms) return false; log("tap_ignored",{ms_on_step:d}); return true; }
+function guardEnd(){ const b=$("barEnd"); b.classList.add("wait"); clearTimeout(guardEnd.t); guardEnd.t=setTimeout(()=>b.classList.remove("wait"), END_GUARD_MS); }
 function startStep(){ S.misses=0; S.t0=now(); banner(null); hideTip(); paint(); log("step_shown"); }
 function wordDone(){ PROG.words++; PROG.seen[wordKey(curWord()[0])]=1; saveProg();
   const isReveal = S.wi===curPage().reveal;
@@ -1318,7 +1325,7 @@ function wordDone(){ PROG.words++; PROG.seen[wordKey(curWord()[0])]=1; saveProg(
 }
 function countReads(units){ units.forEach(u=>cueItems(u).forEach(it=>{ if(it.type==="letter") reads[it.letter]=(reads[it.letter]||0)+1; })); store.set("ori.t3.letterReads",reads); }
 function onOk(){
-  if(!S || $("flash").classList.contains("on")) return; PROG.stars++; saveProg();
+  if(!S || $("flash").classList.contains("on") || tooSoon(STEP_GUARD_MS)) return; PROG.stars++; saveProg();
   S.stats.correct++; log("mark",{outcome:"correct", ms_on_step:now()-S.t0}); reward();
   const w=curWord();
   if(S.phase==="units") countReads([w[1][S.ui]]);
@@ -1329,18 +1336,18 @@ function onOk(){
   wordDone();
 }
 function onAgain(){
-  if(!S || $("flash").classList.contains("on")) return;
+  if(!S || $("flash").classList.contains("on") || tooSoon(STEP_GUARD_MS)) return;
   S.misses++; S.stats.again++; log("mark",{outcome:"again", ms_on_step:now()-S.t0, try:S.misses});
   if(S.wordFirst && S.phase==="blend" && curWord()[1].length>1){ S.wordFirst=false; S.phase="units"; S.ui=0; log("drop_to_units"); return startStep(); }
   if(S.misses >= +settings.modelAfter){ const shown = S.phase==="blend" ? strip(curWord()[0]) : strip(curWord()[1][S.ui]); banner(shown); S.stats.models++; log("model_shown"); }
 }
-function onWhole(){ if(!S || $("flash").classList.contains("on")) return; PROG.stars++; saveProg(); S.stats.correct++; log("mark",{outcome:"whole_word_correct", ms_on_step:now()-S.t0}); reward(); countReads(curWord()[1]); wordDone(); }
+function onWhole(){ if(!S || $("flash").classList.contains("on") || tooSoon(STEP_GUARD_MS)) return; PROG.stars++; saveProg(); S.stats.correct++; log("mark",{outcome:"whole_word_correct", ms_on_step:now()-S.t0}); reward(); countReads(curWord()[1]); wordDone(); }
 function nextWord(){
   if(S.wi < curPage().words.length-1){ S.wi++; S.ui=0; S.phase = settings.mode==="word" ? "blend" : "units"; S.wordFirst = settings.mode==="word"; return startStep(); }
   pageEnd();
 }
 function pageEnd(){
-  $("main").classList.add("pe"); S.phase="pageEnd"; S.misses=0; S.t0=now(); log("page_end_shown"); banner(null);
+  $("main").classList.add("pe"); S.phase="pageEnd"; S.misses=0; S.t0=now(); guardEnd(); log("page_end_shown"); banner(null);
   const p=curPage();
   $("ptop").innerHTML="";
   $("stageEl").innerHTML = `<div class="sentence-lbl">עַכְשָׁו כָּל הַמִּשְׁפָּט</div><div class="sentence">${p.words.map(w=>w[0]).join(" ")}</div>`;
@@ -1758,8 +1765,8 @@ $("quietBtn").onclick=()=>{ quietOverride = !isQuiet(); log("quiet_mode",{on:qui
 $("markBtn").onclick=()=>{ log("parent_marker"); const b=$("markBtn"); b.style.color="var(--amber)"; setTimeout(()=>b.style.color="",500); };
 $("stageEl").addEventListener("click",e=>{ const q=e.target.closest("[data-cue]"); if(q) return tapCue(q); const c=e.target.closest("[data-open]"); if(!c) return; const L=c.dataset.open; c.outerHTML=`<div class="card${SOUNDS[L]?" has-snd":""}" data-cue="${L}">${cueInner(L, cueChoice(L))}</div>`; log("cue_opened",{letter:L}); log("hint_shown",{letter:L, why:"tap"}); });
 $("bOk").onclick=onOk; $("bAgain").onclick=onAgain; $("bWhole").onclick=onWhole;
-$("bSentAgain").onclick=()=>{ S.misses++; log("mark",{outcome:"sentence_again", ms_on_step:now()-S.t0}); };
-$("bNext").onclick=()=>{ log("mark",{outcome:"sentence_correct", ms_on_step:now()-S.t0}); reward(); const first=!bookDone()[S.page+1]; bookDone()[S.page+1]=true; saveProg();
+$("bSentAgain").onclick=()=>{ if(tooSoon(END_GUARD_MS)) return; S.misses++; log("mark",{outcome:"sentence_again", ms_on_step:now()-S.t0}); };
+$("bNext").onclick=()=>{ if(tooSoon(END_GUARD_MS)) return; log("mark",{outcome:"sentence_correct", ms_on_step:now()-S.t0}); reward(); const first=!bookDone()[S.page+1]; bookDone()[S.page+1]=true; saveProg();
   const pi=pageItem(curPage()); if(pi){ log("item_collected",{item:pi.id, count:pi.n, first}); itemToast(pi); } gotoPage(S.page+1); };
 $("startRec").onclick=()=>{ goFs(); begin(true); };
 $("startNoRec").onclick=()=>{ goFs(); begin(false); };
