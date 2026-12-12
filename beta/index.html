@@ -959,6 +959,63 @@ const PAGES_ZOO = [
   {reveal:3, words:[W("גַּן",["גַּן"]),W("הַחַיּוֹת",["הַ","חַ","יּוֹת"]),W("שֶׁל",["שֶׁל"]),ORI],
      me:{reveal:2, words:[W("גַּן",["גַּן"]),W("הַחַיּוֹת",["הַ","חַ","יּוֹת"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}}
 ];
+/* episodes 19-21 (2026-12-12, Eran asked for: a Hanukkah story, a ghast, piglins).
+   Kept at the level of 13-18: short pages, at most one mid-word closed syllable per page in the name version
+   (לַיְלָה, יָצְאוּ, דִּמְעָה, פִּיגְלִין, קַסְדַּת, בַּיְתָה), lots of repeated patterns (בָּנָה, לָקַח, פִּתְאוֹם בָּא, יָרָה, הִכָּה אֶת,
+   מָצָא, נָתַן לוֹ, ... חָבֵר שֶׁל אוֹרִי, בָּאוּ הַבַּיְתָה). No soft כ/ך, no sin, no ף.
+   Kids' words: גָּאסְט, פִּיגְלִין, סְבִיבוֹן, לְבִיבוֹת. */
+/* episode 19: Hanukkah on the island. Something to learn: one more candle every night until eight; the sevivon's letters נ ג ה פ = נֵס גָּדוֹל הָיָה פֹּה.
+   The potato and the furnace from episode 16 make the latkes. */
+const PAGES_HANUKKAH = [
+  {reveal:1, words:[W("הַיּוֹם",["הַ","יּוֹם"]),W("חֲנֻכָּה!",["חֲ","נֻ","כָּה"])]},
+  {reveal:2, item:"menorah", words:[ORI,W("בָּנָה",["בָּ","נָה"]),W("חֲנֻכִּיָּה.",["חֲ","נֻ","כִּ","יָּה"])],
+     me:{reveal:1, words:[W("בָּנִיתִי",["בָּ","נִי","תִי"]),W("חֲנֻכִּיָּה.",["חֲ","נֻ","כִּ","יָּה"])]}},
+  {reveal:2, words:[W("בַּחֲנֻכִּיָּה",["בַּ","חֲ","נֻ","כִּ","יָּה"]),W("יֵשׁ",["יֵשׁ"]),W("נֵרוֹת.",["נֵ","רוֹת"])]},
+  {reveal:2, words:[ORI,W("לָקַח",["לָ","קַח"]),W("מַצִּית.",["מַ","צִּית"])],
+     me:{reveal:1, words:[W("לָקַחְתִּי",["לָ","קַחְ","תִּי"]),W("מַצִּית.",["מַ","צִּית"])]}},
+  {reveal:2, words:[W("נֵר",["נֵר"]),W("אֶחָד",["אֶ","חָד"]),W("דּוֹלֵק!",["דּוֹ","לֵק"])]},
+  {reveal:3, words:[W("עוֹד",["עוֹד"]),W("לַיְלָה,",["לַיְ","לָה"]),W("עוֹד",["עוֹד"]),W("נֵר.",["נֵר"])]},
+  {reveal:2, words:[W("שְׁמוֹנָה",["שְׁ","מוֹ","נָה"]),W("נֵרוֹת",["נֵ","רוֹת"]),W("דּוֹלְקִים!",["דּוֹלְ","קִים"])]},
+  {reveal:2, item:["latke",4], words:[W("מֵהַתַּנּוּר",["מֵ","הַ","תַּ","נּוּר"]),W("יָצְאוּ",["יָצְ","אוּ"]),W("לְבִיבוֹת!",["לְ","בִי","בוֹת"])]},
+  {reveal:2, item:"sevivon", words:[W("לְאוֹרִי",["לְ","אוֹ","רִי"]),W("יֵשׁ",["יֵשׁ"]),W("סְבִיבוֹן!",["סְ","בִי","בוֹן"])],
+     me:{reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("לִי",["לִי"]),W("סְבִיבוֹן!",["סְ","בִי","בוֹן"])]}},
+  {reveal:0, words:[W("נֵס",["נֵס"]),W("גָּדוֹל",["גָּ","דוֹל"]),W("הָיָה",["הָ","יָה"]),W("פֹּה!",["פֹּה"])]}
+];
+/* episode 20: back in the fire world, a ghast. Something to learn: hit the ghast's fireball back with the sword and it flies back to the ghast. */
+const PAGES_GHAST = [
+  {reveal:2, words:[W("שׁוּב",["שׁוּב"]),W("עוֹלַם",["עוֹ","לַם"]),W("הָאֵשׁ!",["הָ","אֵשׁ"])]},
+  {reveal:2, words:[W("פִּתְאוֹם",["פִּתְ","אוֹם"]),W("בָּא",["בָּא"]),W("גָּאסְט!",["גָּאסְט"])]},
+  {reveal:2, words:[W("הַגָּאסְט",["הַ","גָּאסְט"]),W("גָּדוֹל",["גָּ","דוֹל"]),W("וְלָבָן.",["וְ","לָ","בָן"])]},
+  {reveal:2, words:[W("הַגָּאסְט",["הַ","גָּאסְט"]),W("פָּתַח",["פָּ","תַח"]),W("פֶּה!",["פֶּה"])]},
+  {reveal:2, words:[W("הוּא",["הוּא"]),W("יָרָה",["יָ","רָה"]),W("כַּדּוּר",["כַּ","דּוּר"]),W("אֵשׁ!",["אֵשׁ"])]},
+  {reveal:3, words:[ORI,W("הִכָּה",["הִ","כָּה"]),W("אֶת",["אֶת"]),W("הַכַּדּוּר!",["הַ","כַּ","דּוּר"])],
+     me:{reveal:2, words:[W("הִכֵּיתִי",["הִ","כֵּי","תִי"]),W("אֶת",["אֶת"]),W("הַכַּדּוּר!",["הַ","כַּ","דּוּר"])]}},
+  {reveal:2, words:[W("הַכַּדּוּר",["הַ","כַּ","דּוּר"]),W("חָזַר",["חָ","זַר"]),W("לַגָּאסְט!",["לַ","גָּאסְט"])]},
+  {reveal:2, words:[W("בּוּם!",["בּוּם"]),W("הַגָּאסְט",["הַ","גָּאסְט"]),W("נָפַל.",["נָ","פַל"])]},
+  {reveal:2, item:"tear", words:[ORI,W("מָצָא",["מָ","צָא"]),W("דִּמְעָה.",["דִּמְ","עָה"])],
+     me:{reveal:1, words:[W("מָצָאתִי",["מָ","צָא","תִי"]),W("דִּמְעָה.",["דִּמְ","עָה"])]}},
+  {reveal:2, words:[ORI,W("לֹא",["לֹא"]),W("פָּחַד!",["פָּ","חַד"])],
+     me:{reveal:1, words:[W("לֹא",["לֹא"]),W("פָּחַדְתִּי!",["פָּ","חַדְ","תִּי"])]}}
+];
+/* episode 21: piglins, still in the fire world. Something to learn: piglins get angry unless you wear gold; they love gold and trade for it. */
+const PAGES_PIGLIN = [
+  {reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("פִּיגְלִין!",["פִּיגְ","לִין"])]},
+  {reveal:1, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("כּוֹעֵס!",["כּוֹ","עֵס"])]},
+  {reveal:2, words:[W("לְאוֹרִי",["לְ","אוֹ","רִי"]),W("יֵשׁ",["יֵשׁ"]),W("זָהָב.",["זָ","הָב"])],
+     me:{reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("לִי",["לִי"]),W("זָהָב.",["זָ","הָב"])]}},
+  {reveal:3, item:"ghelmet", words:[ORI,W("חָבַשׁ",["חָ","בַשׁ"]),W("קַסְדַּת",["קַסְ","דַּת"]),W("זָהָב.",["זָ","הָב"])],
+     me:{reveal:2, words:[W("חָבַשְׁתִּי",["חָ","בַשְׁ","תִּי"]),W("קַסְדַּת",["קַסְ","דַּת"]),W("זָהָב.",["זָ","הָב"])]}},
+  {reveal:2, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("לֹא",["לֹא"]),W("כּוֹעֵס!",["כּוֹ","עֵס"])]},
+  {reveal:2, words:[W("פִּיגְלִין",["פִּיגְ","לִין"]),W("אוֹהֵב",["אוֹ","הֵב"]),W("זָהָב!",["זָ","הָב"])]},
+  {reveal:3, words:[ORI,W("נָתַן",["נָ","תַן"]),W("לוֹ",["לוֹ"]),W("זָהָב.",["זָ","הָב"])],
+     me:{reveal:2, words:[W("נָתַתִּי",["נָ","תַ","תִּי"]),W("לוֹ",["לוֹ"]),W("זָהָב.",["זָ","הָב"])]}},
+  {reveal:3, item:"potion", words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("נָתַן",["נָ","תַן"]),W("לְאוֹרִי",["לְ","אוֹ","רִי"]),W("שִׁקּוּי!",["שִׁ","קּוּי"])],
+     me:{reveal:3, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("נָתַן",["נָ","תַן"]),W("לִי",["לִי"]),W("שִׁקּוּי!",["שִׁ","קּוּי"])]}},
+  {reveal:2, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("חָבֵר",["חָ","בֵר"]),W("שֶׁל",["שֶׁל"]),ORI],
+     me:{reveal:1, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("חָבֵר",["חָ","בֵר"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}},
+  {reveal:3, words:[ORI,W("וְצָ׳ארְלִי",["וְ","צָ׳ארְ","לִי"]),W("בָּאוּ",["בָּ","אוּ"]),W("הַבַּיְתָה.",["הַ","בַּיְ","תָה"])],
+     me:{reveal:3, words:[W("צָ׳ארְלִי",["צָ׳ארְ","לִי"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("בָּאנוּ",["בָּא","נוּ"]),W("הַבַּיְתָה.",["הַ","בַּיְ","תָה"])]}}
+];
 /* collectible items: one slot each in the room; a page that gives an item says item:"id" or item:["id",count].
    future:true = waits for a later episode (shown as a silhouette, so there is something to look forward to). */
 const ITEMS = [
@@ -972,6 +1029,7 @@ const ITEMS = [
   {id:"firerod", name:"בְּלֵיז רוֹד"}, {id:"flower", name:"פֶּרַח"}, {id:"honey", name:"דְּבַשׁ"}, {id:"turtle", name:"צָב"}, {id:"tmap", name:"מַפַּת אוֹצָר"},
   {id:"gold", name:"זָהָב"}, {id:"compass", name:"מַצְפֵּן"}, {id:"snowball", name:"כַּדּוּר שֶׁלֶג"}, {id:"fox", name:"שׁוּעָל"}, {id:"ice", name:"קֶרַח"}, {id:"carrot", name:"גֶּזֶר"}, {id:"horse", name:"סוּס"},
   {id:"furnace", name:"תַּנּוּר"}, {id:"fish", name:"דָּג"}, {id:"potato", name:"תַּפּוּד"}, {id:"recipe", name:"מַתְכּוֹן"}, {id:"bamboo", name:"בַּמְבּוּק"}, {id:"sign", name:"שֶׁלֶט"},
+  {id:"menorah", name:"חֲנֻכִּיָּה"}, {id:"latke", name:"לְבִיבָה"}, {id:"sevivon", name:"סְבִיבוֹן"}, {id:"tear", name:"דִּמְעַת גָּאסְט"}, {id:"ghelmet", name:"קַסְדַּת זָהָב"}, {id:"potion", name:"שִׁקּוּי"},
   {id:"eye", name:"עַיִן", future:true}, {id:"egg", name:"בֵּיצַת דְּרָקוֹן", future:true}
 ];
 const ITEM = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
@@ -994,7 +1052,10 @@ const STORIES = [
   {id:"horse", title:"פֶּרֶק 15: הַסּוּס", short:"הַסּוּס", art:"art/s15/", day:[], cover:8, pages:PAGES_HORSE},
   {id:"cook", title:"פֶּרֶק 16: הַתַּנּוּר", short:"הַתַּנּוּר", art:"art/s16/", day:[], cover:7, pages:PAGES_COOK},
   {id:"mobs", title:"פֶּרֶק 17: הַקְּרִיפֶּר", short:"הַקְּרִיפֶּר", art:"art/s17/", day:[], cover:7, pages:PAGES_MOBS},
-  {id:"zoo", title:"פֶּרֶק 18: גַּן הַחַיּוֹת", short:"גַּן הַחַיּוֹת", art:"art/s18/", day:[], cover:10, pages:PAGES_ZOO}
+  {id:"zoo", title:"פֶּרֶק 18: גַּן הַחַיּוֹת", short:"גַּן הַחַיּוֹת", art:"art/s18/", day:[], cover:10, pages:PAGES_ZOO},
+  {id:"hanukkah", title:"פֶּרֶק 19: חֲנֻכָּה", short:"חֲנֻכָּה", art:"art/s19/", day:[], cover:7, pages:PAGES_HANUKKAH},
+  {id:"ghast", title:"פֶּרֶק 20: הַגָּאסְט", short:"הַגָּאסְט", art:"art/s20/", day:[], cover:6, pages:PAGES_GHAST},
+  {id:"piglin", title:"פֶּרֶק 21: הַפִּיגְלִין", short:"הַפִּיגְלִין", art:"art/s21/", day:[], cover:8, pages:PAGES_PIGLIN}
 ];
 /* Ori's name in the story (Eran, 2026-11-18): pages written with the name may carry `me` (first person, no name).
    Parent panel → "השם של אורי בסיפור" switches them; the default is with the name. */
