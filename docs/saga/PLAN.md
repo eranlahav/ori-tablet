@@ -61,3 +61,14 @@ Same rules as 13–15 (name version default, `me` version kept, page 1 easy, at 
 | 18 | גַּן הַחַיּוֹת | Ori builds a zoo with a pen for every animal he met: panda + bamboo, turtles + water, the white fox + berry, the horse + carrot, bees in a כַּוֶּרֶת, Charlie on guard, a sign | בַּמְבּוּק ×3, שֶׁלֶט |
 
 Art: `beta/art/saga4.js` (node beta/art/saga4.js s16|s17|s18), thumbs = tall SVG at width 440, clip y 150..430. Words to check with Ori: תַּפּוּד (vs תַּפּוּחַ אֲדָמָה), קְרִיפֶּר, סְקֶלֶטוֹן.
+
+## Update 2026-12-12: episodes 19–21 (Eran: Hanukkah, a ghast, a piglin)
+Same rules as 16–18 (name version default, `me` version on every page with the name, page 1 easy, at most one mid-word closed syllable per page, no soft כ/ך, no sin, no ף).
+
+| # | Episode | What happens | Items |
+|---|---|---|---|
+| 19 | חֲנֻכָּה | on the island at sunset Ori builds a block hanukkiah, puts in candles, lights them with the flint, one more each night until eight; latkes from the furnace; a sevivon with נ ג ה פ, "נֵס גָּדוֹל הָיָה פֹּה" | חֲנֻכִּיָּה, לְבִיבָה ×4, סְבִיבוֹן |
+| 20 | הַגָּאסְט | back in the fire world; a big white ghast opens its mouth and shoots a fireball, Ori hits it back with the sword, the ghast falls and leaves a tear; "אוֹרִי לֹא פָּחַד" | דִּמְעַת גָּאסְט |
+| 21 | הַפִּיגְלִין | an angry piglin; Ori puts on a gold helmet so it calms down, gives it gold, gets a potion back, they become friends, home with Charlie | קַסְדַּת זָהָב, שִׁקּוּי |
+
+Art: `beta/art/saga5.js` (node beta/art/saga5.js s19|s20|s21), original block designs for the hanukkiah, sevivon, ghast and piglin. Words to check with Ori: גָּאסְט, פִּיגְלִין, דִּמְעָה, שִׁקּוּי, חָבַשׁ.
