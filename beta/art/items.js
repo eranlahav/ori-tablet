@@ -74,6 +74,19 @@ const ITEMS = {
   tear: sprite(({ rect, px }) => { px(8, 2, '#E9F6FB'); rect(7, 3, 3, 2, '#E9F6FB'); rect(6, 5, 5, 2, '#CFEAF5'); rect(5, 7, 7, 4, '#CFEAF5'); rect(6, 11, 5, 1, '#A8D2E6'); rect(7, 12, 3, 1, '#A8D2E6'); rect(6, 7, 2, 2, '#FFFFFF'); px(7, 6, '#FFFFFF'); rect(10, 8, 1, 3, '#A8D2E6'); }),
   ghelmet: sprite(({ rect, px }) => { rect(4, 3, 8, 2, GOLD); rect(3, 5, 10, 4, GOLD); rect(3, 9, 3, 4, GOLD); rect(10, 9, 3, 4, GOLD); rect(6, 9, 4, 1, GOLD3); rect(5, 4, 3, 2, GOLD2); px(4, 6, GOLD2); rect(3, 12, 3, 1, GOLD3); rect(10, 12, 3, 1, GOLD3); }),
   potion: sprite(({ rect, px }) => { rect(7, 1, 2, 2, '#8A5A2E'); rect(6, 3, 4, 3, '#D9E4EC'); rect(4, 6, 8, 7, '#D9E4EC'); rect(5, 13, 6, 1, '#D9E4EC'); rect(5, 8, 6, 5, '#F2843A'); rect(5, 8, 6, 1, '#F6A45A'); rect(6, 13, 4, 1, '#E06A18'); px(5, 7, '#FFFFFF'); px(5, 9, '#FFD27A'); px(9, 11, '#FFD27A'); }),
+  netherite: sprite(({ rect, px }) => { rect(2, 8, 12, 4, '#4A4350'); rect(3, 6, 10, 2, '#5E5666'); rect(2, 11, 12, 1, '#2E2933'); rect(12, 8, 2, 4, '#3A3440');
+    px(4, 6, '#8A8094'); px(5, 6, '#8A8094'); px(6, 9, '#6E2E3A'); px(9, 10, '#6E2E3A'); px(10, 7, '#7A7086'); }),
+  cegg: sprite(({ rect, px }) => { rect(6, 2, 4, 1, '#E8D6B0'); rect(5, 3, 6, 2, '#E8D6B0'); rect(4, 5, 8, 6, '#E8D6B0'); rect(5, 11, 6, 2, '#E8D6B0'); rect(6, 13, 4, 1, '#CDB689');
+    rect(10, 6, 2, 5, '#D2BC92'); rect(9, 11, 2, 2, '#D2BC92'); px(6, 4, '#FFF6E0'); px(5, 5, '#FFF6E0'); px(5, 6, '#FFF6E0'); px(8, 8, '#C9A97A'); }),
+  chicken: sprite(({ rect, px }) => { rect(3, 6, 9, 6, '#F4F2EE'); rect(9, 2, 4, 5, '#F4F2EE'); rect(2, 7, 2, 3, '#E3DED6'); rect(4, 9, 6, 2, '#E3DED6');
+    rect(13, 4, 2, 1, '#F2A541'); rect(13, 5, 2, 1, '#E8732C'); rect(10, 1, 2, 1, '#D8323C'); rect(12, 6, 1, 2, '#D8323C'); px(11, 3, '#241C2E');
+    rect(5, 12, 1, 3, '#F2A541'); rect(9, 12, 1, 3, '#F2A541'); px(4, 14, '#F2A541'); px(10, 14, '#F2A541'); }),
+  bucket: sprite(({ rect, px, line }) => { line(3, 3, 5, 1, IRON3); line(6, 1, 9, 1, IRON3); line(10, 1, 12, 3, IRON3); rect(3, 4, 10, 2, IRON); rect(4, 5, 8, 1, '#3E8FD8');
+    rect(4, 6, 8, 6, IRON); rect(5, 12, 6, 2, IRON3); rect(10, 6, 2, 6, IRON3); rect(5, 6, 2, 4, IRON2); px(6, 4, '#6FB3F0'); px(9, 4, '#6FB3F0'); }),
+  axolotl: sprite(({ rect, px }) => { const B = '#6FA8E8', B2 = '#4F86C8', B3 = '#A8CCF4', R = '#2E5A94';
+    rect(1, 8, 4, 2, B); rect(4, 7, 7, 4, B); rect(10, 5, 5, 6, B); rect(4, 7, 6, 1, B3); rect(10, 5, 5, 1, B3);
+    rect(9, 3, 1, 2, R); rect(11, 3, 1, 2, R); rect(13, 3, 1, 2, R); px(9, 11, R); px(15, 6, R); px(15, 8, R);
+    px(12, 7, '#241C2E'); px(14, 7, '#241C2E'); rect(12, 9, 2, 1, B2); rect(5, 11, 1, 2, B2); rect(8, 11, 1, 2, B2); px(2, 10, B2); }),
   eye: sprite(({ rect, px }) => { rect(4, 3, 8, 10, '#2E9B8F'); rect(3, 5, 10, 6, '#2E9B8F'); rect(5, 5, 6, 6, '#B8F2D8'); rect(6, 6, 4, 4, '#1E5E58'); rect(7, 7, 2, 2, '#0E1E20'); px(5, 4, '#7FE0C8'); }),
   egg: sprite(({ rect, px }) => { rect(6, 1, 4, 1, '#2A1E3C'); rect(5, 2, 6, 2, '#2A1E3C'); rect(4, 4, 8, 4, '#2A1E3C'); rect(3, 8, 10, 4, '#2A1E3C'); rect(4, 12, 8, 2, '#2A1E3C'); rect(6, 14, 4, 1, '#2A1E3C'); [[6, 4], [9, 6], [5, 9], [10, 10], [7, 12], [8, 8]].forEach(([x, y]) => px(x, y, '#9A4FD8')); px(6, 3, '#4A3570'); px(5, 5, '#4A3570'); }),
 };

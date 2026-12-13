@@ -72,3 +72,14 @@ Same rules as 16–18 (name version default, `me` version on every page with the
 | 21 | הַפִּיגְלִין | an angry piglin; Ori puts on a gold helmet so it calms down, gives it gold, gets a potion back, they become friends, home with Charlie | קַסְדַּת זָהָב, שִׁקּוּי |
 
 Art: `beta/art/saga5.js` (node beta/art/saga5.js s19|s20|s21), original block designs for the hanukkiah, sevivon, ghast and piglin. Words to check with Ori: גָּאסְט, פִּיגְלִין, דִּמְעָה, שִׁקּוּי, חָבַשׁ.
+
+## Update 2026-12-13: episodes 22–24 (Eran: Guy and a rare metal, a chicken jockey, an axolotl aquarium)
+Same rules as 19–21. One exception on purpose: אַקְוַרְיוּם (ep 24 pages 6 and 10) has two mid-word closed syllables; there is no simpler word for it.
+
+| # | Episode | What happens | Items |
+|---|---|---|---|
+| 22 | גַּיְא וְהַנֶּתֶרַיְט | Ori meets his friend Guy (an original look: green shirt, red cap) on the island; Guy wants netherite; they go to the fire world, dig, find an ancient debris block, it is very hard, they dig together and get one netherite each | נֶתֶרַיְט |
+| 23 | צִ׳יקֶן ג׳וֹקִי | night; a small zombie riding a chicken runs at Ori; he lifts the shield, hits the zombie, it falls; the chicken stays, lays an egg and becomes Ori's friend | בֵּיצָה, תַּרְנְגֹלֶת |
+| 24 | הָאַקְוַרְיוּם | a green moss cave with a pool; a pink axolotl; Ori takes it in a bucket of water, builds a glass aquarium, more axolotls come, a blue one too, he feeds them fish | דְּלִי מַיִם, אַקְסוֹלוֹטְל |
+
+Art: `beta/art/saga6.js` (node beta/art/saga6.js s22|s23|s24), original block designs for Guy, the chicken, the axolotl, the debris block and the aquarium. Words to check with Ori: נֶתֶרַיְט, צִ׳יקֶן ג׳וֹקִי, זוֹמְבִּי, תַּרְנְגֹלֶת, אַקְסוֹלוֹטְל, אַקְוַרְיוּם, חָפַר.
