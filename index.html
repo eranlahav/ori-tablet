@@ -1016,6 +1016,70 @@ const PAGES_PIGLIN = [
   {reveal:3, words:[ORI,W("וְצָ׳ארְלִי",["וְ","צָ׳ארְ","לִי"]),W("בָּאוּ",["בָּ","אוּ"]),W("הַבַּיְתָה.",["הַ","בַּיְ","תָה"])],
      me:{reveal:3, words:[W("צָ׳ארְלִי",["צָ׳ארְ","לִי"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("בָּאנוּ",["בָּא","נוּ"]),W("הַבַּיְתָה.",["הַ","בַּיְ","תָה"])]}}
 ];
+/* episodes 22-24 (2026-12-13, Eran asked for: Ori and his friend Guy go to get a rare metal, Ori beats a chicken jockey,
+   Ori builds an aquarium for axolotls). Kept at the level of 13-21: short pages, at most one mid-word closed syllable per page
+   in the name version (חָפְרוּ, זוֹמְבִּי, תַּרְנְגֹלֶת, אַקְסוֹלוֹטְל, בַּלַּיְלָה, פִּתְאוֹם), lots of repeated patterns
+   (פִּתְאוֹם בָּא, הֵרִים אֶת הַמָּגֵן, הִכָּה אֶת, נָפַל, יֵשׁ פֹּה, לַ... יֵשׁ, ... שֶׁל אוֹרִי, ... וַאֲנִי).
+   One exception, on purpose: אַקְוַרְיוּם (two closed syllables) on pages 6 and 10 of episode 24, because Eran asked for an aquarium.
+   No soft כ/ך, no sin, no ף. Kids' words: גַּיְא, נֶתֶרַיְט, צִ׳יקֶן ג׳וֹקִי, זוֹמְבִּי, אַקְסוֹלוֹטְל. */
+/* episode 22: Guy, Ori's friend. Something to learn: netherite is found deep in the fire world and is very hard to dig,
+   so two friends dig together and share it. */
+const PAGES_GUY = [
+  {reveal:3, words:[ORI,W("פָּגַשׁ",["פָּ","גַשׁ"]),W("אֶת",["אֶת"]),W("גַּיְא.",["גַּיְא"])],
+     me:{reveal:2, words:[W("פָּגַשְׁתִּי",["פָּ","גַשְׁ","תִּי"]),W("אֶת",["אֶת"]),W("גַּיְא.",["גַּיְא"])]}},
+  {reveal:1, words:[W("גַּיְא",["גַּיְא"]),W("חָבֵר",["חָ","בֵר"]),W("שֶׁל",["שֶׁל"]),ORI],
+     me:{reveal:1, words:[W("גַּיְא",["גַּיְא"]),W("חָבֵר",["חָ","בֵר"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}},
+  {reveal:2, words:[W("גַּיְא",["גַּיְא"]),W("רוֹצֶה",["רוֹ","צֶה"]),W("נֶתֶרַיְט.",["נֶ","תֶ","רַיְט"])]},
+  {reveal:3, words:[W("הֵם",["הֵם"]),W("בָּאוּ",["בָּ","אוּ"]),W("לְעוֹלַם",["לְ","עוֹ","לַם"]),W("הָאֵשׁ!",["הָ","אֵשׁ"])]},
+  {reveal:2, words:[ORI,W("חָפַר",["חָ","פַר"]),W("וְחָפַר.",["וְ","חָ","פַר"])],
+     me:{reveal:1, words:[W("חָפַרְתִּי",["חָ","פַרְ","תִּי"]),W("וְחָפַרְתִּי.",["וְ","חָ","פַרְ","תִּי"])]}},
+  {reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("נֶתֶרַיְט!",["נֶ","תֶ","רַיְט"])]},
+  {reveal:1, words:[W("הַנֶּתֶרַיְט",["הַ","נֶּ","תֶ","רַיְט"]),W("קָשֶׁה",["קָ","שֶׁה"]),W("מְאֹד.",["מְ","אֹד"])]},
+  {reveal:3, words:[ORI,W("וְגַיְא",["וְ","גַיְא"]),W("חָפְרוּ",["חָפְ","רוּ"]),W("בְּיַחַד!",["בְּ","יַ","חַד"])],
+     me:{reveal:3, words:[W("גַּיְא",["גַּיְא"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("חָפַרְנוּ",["חָ","פַרְ","נוּ"]),W("בְּיַחַד!",["בְּ","יַ","חַד"])]}},
+  {reveal:3, item:"netherite", words:[W("אֶחָד",["אֶ","חָד"]),W("לְאוֹרִי,",["לְ","אוֹ","רִי"]),W("אֶחָד",["אֶ","חָד"]),W("לְגַיְא!",["לְ","גַיְא"])],
+     me:{reveal:3, words:[W("אֶחָד",["אֶ","חָד"]),W("לִי,",["לִי"]),W("אֶחָד",["אֶ","חָד"]),W("לְגַיְא!",["לְ","גַיְא"])]}},
+  {reveal:2, words:[W("גַּיְא",["גַּיְא"]),W("וְאוֹרִי",["וְ","אוֹ","רִי"]),W("חֲבֵרִים!",["חֲ","בֵ","רִים"])],
+     me:{reveal:2, words:[W("גַּיְא",["גַּיְא"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("חֲבֵרִים!",["חֲ","בֵ","רִים"])]}}
+];
+/* episode 23: a chicken jockey at night. Something to learn: the rider is a small zombie and very fast, so the shield goes up
+   first; once the zombie is gone the chicken stays, and a chicken lays eggs. */
+const PAGES_JOCKEY = [
+  {reveal:2, words:[ORI,W("יָצָא",["יָ","צָא"]),W("בַּלַּיְלָה.",["בַּ","לַּיְ","לָה"])],
+     me:{reveal:1, words:[W("יָצָאתִי",["יָ","צָא","תִי"]),W("בַּלַּיְלָה.",["בַּ","לַּיְ","לָה"])]}},
+  {reveal:2, words:[W("פִּתְאוֹם",["פִּתְ","אוֹם"]),W("בָּא",["בָּא"]),W("צִ׳יקֶן",["צִ׳י","קֶן"]),W("ג׳וֹקִי!",["ג׳וֹ","קִי"])]},
+  {reveal:2, words:[W("זֶה",["זֶה"]),W("זוֹמְבִּי",["זוֹמְ","בִּי"]),W("קָטָן!",["קָ","טָן"])]},
+  {reveal:2, words:[W("הוּא",["הוּא"]),W("עַל",["עַל"]),W("תַּרְנְגֹלֶת!",["תַּרְ","נְ","גֹ","לֶת"])]},
+  {reveal:1, words:[W("הַזּוֹמְבִּי",["הַ","זּוֹמְ","בִּי"]),W("מָהִיר",["מָ","הִיר"]),W("מְאֹד!",["מְ","אֹד"])]},
+  {reveal:3, words:[ORI,W("הֵרִים",["הֵ","רִים"]),W("אֶת",["אֶת"]),W("הַמָּגֵן.",["הַ","מָּ","גֵן"])],
+     me:{reveal:2, words:[W("הֵרַמְתִּי",["הֵ","רַמְ","תִּי"]),W("אֶת",["אֶת"]),W("הַמָּגֵן.",["הַ","מָּ","גֵן"])]}},
+  {reveal:3, words:[ORI,W("הִכָּה",["הִ","כָּה"]),W("אֶת",["אֶת"]),W("הַזּוֹמְבִּי!",["הַ","זּוֹמְ","בִּי"])],
+     me:{reveal:2, words:[W("הִכֵּיתִי",["הִ","כֵּי","תִי"]),W("אֶת",["אֶת"]),W("הַזּוֹמְבִּי!",["הַ","זּוֹמְ","בִּי"])]}},
+  {reveal:3, words:[W("הַזּוֹמְבִּי",["הַ","זּוֹמְ","בִּי"]),W("נָפַל!",["נָ","פַל"]),ORI,W("נִצַּח!",["נִ","צַּח"])],
+     me:{reveal:2, words:[W("הַזּוֹמְבִּי",["הַ","זּוֹמְ","בִּי"]),W("נָפַל!",["נָ","פַל"]),W("נִצַּחְתִּי!",["נִ","צַּחְ","תִּי"])]}},
+  {reveal:2, item:"cegg", words:[W("לַתַּרְנְגֹלֶת",["לַ","תַּרְ","נְ","גֹ","לֶת"]),W("יֵשׁ",["יֵשׁ"]),W("בֵּיצָה!",["בֵּי","צָה"])]},
+  {reveal:2, item:"chicken", words:[W("הַתַּרְנְגֹלֶת",["הַ","תַּרְ","נְ","גֹ","לֶת"]),W("חֲבֵרָה",["חֲ","בֵ","רָה"]),W("שֶׁל",["שֶׁל"]),ORI],
+     me:{reveal:1, words:[W("הַתַּרְנְגֹלֶת",["הַ","תַּרְ","נְ","גֹ","לֶת"]),W("חֲבֵרָה",["חֲ","בֵ","רָה"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}}
+];
+/* episode 24: axolotls. Something to learn: axolotls live in the water of a green cave, you carry one in a bucket of water,
+   a blue one is very rare, and they eat fish. */
+const PAGES_AXOLOTL = [
+  {reveal:3, words:[ORI,W("מָצָא",["מָ","צָא"]),W("מְעָרָה",["מְ","עָ","רָה"]),W("יְרֻקָּה.",["יְ","רֻ","קָּה"])],
+     me:{reveal:2, words:[W("מָצָאתִי",["מָ","צָא","תִי"]),W("מְעָרָה",["מְ","עָ","רָה"]),W("יְרֻקָּה.",["יְ","רֻ","קָּה"])]}},
+  {reveal:2, words:[W("בַּמַּיִם",["בַּ","מַּ","יִם"]),W("יֵשׁ",["יֵשׁ"]),W("אַקְסוֹלוֹטְל!",["אַקְ","סוֹ","לוֹטְל"])]},
+  {reveal:1, words:[W("הוּא",["הוּא"]),W("וָרֹד",["וָ","רֹד"]),W("וְחָמוּד!",["וְ","חָ","מוּד"])]},
+  {reveal:2, item:"bucket", words:[ORI,W("לָקַח",["לָ","קַח"]),W("דְּלִי",["דְּ","לִי"]),W("מַיִם.",["מַ","יִם"])],
+     me:{reveal:1, words:[W("לָקַחְתִּי",["לָ","קַחְ","תִּי"]),W("דְּלִי",["דְּ","לִי"]),W("מַיִם.",["מַ","יִם"])]}},
+  {reveal:1, words:[W("הָאַקְסוֹלוֹטְל",["הָ","אַקְ","סוֹ","לוֹטְל"]),W("בַּדְּלִי!",["בַּ","דְּ","לִי"])]},
+  {reveal:2, words:[ORI,W("בָּנָה",["בָּ","נָה"]),W("אַקְוַרְיוּם.",["אַקְ","וַרְ","יוּם"])],
+     me:{reveal:1, words:[W("בָּנִיתִי",["בָּ","נִי","תִי"]),W("אַקְוַרְיוּם.",["אַקְ","וַרְ","יוּם"])]}},
+  {reveal:3, words:[W("עוֹד",["עוֹד"]),W("אַקְסוֹלוֹטְל,",["אַקְ","סוֹ","לוֹטְל"]),W("וְעוֹד",["וְ","עוֹד"]),W("אֶחָד!",["אֶ","חָד"])]},
+  {reveal:3, item:"axolotl", words:[W("יֵשׁ",["יֵשׁ"]),W("גַּם",["גַּם"]),W("אַקְסוֹלוֹטְל",["אַקְ","סוֹ","לוֹטְל"]),W("כָּחֹל!",["כָּ","חֹל"])]},
+  {reveal:3, words:[ORI,W("נָתַן",["נָ","תַן"]),W("לָהֶם",["לָ","הֶם"]),W("דָּג.",["דָּג"])],
+     me:{reveal:2, words:[W("נָתַתִּי",["נָ","תַ","תִּי"]),W("לָהֶם",["לָ","הֶם"]),W("דָּג.",["דָּג"])]}},
+  {reveal:3, words:[W("זֶה",["זֶה"]),W("הָאַקְוַרְיוּם",["הָ","אַקְ","וַרְ","יוּם"]),W("שֶׁל",["שֶׁל"]),ORI],
+     me:{reveal:2, words:[W("זֶה",["זֶה"]),W("הָאַקְוַרְיוּם",["הָ","אַקְ","וַרְ","יוּם"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}}
+];
 /* collectible items: one slot each in the room; a page that gives an item says item:"id" or item:["id",count].
    future:true = waits for a later episode (shown as a silhouette, so there is something to look forward to). */
 const ITEMS = [
@@ -1030,6 +1094,7 @@ const ITEMS = [
   {id:"gold", name:"זָהָב"}, {id:"compass", name:"מַצְפֵּן"}, {id:"snowball", name:"כַּדּוּר שֶׁלֶג"}, {id:"fox", name:"שׁוּעָל"}, {id:"ice", name:"קֶרַח"}, {id:"carrot", name:"גֶּזֶר"}, {id:"horse", name:"סוּס"},
   {id:"furnace", name:"תַּנּוּר"}, {id:"fish", name:"דָּג"}, {id:"potato", name:"תַּפּוּד"}, {id:"recipe", name:"מַתְכּוֹן"}, {id:"bamboo", name:"בַּמְבּוּק"}, {id:"sign", name:"שֶׁלֶט"},
   {id:"menorah", name:"חֲנֻכִּיָּה"}, {id:"latke", name:"לְבִיבָה"}, {id:"sevivon", name:"סְבִיבוֹן"}, {id:"tear", name:"דִּמְעַת גָּאסְט"}, {id:"ghelmet", name:"קַסְדַּת זָהָב"}, {id:"potion", name:"שִׁקּוּי"},
+  {id:"netherite", name:"נֶתֶרַיְט"}, {id:"cegg", name:"בֵּיצָה"}, {id:"chicken", name:"תַּרְנְגֹלֶת"}, {id:"bucket", name:"דְּלִי מַיִם"}, {id:"axolotl", name:"אַקְסוֹלוֹטְל"},
   {id:"eye", name:"עַיִן", future:true}, {id:"egg", name:"בֵּיצַת דְּרָקוֹן", future:true}
 ];
 const ITEM = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
@@ -1055,7 +1120,10 @@ const STORIES = [
   {id:"zoo", title:"פֶּרֶק 18: גַּן הַחַיּוֹת", short:"גַּן הַחַיּוֹת", art:"art/s18/", day:[], cover:10, pages:PAGES_ZOO},
   {id:"hanukkah", title:"פֶּרֶק 19: חֲנֻכָּה", short:"חֲנֻכָּה", art:"art/s19/", day:[], cover:7, pages:PAGES_HANUKKAH},
   {id:"ghast", title:"פֶּרֶק 20: הַגָּאסְט", short:"הַגָּאסְט", art:"art/s20/", day:[], cover:6, pages:PAGES_GHAST},
-  {id:"piglin", title:"פֶּרֶק 21: הַפִּיגְלִין", short:"הַפִּיגְלִין", art:"art/s21/", day:[], cover:8, pages:PAGES_PIGLIN}
+  {id:"piglin", title:"פֶּרֶק 21: הַפִּיגְלִין", short:"הַפִּיגְלִין", art:"art/s21/", day:[], cover:8, pages:PAGES_PIGLIN},
+  {id:"guy", title:"פֶּרֶק 22: גַּיְא וְהַנֶּתֶרַיְט", short:"הַנֶּתֶרַיְט", art:"art/s22/", day:[], cover:9, pages:PAGES_GUY},
+  {id:"jockey", title:"פֶּרֶק 23: צִ׳יקֶן ג׳וֹקִי", short:"צִ׳יקֶן ג׳וֹקִי", art:"art/s23/", day:[], cover:7, pages:PAGES_JOCKEY},
+  {id:"aquarium", title:"פֶּרֶק 24: הָאַקְוַרְיוּם", short:"הָאַקְוַרְיוּם", art:"art/s24/", day:[], cover:10, pages:PAGES_AXOLOTL}
 ];
 /* Ori's name in the story (Eran, 2026-11-18): pages written with the name may carry `me` (first person, no name).
    Parent panel → "השם של אורי בסיפור" switches them; the default is with the name. */
