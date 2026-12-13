@@ -446,6 +446,78 @@ body.school .main .art{display:none}
 .key i{width:18px;height:18px;border-radius:18px;display:inline-block}
 .fontpick button{font-size:22px}
 html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-index:99;pointer-events:none;padding:2px 10px;border-radius:10px;background:#F5B841;color:#2A1A05;font:800 14px/1.5 system-ui,sans-serif;opacity:.85}
+
+/* ---------- games area (2026-12-14): a hall of game stations; game 1 = "מָה מָצָאתִי?" (read a word, pick its picture) ---------- */
+.games{overflow-y:auto;overflow-x:hidden}
+.gamesbtn{color:#3A1C00!important}
+#startTop{flex-wrap:wrap;row-gap:16px}
+.gamesbtn .gi{width:56px;height:56px;border-radius:14px;background:#A4530D;display:grid;place-items:center;flex-shrink:0}
+.gamesbtn .gi img{width:42px;height:42px;image-rendering:pixelated}
+.gamesbtn .newtag{position:absolute;top:-14px;left:-8px;transform:rotate(-10deg);background:var(--rec);color:#fff;border:3px solid #fff;border-radius:18px;padding:0 12px;font-size:17px;font-weight:800;text-shadow:none;font-family:var(--word)}
+.gv{display:flex;flex-direction:column;gap:16px;flex:1 0 auto}
+.gtop{display:flex;gap:12px;align-items:center;flex-shrink:0}
+.gtop button{height:60px;padding:0 18px;border-radius:18px;font-size:19px;font-weight:800;display:flex;align-items:center;gap:10px}
+.gtop h1{margin:0 8px;font-family:var(--word);font-size:clamp(34px,6.4vh,58px);line-height:1.1;color:var(--ink-on-dark)}
+.gart{width:100%;max-height:44vh;aspect-ratio:1240/520;object-fit:cover;border-radius:26px;border:4px solid var(--line);display:block;background:#2A2248}
+.gcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:16px}
+.gcard{border-radius:26px;padding:18px 10px 20px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:var(--word);font-size:clamp(28px,4.2vh,42px);font-weight:700}
+.gcard .ics{display:flex;gap:10px}
+.gcard .ics i{width:60px;height:60px;border-radius:12px;background:#195C2A;display:grid;place-items:center}
+.gcard .ics img{width:46px;height:46px;image-rendering:pixelated;background:#FFFDF7;border-radius:6px;padding:3px}
+.gcard.locked{background:var(--surface);color:var(--dim-on-dark);box-shadow:0 9px 0 #1A1526;cursor:default;font-size:clamp(24px,3.4vh,34px)}
+.gcard.locked svg{opacity:.7}
+@media (orientation: portrait){ .gcards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* level pick: grass steps, fewest pictures on the right */
+.glev{position:relative;flex:1;min-height:420px;border-radius:26px;border:4px solid var(--line);overflow:hidden;background:#8CC8EE url(art/games/meadow.svg) center bottom/cover no-repeat;display:flex;flex-direction:column;align-items:center;padding:20px}
+.glev h2{margin:0;background:rgba(34,28,48,.88);border-radius:22px;padding:6px 34px;font-family:var(--word);font-size:clamp(34px,6vh,56px);color:var(--ink-on-dark)}
+.gsteps{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,26px);padding-bottom:6vh}
+.gstep{width:clamp(130px,19vw,220px);border-radius:24px;padding:12px 8px 16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.gstep b{font-size:clamp(52px,9vh,84px);line-height:1;font-weight:800}
+.gstep .mini{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.gstep .mini img{width:clamp(26px,3.6vw,40px);height:clamp(26px,3.6vw,40px);image-rendering:pixelated;background:#FFFDF7;border:4px solid #8A5A3A;border-radius:8px;padding:2px}
+.gstep .won{position:absolute;top:-12px;left:-12px;width:40px;height:40px;border-radius:40px;background:#36A54F;border:3px solid #fff;display:grid;place-items:center}
+.gstep:nth-child(2){margin-bottom:7vh}.gstep:nth-child(3){margin-bottom:14vh}.gstep:nth-child(4){margin-bottom:21vh}
+/* the game */
+.gplay{align-items:center;position:relative}
+.gworld{position:relative;width:min(100%,calc(42vh * 1240 / 420));aspect-ratio:1240/420;border-radius:26px;border:4px solid var(--line);overflow:hidden;flex-shrink:0;background:#8CC8EE}
+.gworld>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gword{position:absolute;left:25%;top:11.9%;width:41.9%;height:40.5%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gword span{font-family:var(--word);font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.25;padding-bottom:.05em}
+.gbub{position:absolute;left:77.5%;top:45%;transform:translate(-50%,-112%) scale(.6);opacity:0;transition:transform .2s ease,opacity .2s ease;background:#FFFDF7;color:var(--ink);border-radius:20px;padding:6px 20px;font-family:var(--word);font-size:clamp(22px,3.6vh,36px);font-weight:700;white-space:nowrap;box-shadow:0 5px 0 rgba(0,0,0,.25);pointer-events:none}
+.gbub::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-10px;border:10px solid transparent;border-top:14px solid #FFFDF7;border-bottom:0}
+.gbub.on{transform:translate(-50%,-112%) scale(1);opacity:1}
+.gbub.bad{background:#FFE3DE;color:#8E2016}.gbub.bad::after{border-top-color:#FFE3DE}
+.gframes{display:flex;justify-content:center;gap:clamp(12px,2.4vw,30px);flex-wrap:wrap;--fs:min(24vh,190px)}
+.gframes.n4{--fs:min(21vh,170px)}.gframes.n5{--fs:min(19vh,150px)}
+.gframe{position:relative;width:var(--fs);height:calc(var(--fs) * .84);border-radius:20px;background:#8A5A3A;box-shadow:0 10px 0 #5F3B1F,0 16px 20px rgba(0,0,0,.4);padding:12px;transition:transform .08s ease,box-shadow .08s ease,filter .3s ease,opacity .3s ease}
+.gframe:active{transform:translateY(7px);box-shadow:0 3px 0 #5F3B1F,0 6px 10px rgba(0,0,0,.4)}
+.gframe i{display:grid;place-items:center;width:100%;height:100%;background:var(--paper);border-radius:9px}
+.gframe img{width:72%;height:86%;object-fit:contain;image-rendering:pixelated}
+.gframe .badge{position:absolute;top:-16px;left:-16px;width:52px;height:52px;border-radius:52px;border:4px solid #fff;display:none;place-items:center}
+.gframe.bad{background:#D9503F;box-shadow:0 10px 0 #7A2018,0 0 34px 8px rgba(229,72,59,.6);animation:gshake .5s}
+.gframe.bad i{background:#FFE3DE}
+.gframe.bad .badge,.gframe.out .badge{display:grid;background:var(--rec)}
+.gframe.out{filter:grayscale(1);opacity:.45;pointer-events:none}
+.gframe.out .badge{transform:scale(.7)}
+.gframe.good{background:#36A54F;box-shadow:0 10px 0 #195C2A,0 0 40px 12px rgba(75,210,106,.6)}
+.gframe.good i{background:#E4F8E6}
+.gframe.good .badge{display:grid;background:#36A54F}
+.gframe.dim{opacity:.35;filter:grayscale(.8);pointer-events:none}
+@keyframes gshake{15%{transform:translateX(-14px) rotate(-4deg)}35%{transform:translateX(12px) rotate(3deg)}55%{transform:translateX(-9px) rotate(-2deg)}75%{transform:translateX(6px)}100%{transform:none}}
+.ghot{display:flex;gap:10px;background:var(--surface2);border:3px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 6px 0 #15101F;flex-shrink:0}
+.ghot i{width:clamp(56px,9vh,84px);height:clamp(56px,9vh,84px);border-radius:10px;background:#1B1528;box-shadow:inset 0 7px 0 rgba(0,0,0,.35);display:grid;place-items:center}
+.ghot i.cur{box-shadow:inset 0 7px 0 rgba(0,0,0,.35),0 0 0 5px var(--amber)}
+.ghot img{width:72%;height:72%;image-rendering:pixelated}
+.ghot img.pop{animation:gpop .4s ease-out}
+@keyframes gpop{0%{transform:scale(.3)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.gfly{position:fixed;z-index:40;pointer-events:none;image-rendering:pixelated}
+.gdone{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,16,30,.72);z-index:20}
+.gdone>div{position:relative;background:var(--surface);border:4px solid var(--line);border-radius:30px;padding:28px 34px;display:flex;flex-direction:column;align-items:center;gap:20px;max-width:94%}
+.gdone h2{margin:0;font-family:var(--word);font-size:clamp(44px,8vh,72px);color:var(--amber)}
+.gdone p{margin:0;font-family:var(--word);font-size:clamp(24px,4vh,36px)}
+.gdone .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.gdone .row button{height:76px;padding:0 26px;border-radius:22px;font-family:var(--word);font-size:30px;font-weight:700}
+@media (prefers-reduced-motion: reduce){.gframe.bad,.ghot img.pop{animation:none!important}}
 </style>
 </head>
 <body class="quiet">
@@ -455,6 +527,7 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
   <div class="starttop" id="startTop">
     <button class="kb kb-g roombtn" id="roomBtn"><span class="av" id="homeAvatar"></span><span>הַחֶדֶר שֶׁלִּי</span><small>אוֹצָרוֹת</small></button>
     <button class="kb kb-b roombtn schoolbtn" id="schoolBtn" aria-label="סיפורים מבית הספר"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span>בֵּית הַסֵּפֶר</span></button>
+    <button class="kb kb-o roombtn gamesbtn" id="gamesBtn"><span class="gi"><img src="art/items/dpick.svg" alt=""></span><span>מִשְׂחָקִים</span><b class="newtag" id="gamesNew" hidden>חָדָשׁ</b></button>
     <span style="margin-inline-end:auto"></span>
     <span class="rec" id="homeRec" hidden><i></i><span>מקליט</span><span class="t" id="homeRecTime"></span></span>
     <button class="kb kb-v" id="installBtn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v8M9 12l3 3 3-3"/></svg>הוסף למסך הבית</button>
@@ -509,6 +582,26 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
     <button class="kb kb-g sadd" id="schoolAdd" aria-label="הוספת טקסט חדש"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>טֶקְסְט חָדָשׁ</span></button>
   </div>
   <div class="sgrid" id="schoolList"></div>
+</section>
+
+<!-- GAMES (2026-12-14): a hall of game stations. Game 1 "מָה מָצָאתִי?": read the word, tap its picture. Saved: localStorage "ori.games.*" only. -->
+<section class="screen games" id="games" hidden>
+  <div class="gv" id="gHall">
+    <div class="gtop"><button class="kb kb-v" id="gHome1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>מסך הבית</button><h1>חֲדַר הַמִּשְׂחָקִים</h1></div>
+    <img class="gart" src="art/games/hall.svg" alt="">
+    <div class="gcards" id="gCards"></div>
+  </div>
+  <div class="gv" id="gLevels" hidden>
+    <div class="gtop"><button class="kb kb-v" id="gBack1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>חזרה</button><button class="kb kb-v" id="gHome2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>מסך הבית</button></div>
+    <div class="glev"><h2>כַּמָּה תְּמוּנוֹת?</h2><div class="gsteps" id="gSteps"></div></div>
+  </div>
+  <div class="gv gplay" id="gPlay" hidden>
+    <div class="gtop" style="align-self:stretch"><button class="kb kb-v" id="gBack2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>חזרה</button><button class="kb kb-v" id="gHome3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>מסך הבית</button></div>
+    <div class="gworld"><img id="gWorldImg" src="art/games/world.svg" alt=""><div class="gword"><span id="gWord"></span></div><div class="gbub" id="gBub"></div></div>
+    <div class="gframes" id="gFrames"></div>
+    <div class="ghot" id="gHot"></div>
+    <div class="gdone" id="gDone" hidden></div>
+  </div>
 </section>
 <section class="screen sed" id="schoolEd" hidden>
   <div class="starttop">
@@ -1583,7 +1676,7 @@ function paintBooks(){
 function openHome(){
   if(STORIES[BOOK].school) return openSchool(); /* home button while reading a school text → the school list */
   if(S && live()) log("home_open");
-  $("school").hidden=true; $("app").hidden=true; $("end").hidden=true; $("room").hidden=true; $("start").hidden=false; document.body.classList.remove("quiet");
+  $("games").hidden=true; $("school").hidden=true; $("app").hidden=true; $("end").hidden=true; $("room").hidden=true; $("start").hidden=false; document.body.classList.remove("quiet");
   paintHome();
 }
 function resume(){ $("start").hidden=true; $("app").hidden=false; if(S.phase==="pageEnd") pageEnd(); else paint(); log("home_resume"); }
@@ -1608,7 +1701,7 @@ $("books").addEventListener("click",e=>{
 /* ---------- Ori's room: photo, totals, every treasure slot (open or still locked), letters ---------- */
 function paintAvatar(el){ const ph = store.get("ori.t3.photo", null);
   el.innerHTML = ph ? `<img src="${ph}" alt="התמונה של אורי">` : `<svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`; }
-function openRoom(){ if(S && live()) log("room_open"); $("school").hidden=true; $("start").hidden=true; $("end").hidden=true; $("app").hidden=true; $("room").hidden=false; document.body.classList.remove("quiet"); paintRoom(); $("room").scrollTop=0; }
+function openRoom(){ if(S && live()) log("room_open"); $("games").hidden=true; $("school").hidden=true; $("start").hidden=true; $("end").hidden=true; $("app").hidden=true; $("room").hidden=false; document.body.classList.remove("quiet"); paintRoom(); $("room").scrollTop=0; }
 function paintRoom(){
   paintAvatar($("roomAvatar")); $("photoLbl").textContent = store.get("ori.t3.photo",null) ? "החלף תמונה" : "הוסף תמונה";
   const inv = inventory(); const gotItems = ITEMS.filter(it=>inv[it.id]).length;
@@ -1922,7 +2015,7 @@ const schoolIdx = sid => STORIES.findIndex(b=>b.sid===sid);
 function saveSchool(){ store.set("ori.t3.school", SCHOOL); buildSchool(); saveProg(); }
 function openSchool(){
   if(S && live()) log("school_open");
-  ["start","end","app","room"].forEach(k=>$(k).hidden=true); $("school").hidden=false; document.body.classList.remove("quiet");
+  ["start","end","app","room","games"].forEach(k=>$(k).hidden=true); $("school").hidden=false; document.body.classList.remove("quiet");
   paintSchool(); $("school").scrollTop=0;
 }
 function paintSchool(){
@@ -1999,6 +2092,120 @@ $("sedDel").onclick = ()=>{
 window.addEventListener("beforeunload",e=>{ if(REC.on){ e.preventDefault(); e.returnValue=""; } });
 paintHome();
 applySettings(); checkRecover(); preload(1); loadSounds(); loadImages();
+/* ---------- games area (2026-12-14) ----------
+   A hall of game stations; more games = more cards in GAMES. Game 1 "מָה מָצָאתִי?": a word with nikud on a sign,
+   2-5 item pictures (the level), tap the one that matches. Words are the items Ori has collected (his treasures and room).
+   Wrong tap: that frame shakes red with an X and is set aside, Ori says "נַסֵּה שׁוּב", nothing is lost.
+   Right tap: the item flies into the next of 5 hotbar slots. 5 words = one round.
+   Saved on this tablet only, in new keys: "ori.games.seen" (games opened once), "ori.games.wordpick" = {rounds:{2:n..5:n}, words:{id:{ok,miss}}}. */
+const GAMES = [ {id:"wordpick", name:"מָה מָצָאתִי?", icons:["diamond","axolotl"]} ];
+const GAME_SLOTS = 3; /* placeholder stations shown as "בְּקָרוֹב" */
+/* items that look alike or are the same thing never stand side by side */
+const LOOKALIKE = [["map","dmap","tmap","recipe"],["treasure","gold"],["helmet","ghelmet"],["pickaxe","dpick"],["iron","netherite"],["potato","latke"],["dog","fox"],["snowball","cegg","egg"],["tear","ice"],["honey","potion"],["log","sign"]];
+const lookalike = (a,b) => LOOKALIKE.some(g=>g.includes(a)&&g.includes(b));
+const bareWord = w => w.replace(/[֑-ׇ]/g,"");
+const ROUND = 5;
+let GW = store.get("ori.games.wordpick", {rounds:{}, words:{}});
+if(!GW.rounds) GW.rounds={}; if(!GW.words) GW.words={};
+let GR = null; /* the round in play: {n, targets:[ids], i, got:[ids], busy} */
+const gIcon = id => `art/items/${id}.svg`;
+const LOCK_SVG = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const X_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const V_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>';
+
+function gView(v){ ["gHall","gLevels","gPlay"].forEach(k=>$(k).hidden = k!==v); $("games").scrollTop=0; }
+function openGames(){
+  if(S && live()) log("games_open");
+  ["start","end","app","room","school"].forEach(k=>$(k).hidden=true); $("games").hidden=false; document.body.classList.remove("quiet");
+  store.set("ori.games.seen", true); $("gamesNew").hidden=true;
+  GR=null; paintHall(); gView("gHall");
+}
+function paintHall(){
+  $("gCards").innerHTML = GAMES.map(g=>`<button class="kb kb-g gcard" data-game="${g.id}"><span>${g.name}</span><span class="ics">${g.icons.map(i=>`<i><img src="${gIcon(i)}" alt=""></i>`).join("")}</span></button>`).join("")
+    + Array.from({length:GAME_SLOTS},()=>`<div class="gcard locked">${LOCK_SVG}<span>בְּקָרוֹב</span></div>`).join("");
+}
+$("gCards").addEventListener("click",e=>{ const t=e.target.closest("[data-game]"); if(t && t.dataset.game==="wordpick") openLevels(); });
+
+/* the words: items Ori has collected; until he has 8, every item */
+function gPool(){ const inv=inventory(); const all=ITEMS.filter(i=>!i.future); const got=all.filter(i=>inv[i.id]); return got.length>=8 ? got : all; }
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function openLevels(){
+  const pool=shuffle(gPool());
+  $("gSteps").innerHTML = [2,3,4,5].map(n=>`<button class="kb kb-c gstep" data-n="${n}"><b>${n}</b><span class="mini">${pool.slice(0,n).map(i=>`<img src="${gIcon(i.id)}" alt="">`).join("")}</span>${GW.rounds[n]?`<span class="won">${V_SVG}</span>`:""}</button>`).join("");
+  gView("gLevels");
+}
+$("gSteps").addEventListener("click",e=>{ const t=e.target.closest("[data-n]"); if(t) startRound(+t.dataset.n); });
+
+/* pick 5 words; words he missed before come back more often */
+function pickTargets(pool){ const left=pool.slice(), out=[];
+  while(out.length<ROUND && left.length){ const w=left.map(i=>{ const r=GW.words[i.id]||{}; return 1 + 2*(r.miss||0)/(1+(r.ok||0)); });
+    let x=Math.random()*w.reduce((a,b)=>a+b,0), k=0; while(k<w.length-1 && (x-=w[k])>0) k++; out.push(left.splice(k,1)[0].id); }
+  return out; }
+function pickChoices(target, n, pool){
+  let cand=shuffle(pool.filter(i=>i.id!==target && !lookalike(i.id,target) && i.name!==ITEM[target].name));
+  /* with few pictures, the other words start with a different letter, so the first sound already helps */
+  if(n<=3){ const f=bareWord(ITEM[target].name)[0]; const diff=cand.filter(i=>bareWord(i.name)[0]!==f); if(diff.length>=n-1) cand=diff; }
+  const picked=[]; for(const c of cand){ if(picked.length>=n-1) break; if(picked.some(p=>lookalike(p,c.id))) continue; picked.push(c.id); }
+  return shuffle([target,...picked]); }
+function startRound(n){ const pool=gPool(); GR={n, pool, targets:pickTargets(pool), i:0, got:[], busy:false};
+  $("gDone").hidden=true; gView("gPlay"); paintHot(); nextWord(); }
+function paintHot(){ $("gHot").innerHTML = Array.from({length:ROUND},(_,k)=>`<i${k===GR.got.length?' class="cur"':""}>${GR.got[k]?`<img src="${gIcon(GR.got[k])}" alt="">`:""}</i>`).join(""); }
+function nextWord(){
+  const t=GR.targets[GR.i]; GR.busy=false; GR.tries=0;
+  $("gWorldImg").src="art/games/world.svg"; gBubble("");
+  $("gWord").textContent = ITEM[t].name; fitWord();
+  const ch=pickChoices(t, GR.n, GR.pool);
+  $("gFrames").className = "gframes n"+ch.length;
+  $("gFrames").innerHTML = ch.map(id=>`<button class="gframe" data-id="${id}" aria-label="${bareWord(ITEM[id].name)}"><i><img src="${gIcon(id)}" alt=""></i><span class="badge"></span></button>`).join("");
+  paintHot();
+}
+function fitWord(){ const el=$("gWord"), box=el.parentElement; if(!box.clientHeight) return;
+  let fs=box.clientHeight*0.62; el.style.fontSize=fs+"px";
+  while(el.scrollWidth > box.clientWidth*0.92 && fs>14){ fs*=0.92; el.style.fontSize=fs+"px"; } }
+window.addEventListener("resize",()=>{ if(!$("gPlay").hidden) fitWord(); });
+let bubT=null;
+function gBubble(txt, bad){ const b=$("gBub"); clearTimeout(bubT); if(!txt){ b.classList.remove("on"); return; }
+  b.textContent=txt; b.classList.toggle("bad",!!bad); b.classList.add("on"); bubT=setTimeout(()=>b.classList.remove("on"), bad?1600:1400); }
+function buzz(){ try{ actx = actx || new (window.AudioContext||window.webkitAudioContext)(); const t0=actx.currentTime;
+  [[300,0],[220,0.14]].forEach(([f,d])=>{ const o=actx.createOscillator(), g=actx.createGain(); o.type="triangle"; o.frequency.value=f; const t=t0+d; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.14,t+0.02); g.gain.exponentialRampToValueAtTime(0.001,t+0.22); o.connect(g).connect(actx.destination); o.start(t); o.stop(t+0.24); });
+}catch(e){} }
+function gStars(box){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for(let i=0;i<7;i++){ const a=(i/7)*Math.PI*2+Math.random()*0.4, d=110+Math.random()*90; const s=document.createElement("div"); s.className="star";
+    s.style.setProperty("--dx",Math.cos(a)*d+"px"); s.style.setProperty("--dy",Math.sin(a)*d*0.7+"px");
+    s.innerHTML='<svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#F2A541" stroke="#C97A12" stroke-width="1"/></svg>';
+    box.appendChild(s); setTimeout(()=>s.remove(),1000); } }
+const PRAISE = ["יָפֶה!","מְצֻיָּן!","כָּל הַכָּבוֹד!","נָכוֹן!"];
+function saveGW(){ store.set("ori.games.wordpick", GW); }
+$("gFrames").addEventListener("click",e=>{ const f=e.target.closest(".gframe"); if(!f || !GR || GR.busy || f.classList.contains("out")) return;
+  const id=f.dataset.id, t=GR.targets[GR.i], r=GW.words[t]||(GW.words[t]={ok:0,miss:0});
+  if(id!==t){ GR.tries++; if(GR.tries===1){ r.miss++; saveGW(); }
+    f.classList.add("bad"); f.querySelector(".badge").innerHTML=X_SVG; buzz(); gBubble("נַסֵּה שׁוּב", true);
+    setTimeout(()=>{ f.classList.remove("bad"); f.classList.add("out"); }, 900);
+    return; }
+  GR.busy=true; if(GR.tries===0){ r.ok++; } saveGW();
+  f.classList.add("good"); f.querySelector(".badge").innerHTML=V_SVG;
+  $("gFrames").querySelectorAll(".gframe").forEach(o=>{ if(o!==f) o.classList.add("dim"); });
+  $("gWorldImg").src="art/games/world-cheer.svg"; gBubble(PRAISE[Math.floor(Math.random()*PRAISE.length)]); chime();
+  flyToSlot(f.querySelector("img"), t, ()=>{ GR.got.push(t); paintHot(); const im=$("gHot").children[GR.got.length-1].querySelector("img"); if(im) im.classList.add("pop"); gStars($("gHot").children[GR.got.length-1]);
+    setTimeout(()=>{ GR.i++; if(GR.i>=GR.targets.length) roundDone(); else nextWord(); }, 900); });
+});
+function flyToSlot(img, id, done){ const slot=$("gHot").children[GR.got.length]; if(!slot || matchMedia("(prefers-reduced-motion: reduce)").matches || !img.animate){ done(); return; }
+  const a=img.getBoundingClientRect(), b=slot.getBoundingClientRect(), fly=document.createElement("img"); fly.src=gIcon(id); fly.className="gfly";
+  Object.assign(fly.style,{left:a.left+"px", top:a.top+"px", width:a.width+"px", height:a.height+"px"}); document.body.appendChild(fly);
+  const k=(b.width*0.72)/a.width, dx=b.left+b.width/2-(a.left+a.width/2), dy=b.top+b.height/2-(a.top+a.height/2);
+  fly.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${dx*0.5}px,${dy*0.5-80}px) scale(${(1+k)/2})`},{transform:`translate(${dx}px,${dy}px) scale(${k})`}],{duration:650,easing:"ease-in-out"}).onfinish=()=>{ fly.remove(); done(); }; }
+function roundDone(){ GW.rounds[GR.n]=(GW.rounds[GR.n]||0)+1; saveGW(); if(S && live()) log("game_round",{game:"wordpick", pictures:GR.n});
+  const d=$("gDone");
+  d.innerHTML=`<div><h2>כָּל הַכָּבוֹד!</h2><div class="ghot">${GR.got.map(id=>`<i><img src="${gIcon(id)}" alt=""></i>`).join("")}</div><p>מָצָאתָ ${ROUND} אוֹצָרוֹת</p>
+    <div class="row"><button class="kb kb-g" id="gAgain">עוֹד סִבּוּב</button><button class="kb kb-b" id="gLevel">רָמָה אַחֶרֶת</button><button class="kb kb-v" id="gToHall">חֲדַר הַמִּשְׂחָקִים</button></div></div>`;
+  d.hidden=false; chime(); gStars(d.firstElementChild);
+  $("gAgain").onclick=()=>startRound(GR.n); $("gLevel").onclick=openLevels; $("gToHall").onclick=()=>{ paintHall(); gView("gHall"); }; }
+$("gamesBtn").onclick=openGames;
+$("gamesNew").hidden = !!store.get("ori.games.seen", false);
+["gHome1","gHome2","gHome3"].forEach(k=>$(k).onclick=openHome);
+$("gBack1").onclick=()=>{ paintHall(); gView("gHall"); };
+$("gBack2").onclick=openLevels;
+
 /* install as an app (home-screen icon, opens full screen without the address bar) */
 const standalone = matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: standalone)").matches;
 let installEvt=null;
