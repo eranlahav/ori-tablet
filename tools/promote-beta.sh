@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ -f beta/index.html ] || { echo "no beta/ folder"; exit 1; }
-for item in index.html manifest.webmanifest sw.js art cues icons; do
+for item in index.html manifest.webmanifest sw.js school.js art cues icons; do
   rm -rf "./$item"
   cp -R "beta/$item" "./$item"
 done

@@ -116,6 +116,9 @@ svg{flex-shrink:0}
 .unitbox{display:flex;align-items:baseline;justify-content:center;padding:0 30px;border-radius:48px;background:rgba(255,253,247,.55)}
 .u{position:relative;display:inline-block;font-family:var(--word);line-height:1.3;font-weight:700;letter-spacing:.03em;white-space:nowrap}
 .u .ov{position:absolute;top:0;right:0;color:var(--ink)}
+/* vowel cue labels: the letters stay ink, only the vowel mark keeps the sound colour (teacher, 2026-11-19) */
+.nk{position:relative;display:inline-block;font-style:normal}
+.nk .ov{position:absolute;top:0;right:0;font-style:normal;color:var(--ink)}
 .u.big{font-size:calc(min(26vh,17vw) * var(--scale))}
 .u.side{font-size:calc(min(9vh,6vw) * var(--scale));color:var(--faint-word)}
 .u.whole{font-size:calc(min(22vh,13vw) * var(--scale))}
@@ -158,6 +161,9 @@ body.quiet .bar button:active,body.quiet .top .kb-v:active{transform:none}
 body.quiet .bar .ic{background:none;box-shadow:none}
 body.quiet #bOk .ic{color:#6FCB86} body.quiet #bAgain .ic{color:var(--amber)} body.quiet #bWhole .ic{color:#7FAEF2}
 body.quiet #quietBtn{box-shadow:inset 0 0 0 2px var(--amber);color:var(--amber)}
+#colorBtn b{font-family:var(--word);font-size:34px;line-height:1;font-weight:700;color:currentColor}
+body.tint #colorBtn{box-shadow:inset 0 0 0 2px #E8604E}
+body.tint #colorBtn b{color:#E8604E}
 body.quiet .rec{background:none!important;box-shadow:none!important;padding:0 6px}
 body.quiet .rec span{display:none}
 body.quiet .rec.off{display:none}
@@ -356,6 +362,46 @@ body.quiet .rec.off{display:none}
 
 /* cue picker: Ori picks the cue that helps him most */
 .cpick{z-index:12;overflow:auto}
+/* school texts */
+.schoolbtn{padding:0 16px!important}
+.school .starttop{flex-wrap:wrap}
+.stitle{flex:1;font-size:clamp(30px,5.4vh,48px);display:flex;align-items:center;gap:12px}
+.starttop .sadd{height:72px;font-size:24px;padding:0 22px;border-radius:20px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:20px}
+.scard{position:relative;background:var(--paper);color:var(--ink);border-radius:24px;padding:22px 22px 16px;display:flex;flex-direction:column;gap:10px;text-align:right;box-shadow:0 7px 0 #B9A478,0 14px 20px rgba(0,0,0,.35);min-height:170px;background-image:repeating-linear-gradient(transparent 0 38px,rgba(90,120,200,.18) 38px 40px)}
+.scard:active{transform:translateY(5px)}
+.scard .st{font-family:var(--word);font-size:34px;font-weight:700;line-height:1.15;padding-inline-end:56px}
+.scard .sx{font-family:var(--word);font-size:20px;color:var(--dim-on-paper);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.scard .sp{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:var(--dim-on-paper);margin-top:auto}
+.scard .sp i{flex:1;height:10px;border-radius:10px;background:rgba(0,0,0,.1);overflow:hidden;display:block}
+.scard .sp i b{display:block;height:100%;background:#27853D;border-radius:10px}
+.scard.done .st::after{content:" ✓";color:#27853D}
+.scard.now{box-shadow:0 0 0 5px var(--amber),0 7px 0 #B9A478}
+.scard .sedit{position:absolute;top:12px;left:12px;width:56px;height:56px;border-radius:16px;background:rgba(42,34,51,.1);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.scard .warn{font-size:17px;font-weight:800;color:#A4530D}
+.sempty{grid-column:1/-1;background:var(--surface);border-radius:24px;padding:28px;font-size:22px;line-height:1.5;color:var(--ink-on-dark)}
+.sed{z-index:12;overflow:auto}
+.sed .starttop h2{margin:0;font-size:28px;flex:1}
+.sedcols{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:0;flex:1}
+@media (orientation:portrait){.sedcols{grid-template-columns:1fr}}
+.sedin,.sedout{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sedl{display:flex;flex-direction:column;gap:6px;font-size:19px;font-weight:800;color:var(--ink-on-dark)}
+div.sedl{flex-direction:row;align-items:center;justify-content:space-between}
+div.sedl .pbtn{flex:none;min-height:48px}
+.sed input,.sed textarea{font-family:var(--word);font-size:26px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 14px;width:100%}
+.sed textarea{min-height:38vh;flex:1;line-height:1.6;resize:vertical}
+.sedsum{font-size:20px;font-weight:800;color:var(--ink-on-dark)}
+.sedissues{display:flex;flex-direction:column;gap:6px}
+.sedissues div{background:#5A3A12;color:#FFE2B8;border-radius:12px;padding:8px 12px;font-size:18px}
+.sedissues b{font-family:var(--word);font-size:22px}
+.sedpages{display:flex;flex-direction:column;gap:8px}
+.sedpg{background:var(--paper);color:var(--ink);border-radius:14px;padding:8px 12px;font-family:var(--word);font-size:26px;line-height:1.5;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sedpg small{font-family:system-ui,sans-serif;font-size:15px;font-weight:800;color:var(--dim-on-paper);min-width:40px}
+.sedpg .w{white-space:nowrap}
+.sedpg .w i{font-style:normal;color:#A99B85;font-size:.7em;padding:0 1px}
+.sedpg .w.bad{background:#FFD18A;border-radius:6px;box-shadow:0 0 0 3px #FFD18A}
+body.school .main .art{display:none}
+.sart{position:absolute;inset:0;background:var(--paper);background-image:repeating-linear-gradient(transparent 0 46px,rgba(90,120,200,.2) 46px 48px);display:flex;align-items:center;justify-content:center;color:#356FCB;font-size:min(30vh,30vw)}
 .cpick .starttop h2{margin:0;font-size:30px;flex:1}
 .cpgrp h3{margin:10px 0 10px;color:var(--amber);font-size:22px}
 .cpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
@@ -408,6 +454,7 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
 <section class="screen home" id="start">
   <div class="starttop" id="startTop">
     <button class="kb kb-g roombtn" id="roomBtn"><span class="av" id="homeAvatar"></span><span>הַחֶדֶר שֶׁלִּי</span><small>אוֹצָרוֹת</small></button>
+    <button class="kb kb-b roombtn schoolbtn" id="schoolBtn" aria-label="סיפורים מבית הספר"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span>בֵּית הַסֵּפֶר</span></button>
     <span style="margin-inline-end:auto"></span>
     <span class="rec" id="homeRec" hidden><i></i><span>מקליט</span><span class="t" id="homeRecTime"></span></span>
     <button class="kb kb-v" id="installBtn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v8M9 12l3 3 3-3"/></svg>הוסף למסך הבית</button>
@@ -454,6 +501,37 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
   <section class="shelf"><div class="sh"><h3>הָאוֹתִיּוֹת שֶׁל אוֹרִי</h3><span class="cnt">כל אות נפתחת אחרי 3 קריאות נכונות</span></div><div class="letters" id="roomLetters"></div></section>
 </section>
 
+<!-- SCHOOL TEXTS (2026-11-20): texts from the teacher, pasted with nikud by a parent; read with the same engine, no art -->
+<section class="screen room school" id="school" hidden>
+  <div class="starttop">
+    <button class="kb kb-v" id="schoolHome"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>מסך הבית</button>
+    <h1 class="title stitle"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg> סִפּוּרִים מִבֵּית הַסֵּפֶר</h1>
+    <button class="kb kb-g sadd" id="schoolAdd" aria-label="הוספת טקסט חדש"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>טֶקְסְט חָדָשׁ</span></button>
+  </div>
+  <div class="sgrid" id="schoolList"></div>
+</section>
+<section class="screen sed" id="schoolEd" hidden>
+  <div class="starttop">
+    <button class="kb kb-v" id="sedCancel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>ביטול</button>
+    <h2 id="sedTitle">טקסט חדש מבית הספר</h2>
+    <button class="kb kb-r" id="sedDel" hidden>מחק</button>
+    <button class="kb kb-g" id="sedSave">שמור</button>
+  </div>
+  <div class="sedcols">
+    <div class="sedin">
+      <label class="sedl">שם הסיפור<input id="sedName" maxlength="60" placeholder="למשל: הַחָתוּל שֶׁל דָּנָה" autocomplete="off"></label>
+      <div class="sedl">הטקסט, עם ניקוד <button class="pbtn" id="sedPaste" type="button">הדבק מהלוח</button></div>
+      <textarea id="sedText" dir="rtl" spellcheck="false" placeholder="מדביקים כאן את הטקסט המנוקד מהמורה."></textarea>
+      <div class="hint">כל משפט (נגמר ב . ! ? :) או שורה הוא דף. משפט ארוך מ־7 מילים מתחלק לבד, קודם בפסיק. שורה ריקה תמיד מתחילה דף חדש.<br>מילה בלי ניקוד לא מנחשים: היא מסומנת כאן בכתום, ואורי יקרא אותה כמילה שלמה בלי רמזים. עדיף להוסיף לה ניקוד (למשל בנקדן של דיקטה).</div>
+    </div>
+    <div class="sedout">
+      <div class="sedsum" id="sedSum"></div>
+      <div class="sedissues" id="sedIssues"></div>
+      <div class="sedpages" id="sedPages"></div>
+    </div>
+  </div>
+</section>
+
 <!-- CUE PICKER (parent panel → בחירת רמזים) -->
 <section class="screen cpick" id="cuePick" hidden>
   <div class="starttop"><button class="kb kb-v" id="cpBack"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span id="cpBackLbl">סגור</span></button><h2 id="cpTitle">בּוֹחֲרִים רְמָזִים</h2></div>
@@ -468,6 +546,7 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
     <button class="kb kb-v rec off" id="recBadge" aria-label="מצב הקלטה, פתיחת פאנל הורה"><i></i><span id="recTxt">לא מקליט</span><span class="t" id="recTime"></span></button>
     <div class="prog"><div class="dots" id="dots"></div><b id="pageLbl"></b></div>
     <button class="kb kb-v ib" id="quietBtn" aria-label="מצב שקט"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <button class="kb kb-v ib" id="colorBtn" aria-label="אותיות צבועות או שחורות"><b>אַ</b></button>
     <button class="kb kb-v ib" id="markBtn" aria-label="סימון רגע בהקלטה"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg></button>
     <button class="kb kb-v ib" id="fsBtn" aria-label="מסך מלא"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
@@ -568,7 +647,8 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
           <label>גודל טקסט <input type="range" id="scale" min="0.75" max="1.25" step="0.05"></label>
           <div class="seg" data-set="theme"><button data-v="dark">לילה חם</button><button data-v="sepia">ספיה</button></div>
           <div style="font-size:19px;font-weight:700">צבע לפי צליל הניקוד</div>
-          <div class="seg" data-set="color"><button data-v="nikud">רק הניקוד צבוע</button><button data-v="tint">כל היחידה צבועה</button><button data-v="off">בלי צבע</button></div>
+          <div class="hint">אורי יכול להחליף בעצמו בכל רגע בכפתור <b style="font-family:var(--word)">אַ</b> שבסרגל העליון בזמן הקריאה. הבחירה נשמרת.</div>
+          <div class="seg" data-set="color"><button data-v="nikud">אותיות שחורות, רק הניקוד צבוע</button><button data-v="tint">אותיות צבועות</button><button data-v="off">בלי צבע</button></div>
           <div class="key"><span><i style="background:#E8604E"></i>אַ אָ</span><span><i style="background:#5B93F5"></i>אִ</span><span><i style="background:#4FB877"></i>אֵ אֶ</span><span><i style="background:#F0A04A"></i>אוֹ</span><span><i style="background:#B07AE6"></i>אוּ אֻ</span></div>
           <div style="font-size:19px;font-weight:700">פונט למילה</div>
           <div class="seg fontpick" data-set="font"><button data-v="alef" style="font-family:Alef">אַלֶף</button><button data-v="noto" style="font-family:'Noto Sans Hebrew'">נוֹטוֹ</button><button data-v="rubik" style="font-family:Rubik">רוּבִּיק</button><button data-v="frank" style="font-family:'Frank Ruhl Libre'">פְרַנְק</button></div>
@@ -578,6 +658,7 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
   </div>
 </div>
 
+<script src="school.js"></script>
 <script>
 "use strict";
 /* ---------- story (approved 2026-11-15). Every ב/כ/פ has a dagesh; no final ך/ף.
@@ -759,6 +840,182 @@ const PAGES_TURTLES = [
   {reveal:3, item:"tmap", words:[ORI,W("מָצָא",["מָ","צָא"]),W("מַפַּת",["מַ","פַּת"]),W("אוֹצָר!",["אוֹ","צָר"])],
      me:{reveal:2, words:[W("מָצָאתִי",["מָ","צָא","תִי"]),W("מַפַּת",["מַ","פַּת"]),W("אוֹצָר!",["אוֹ","צָר"])]}}
 ];
+/* episodes 13-15 (2026-11-22): open-ended saga continued. Each one leans on mid-word closed syllables
+   (מִדְבָּר, אַרְגָּז, מַצְפֵּן, קַקְטוּס, אִיגְלוּ), one or two per page, repeated across pages. No soft כ/ך, no sin, no double yod. */
+/* episode 13: the treasure map from episode 12 leads to a desert. Something to learn: cactus pricks; X marks the spot. */
+const PAGES_DESERT = [
+  {reveal:3, words:[ORI,W("פָּתַח",["פָּ","תַח"]),W("אֶת",["אֶת"]),W("הַמַּפָּה.",["הַ","מַּ","פָּה"])],
+     me:{reveal:2, words:[W("פָּתַחְתִּי",["פָּ","תַחְ","תִּי"]),W("אֶת",["אֶת"]),W("הַמַּפָּה.",["הַ","מַּ","פָּה"])]}},
+  {reveal:2, words:[W("בַּמַּפָּה",["בַּ","מַּ","פָּה"]),W("יֵשׁ",["יֵשׁ"]),W("אִיקְס",["אִיקְס"]),W("אָדֹם!",["אָ","דֹם"])]},
+  {reveal:3, words:[ORI,W("וְצָ׳ארְלִי",["וְ","צָ׳ארְ","לִי"]),W("יָצְאוּ",["יָצְ","אוּ"]),W("לַמִּדְבָּר.",["לַ","מִּדְ","בָּר"])],
+     me:{reveal:3, words:[W("צָ׳ארְלִי",["צָ׳ארְ","לִי"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("יָצָאנוּ",["יָ","צָא","נוּ"]),W("לַמִּדְבָּר.",["לַ","מִּדְ","בָּר"])]}},
+  {reveal:1, words:[W("בַּמִּדְבָּר",["בַּ","מִּדְ","בָּר"]),W("חַם",["חַם"]),W("מְאֹד!",["מְ","אֹד"])]},
+  {reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("קַקְטוּס.",["קַקְ","טוּס"]),W("זְהִירוּת!",["זְ","הִי","רוּת"])]},
+  {reveal:3, words:[W("צָ׳ארְלִי",["צָ׳ארְ","לִי"]),W("מָצָא",["מָ","צָא"]),W("אֶת",["אֶת"]),W("הָאִיקְס!",["הָ","אִיקְס"])]},
+  {reveal:2, words:[ORI,W("חָפַר",["חָ","פַר"]),W("בַּחוֹל.",["בַּ","חוֹל"])],
+     me:{reveal:1, words:[W("חָפַרְתִּי",["חָ","פַרְ","תִּי"]),W("בַּחוֹל.",["בַּ","חוֹל"])]}},
+  {reveal:3, words:[W("בּוּם!",["בּוּם"]),W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("אַרְגָּז!",["אַרְ","גָּז"])]},
+  {reveal:2, item:["gold",5], words:[W("בָּאַרְגָּז",["בָּ","אַרְ","גָּז"]),W("יֵשׁ",["יֵשׁ"]),W("זָהָב!",["זָ","הָב"])]},
+  {reveal:3, item:"compass", words:[ORI,W("מָצָא",["מָ","צָא"]),W("גַּם",["גַּם"]),W("מַצְפֵּן!",["מַצְ","פֵּן"])],
+     me:{reveal:2, words:[W("מָצָאתִי",["מָ","צָא","תִי"]),W("גַּם",["גַּם"]),W("מַצְפֵּן!",["מַצְ","פֵּן"])]}}
+];
+/* episode 14: the compass leads up a snowy mountain. Builds an igloo, meets a white fox (foxes like berries). */
+const PAGES_SNOW = [
+  {reveal:2, words:[ORI,W("עָלָה",["עָ","לָה"]),W("לָהָר.",["לָ","הָר"])],
+     me:{reveal:1, words:[W("עָלִיתִי",["עָ","לִי","תִי"]),W("לָהָר.",["לָ","הָר"])]}},
+  {reveal:3, words:[W("עַל",["עַל"]),W("הָהָר",["הָ","הָר"]),W("יֵשׁ",["יֵשׁ"]),W("שֶׁלֶג!",["שֶׁ","לֶג"])]},
+  {reveal:1, item:["snowball",4], words:[ORI,W("זָרַק",["זָ","רַק"]),W("כַּדּוּר",["כַּ","דּוּר"]),W("שֶׁלֶג!",["שֶׁ","לֶג"])],
+     me:{reveal:0, words:[W("זָרַקְתִּי",["זָ","רַקְ","תִּי"]),W("כַּדּוּר",["כַּ","דּוּר"]),W("שֶׁלֶג!",["שֶׁ","לֶג"])]}},
+  {reveal:2, words:[ORI,W("בָּנָה",["בָּ","נָה"]),W("אִיגְלוּ.",["אִיגְ","לוּ"])],
+     me:{reveal:1, words:[W("בָּנִיתִי",["בָּ","נִי","תִי"]),W("אִיגְלוּ.",["אִיגְ","לוּ"])]}},
+  {reveal:1, words:[W("בָּאִיגְלוּ",["בָּ","אִיגְ","לוּ"]),W("חַם",["חַם"]),W("וְנָעִים.",["וְ","נָ","עִים"])]},
+  {reveal:2, words:[W("פִּתְאוֹם",["פִּתְ","אוֹם"]),W("בָּא",["בָּא"]),W("שׁוּעָל",["שׁוּ","עָל"]),W("לָבָן!",["לָ","בָן"])]},
+  {reveal:1, words:[W("הַשּׁוּעָל",["הַ","שּׁוּ","עָל"]),W("רָעֵב.",["רָ","עֵב"])]},
+  {reveal:3, words:[ORI,W("נָתַן",["נָ","תַן"]),W("לוֹ",["לוֹ"]),W("תּוּת.",["תּוּת"])],
+     me:{reveal:2, words:[W("נָתַתִּי",["נָ","תַ","תִּי"]),W("לוֹ",["לוֹ"]),W("תּוּת.",["תּוּת"])]}},
+  {reveal:2, item:"fox", words:[W("הַשּׁוּעָל",["הַ","שּׁוּ","עָל"]),W("חָבֵר",["חָ","בֵר"]),W("שֶׁל",["שֶׁל"]),ORI],
+     me:{reveal:1, words:[W("הַשּׁוּעָל",["הַ","שּׁוּ","עָל"]),W("חָבֵר",["חָ","בֵר"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}},
+  {reveal:3, item:["ice",3], words:[ORI,W("לָקַח",["לָ","קַח"]),W("קֶרַח",["קֶ","רַח"]),W("כָּחֹל!",["כָּ","חֹל"])],
+     me:{reveal:2, words:[W("לָקַחְתִּי",["לָ","קַחְ","תִּי"]),W("קֶרַח",["קֶ","רַח"]),W("כָּחֹל!",["כָּ","חֹל"])]}}
+];
+/* episode 15: a horse. He falls off and does not give up (לֹא וִתֵּר), carrots make the horse a friend. Lots of ס (teacher: ס/צ gap). */
+const PAGES_HORSE = [
+  {reveal:2, words:[ORI,W("רָאָה",["רָ","אָה"]),W("סוּס.",["סוּס"])],
+     me:{reveal:1, words:[W("רָאִיתִי",["רָ","אִי","תִי"]),W("סוּס.",["סוּס"])]}},
+  {reveal:1, words:[W("הַסּוּס",["הַ","סּוּס"]),W("רָץ",["רָץ"]),W("מַהֵר!",["מַ","הֵר"])]},
+  {reveal:3, words:[ORI,W("עָלָה",["עָ","לָה"]),W("עַל",["עַל"]),W("הַסּוּס.",["הַ","סּוּס"])],
+     me:{reveal:2, words:[W("עָלִיתִי",["עָ","לִי","תִי"]),W("עַל",["עַל"]),W("הַסּוּס.",["הַ","סּוּס"])]}},
+  {reveal:2, words:[W("אוֹי!",["אוֹי"]),ORI,W("נָפַל!",["נָ","פַל"])],
+     me:{reveal:1, words:[W("אוֹי!",["אוֹי"]),W("נָפַלְתִּי!",["נָ","פַלְ","תִּי"])]}},
+  {reveal:2, words:[ORI,W("לֹא",["לֹא"]),W("וִתֵּר!",["וִ","תֵּר"])],
+     me:{reveal:1, words:[W("לֹא",["לֹא"]),W("וִתַּרְתִּי!",["וִ","תַּרְ","תִּי"])]}},
+  {reveal:3, item:["carrot",3], words:[ORI,W("נָתַן",["נָ","תַן"]),W("לַסּוּס",["לַ","סּוּס"]),W("גֶּזֶר.",["גֶּ","זֶר"])],
+     me:{reveal:2, words:[W("נָתַתִּי",["נָ","תַ","תִּי"]),W("לַסּוּס",["לַ","סּוּס"]),W("גֶּזֶר.",["גֶּ","זֶר"])]}},
+  {reveal:1, words:[W("הַסּוּס",["הַ","סּוּס"]),W("אָהַב",["אָ","הַב"]),W("אֶת",["אֶת"]),W("הַגֶּזֶר!",["הַ","גֶּ","זֶר"])]},
+  {reveal:3, words:[ORI,W("עָלָה",["עָ","לָה"]),W("עוֹד",["עוֹד"]),W("פַּעַם.",["פַּ","עַם"])],
+     me:{reveal:2, words:[W("עָלִיתִי",["עָ","לִי","תִי"]),W("עוֹד",["עוֹד"]),W("פַּעַם.",["פַּ","עַם"])]}},
+  {reveal:3, words:[W("הַפַּעַם",["הַ","פַּ","עַם"]),ORI,W("לֹא",["לֹא"]),W("נָפַל!",["נָ","פַל"])],
+     me:{reveal:2, words:[W("הַפַּעַם",["הַ","פַּ","עַם"]),W("לֹא",["לֹא"]),W("נָפַלְתִּי!",["נָ","פַלְ","תִּי"])]}},
+  {reveal:2, item:"horse", words:[ORI,W("וְהַסּוּס",["וְ","הַ","סּוּס"]),W("דּוֹהֲרִים!",["דּוֹ","הֲ","רִים"])],
+     me:{reveal:2, words:[W("הַסּוּס",["הַ","סּוּס"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("דּוֹהֲרִים!",["דּוֹ","הֲ","רִים"])]}}
+];
+/* episodes 16-18 (2026-11-24, Eran asked for: furnace recipes, fighting skeletons and creepers, a zoo for the animals he found).
+   Kept at the level of 13-15: short pages, at most one mid-word closed syllable per page (מַתְכּוֹן, לְמַעְלָה, מִתְפּוֹצֵץ, בַּמְבּוּק),
+   lots of repeated patterns from earlier episodes (נָתַן ... לַ..., פִּתְאוֹם בָּא, יָרָה, הֵרִים אֶת הַמָּגֵן, לַ... יֵשׁ ...). No soft כ/ך, no sin, no ף.
+   Everyday Minecraft words: תַּנּוּר, תַּפּוּד, סְקֶלֶטוֹן, קְרִיפֶּר. Bees live in a כַּוֶּרֶת. */
+/* episode 16: the furnace. Something to learn: a furnace needs fuel below (wood) and the food on top; what goes in raw comes out cooked. */
+const PAGES_COOK = [
+  {reveal:1, words:[ORI,W("רָעֵב.",["רָ","עֵב"])],
+     me:{reveal:1, words:[W("אֲנִי",["אֲ","נִי"]),W("רָעֵב.",["רָ","עֵב"])]}},
+  {reveal:2, item:"furnace", words:[ORI,W("בָּנָה",["בָּ","נָה"]),W("תַּנּוּר.",["תַּ","נּוּר"])],
+     me:{reveal:1, words:[W("בָּנִיתִי",["בָּ","נִי","תִי"]),W("תַּנּוּר.",["תַּ","נּוּר"])]}},
+  {reveal:2, words:[W("בַּתַּנּוּר",["בַּ","תַּ","נּוּר"]),W("יֵשׁ",["יֵשׁ"]),W("אֵשׁ!",["אֵשׁ"])]},
+  {reveal:2, words:[ORI,W("תָּפַס",["תָּ","פַס"]),W("דָּג.",["דָּג"])],
+     me:{reveal:1, words:[W("תָּפַסְתִּי",["תָּ","פַסְ","תִּי"]),W("דָּג.",["דָּג"])]}},
+  {reveal:3, words:[W("לְמַטָּה",["לְ","מַ","טָּה"]),W("עֵץ,",["עֵץ"]),W("לְמַעְלָה",["לְ","מַעְ","לָה"]),W("דָּג.",["דָּג"])]},
+  {reveal:3, words:[ORI,W("נָתַן",["נָ","תַן"]),W("לַתַּנּוּר",["לַ","תַּ","נּוּר"]),W("דָּג.",["דָּג"])],
+     me:{reveal:2, words:[W("נָתַתִּי",["נָ","תַ","תִּי"]),W("לַתַּנּוּר",["לַ","תַּ","נּוּר"]),W("דָּג.",["דָּג"])]}},
+  {reveal:1, item:["fish",2], words:[W("יָצָא",["יָ","צָא"]),W("דָּג",["דָּג"]),W("חַם",["חַם"]),W("וְטָעִים!",["וְ","טָ","עִים"])]},
+  {reveal:3, words:[ORI,W("נָתַן",["נָ","תַן"]),W("דָּג",["דָּג"]),W("לְצָ׳ארְלִי.",["לְ","צָ׳ארְ","לִי"])],
+     me:{reveal:2, words:[W("נָתַתִּי",["נָ","תַ","תִּי"]),W("דָּג",["דָּג"]),W("לְצָ׳ארְלִי.",["לְ","צָ׳ארְ","לִי"])]}},
+  {reveal:2, item:["potato",3], words:[W("מֵהַתַּנּוּר",["מֵ","הַ","תַּ","נּוּר"]),W("יָצָא",["יָ","צָא"]),W("תַּפּוּד!",["תַּ","פּוּד"])]},
+  {reveal:3, item:"recipe", words:[W("זֶה",["זֶה"]),W("הַמַּתְכּוֹן",["הַ","מַּתְ","כּוֹן"]),W("שֶׁל",["שֶׁל"]),ORI],
+     me:{reveal:2, words:[W("זֶה",["זֶה"]),W("הַמַּתְכּוֹן",["הַ","מַּתְ","כּוֹן"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}}
+];
+/* episode 17: the night. Something to learn: a shield stops arrows; a creeper goes white before it explodes, so you run away.
+   A lot of צ (teacher: ס/צ gap) in מִתְפּוֹצֵץ / הִתְפּוֹצֵץ, and ס in סְקֶלֶטוֹן. */
+const PAGES_MOBS = [
+  {reveal:2, words:[ORI,W("יָצָא",["יָ","צָא"]),W("בַּלַּיְלָה.",["בַּ","לַּיְ","לָה"])],
+     me:{reveal:1, words:[W("יָצָאתִי",["יָ","צָא","תִי"]),W("בַּלַּיְלָה.",["בַּ","לַּיְ","לָה"])]}},
+  {reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("סְקֶלֶטוֹן!",["סְ","קֶ","לֶ","טוֹן"])]},
+  {reveal:2, words:[W("הַסְּקֶלֶטוֹן",["הַ","סְּ","קֶ","לֶ","טוֹן"]),W("יָרָה",["יָ","רָה"]),W("חֵץ!",["חֵץ"])]},
+  {reveal:3, item:["arrow",3], words:[ORI,W("הֵרִים",["הֵ","רִים"]),W("אֶת",["אֶת"]),W("הַמָּגֵן.",["הַ","מָּ","גֵן"])],
+     me:{reveal:2, words:[W("הֵרַמְתִּי",["הֵ","רַמְ","תִּי"]),W("אֶת",["אֶת"]),W("הַמָּגֵן.",["הַ","מָּ","גֵן"])]}},
+  {reveal:3, item:["bone",2], words:[ORI,W("הִכָּה",["הִ","כָּה"]),W("אֶת",["אֶת"]),W("הַסְּקֶלֶטוֹן!",["הַ","סְּ","קֶ","לֶ","טוֹן"])],
+     me:{reveal:2, words:[W("הִכֵּיתִי",["הִ","כֵּי","תִי"]),W("אֶת",["אֶת"]),W("הַסְּקֶלֶטוֹן!",["הַ","סְּ","קֶ","לֶ","טוֹן"])]}},
+  {reveal:2, words:[W("פִּתְאוֹם",["פִּתְ","אוֹם"]),W("בָּא",["בָּא"]),W("קְרִיפֶּר!",["קְ","רִי","פֶּר"])]},
+  {reveal:2, words:[W("זְהִירוּת!",["זְ","הִי","רוּת"]),W("הוּא",["הוּא"]),W("מִתְפּוֹצֵץ!",["מִתְ","פּוֹ","צֵץ"])]},
+  {reveal:2, words:[ORI,W("רָץ",["רָץ"]),W("מַהֵר!",["מַ","הֵר"])],
+     me:{reveal:1, words:[W("רַצְתִּי",["רַצְ","תִּי"]),W("מַהֵר!",["מַ","הֵר"])]}},
+  {reveal:0, words:[W("בּוּם!",["בּוּם"]),W("הַקְּרִיפֶּר",["הַ","קְּ","רִי","פֶּר"]),W("הִתְפּוֹצֵץ!",["הִתְ","פּוֹ","צֵץ"])]},
+  {reveal:3, words:[W("צָ׳ארְלִי",["צָ׳ארְ","לִי"]),W("שָׁמַר",["שָׁ","מַר"]),W("עַל",["עַל"]),ORI],
+     me:{reveal:2, words:[W("צָ׳ארְלִי",["צָ׳ארְ","לִי"]),W("שָׁמַר",["שָׁ","מַר"]),W("עָלַי.",["עָ","לַי"])]}}
+];
+/* episode 18: the zoo, with a pen for every animal from earlier episodes: the panda (2), the turtles (12), the white fox (14),
+   the horse (15), the bees (11, in a כַּוֶּרֶת) and Charlie on guard. Something to learn: each animal needs its own food and home.
+   One pattern repeats on purpose: לַ... יֵשׁ ... */
+const PAGES_ZOO = [
+  {reveal:3, words:[ORI,W("בָּנָה",["בָּ","נָה"]),W("גַּן",["גַּן"]),W("חַיּוֹת!",["חַ","יּוֹת"])],
+     me:{reveal:2, words:[W("בָּנִיתִי",["בָּ","נִי","תִי"]),W("גַּן",["גַּן"]),W("חַיּוֹת!",["חַ","יּוֹת"])]}},
+  {reveal:2, words:[W("הַפַּנְדָּה",["הַ","פַּנְ","דָּה"]),W("בָּא",["בָּא"]),W("לַגַּן!",["לַ","גַּן"])]},
+  {reveal:2, item:["bamboo",3], words:[W("לַפַּנְדָּה",["לַ","פַּנְ","דָּה"]),W("יֵשׁ",["יֵשׁ"]),W("בַּמְבּוּק.",["בַּמְ","בּוּק"])]},
+  {reveal:2, words:[W("לַצָּבִים",["לַ","צָּ","בִים"]),W("יֵשׁ",["יֵשׁ"]),W("מַיִם.",["מַ","יִם"])]},
+  {reveal:2, words:[W("לַשּׁוּעָל",["לַ","שּׁוּ","עָל"]),W("יֵשׁ",["יֵשׁ"]),W("תּוּת.",["תּוּת"])]},
+  {reveal:2, words:[W("לַסּוּס",["לַ","סּוּס"]),W("יֵשׁ",["יֵשׁ"]),W("גֶּזֶר.",["גֶּ","זֶר"])]},
+  {reveal:2, words:[W("הַדְּבוֹרִים",["הַ","דְּ","בוֹ","רִים"]),W("גָּרוֹת",["גָּ","רוֹת"]),W("בַּכַּוֶּרֶת.",["בַּ","כַּ","וֶּ","רֶת"])]},
+  {reveal:3, words:[W("צָ׳ארְלִי",["צָ׳ארְ","לִי"]),W("שׁוֹמֵר",["שׁוֹ","מֵר"]),W("עַל",["עַל"]),W("הַגַּן.",["הַ","גַּן"])]},
+  {reveal:2, item:"sign", words:[ORI,W("תָּלָה",["תָּ","לָה"]),W("שֶׁלֶט.",["שֶׁ","לֶט"])],
+     me:{reveal:1, words:[W("תָּלִיתִי",["תָּ","לִי","תִי"]),W("שֶׁלֶט.",["שֶׁ","לֶט"])]}},
+  {reveal:3, words:[W("גַּן",["גַּן"]),W("הַחַיּוֹת",["הַ","חַ","יּוֹת"]),W("שֶׁל",["שֶׁל"]),ORI],
+     me:{reveal:2, words:[W("גַּן",["גַּן"]),W("הַחַיּוֹת",["הַ","חַ","יּוֹת"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}}
+];
+/* episodes 19-21 (2026-12-12, Eran asked for: a Hanukkah story, a ghast, piglins).
+   Kept at the level of 13-18: short pages, at most one mid-word closed syllable per page in the name version
+   (לַיְלָה, יָצְאוּ, דִּמְעָה, פִּיגְלִין, קַסְדַּת, בַּיְתָה), lots of repeated patterns (בָּנָה, לָקַח, פִּתְאוֹם בָּא, יָרָה, הִכָּה אֶת,
+   מָצָא, נָתַן לוֹ, ... חָבֵר שֶׁל אוֹרִי, בָּאוּ הַבַּיְתָה). No soft כ/ך, no sin, no ף.
+   Kids' words: גָּאסְט, פִּיגְלִין, סְבִיבוֹן, לְבִיבוֹת. */
+/* episode 19: Hanukkah on the island. Something to learn: one more candle every night until eight; the sevivon's letters נ ג ה פ = נֵס גָּדוֹל הָיָה פֹּה.
+   The potato and the furnace from episode 16 make the latkes. */
+const PAGES_HANUKKAH = [
+  {reveal:1, words:[W("הַיּוֹם",["הַ","יּוֹם"]),W("חֲנֻכָּה!",["חֲ","נֻ","כָּה"])]},
+  {reveal:2, item:"menorah", words:[ORI,W("בָּנָה",["בָּ","נָה"]),W("חֲנֻכִּיָּה.",["חֲ","נֻ","כִּ","יָּה"])],
+     me:{reveal:1, words:[W("בָּנִיתִי",["בָּ","נִי","תִי"]),W("חֲנֻכִּיָּה.",["חֲ","נֻ","כִּ","יָּה"])]}},
+  {reveal:2, words:[W("בַּחֲנֻכִּיָּה",["בַּ","חֲ","נֻ","כִּ","יָּה"]),W("יֵשׁ",["יֵשׁ"]),W("נֵרוֹת.",["נֵ","רוֹת"])]},
+  {reveal:2, words:[ORI,W("לָקַח",["לָ","קַח"]),W("מַצִּית.",["מַ","צִּית"])],
+     me:{reveal:1, words:[W("לָקַחְתִּי",["לָ","קַחְ","תִּי"]),W("מַצִּית.",["מַ","צִּית"])]}},
+  {reveal:2, words:[W("נֵר",["נֵר"]),W("אֶחָד",["אֶ","חָד"]),W("דּוֹלֵק!",["דּוֹ","לֵק"])]},
+  {reveal:3, words:[W("עוֹד",["עוֹד"]),W("לַיְלָה,",["לַיְ","לָה"]),W("עוֹד",["עוֹד"]),W("נֵר.",["נֵר"])]},
+  {reveal:2, words:[W("שְׁמוֹנָה",["שְׁ","מוֹ","נָה"]),W("נֵרוֹת",["נֵ","רוֹת"]),W("דּוֹלְקִים!",["דּוֹלְ","קִים"])]},
+  {reveal:2, item:["latke",4], words:[W("מֵהַתַּנּוּר",["מֵ","הַ","תַּ","נּוּר"]),W("יָצְאוּ",["יָצְ","אוּ"]),W("לְבִיבוֹת!",["לְ","בִי","בוֹת"])]},
+  {reveal:2, item:"sevivon", words:[W("לְאוֹרִי",["לְ","אוֹ","רִי"]),W("יֵשׁ",["יֵשׁ"]),W("סְבִיבוֹן!",["סְ","בִי","בוֹן"])],
+     me:{reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("לִי",["לִי"]),W("סְבִיבוֹן!",["סְ","בִי","בוֹן"])]}},
+  {reveal:0, words:[W("נֵס",["נֵס"]),W("גָּדוֹל",["גָּ","דוֹל"]),W("הָיָה",["הָ","יָה"]),W("פֹּה!",["פֹּה"])]}
+];
+/* episode 20: back in the fire world, a ghast. Something to learn: hit the ghast's fireball back with the sword and it flies back to the ghast. */
+const PAGES_GHAST = [
+  {reveal:2, words:[W("שׁוּב",["שׁוּב"]),W("עוֹלַם",["עוֹ","לַם"]),W("הָאֵשׁ!",["הָ","אֵשׁ"])]},
+  {reveal:2, words:[W("פִּתְאוֹם",["פִּתְ","אוֹם"]),W("בָּא",["בָּא"]),W("גָּאסְט!",["גָּאסְט"])]},
+  {reveal:2, words:[W("הַגָּאסְט",["הַ","גָּאסְט"]),W("גָּדוֹל",["גָּ","דוֹל"]),W("וְלָבָן.",["וְ","לָ","בָן"])]},
+  {reveal:2, words:[W("הַגָּאסְט",["הַ","גָּאסְט"]),W("פָּתַח",["פָּ","תַח"]),W("פֶּה!",["פֶּה"])]},
+  {reveal:2, words:[W("הוּא",["הוּא"]),W("יָרָה",["יָ","רָה"]),W("כַּדּוּר",["כַּ","דּוּר"]),W("אֵשׁ!",["אֵשׁ"])]},
+  {reveal:3, words:[ORI,W("הִכָּה",["הִ","כָּה"]),W("אֶת",["אֶת"]),W("הַכַּדּוּר!",["הַ","כַּ","דּוּר"])],
+     me:{reveal:2, words:[W("הִכֵּיתִי",["הִ","כֵּי","תִי"]),W("אֶת",["אֶת"]),W("הַכַּדּוּר!",["הַ","כַּ","דּוּר"])]}},
+  {reveal:2, words:[W("הַכַּדּוּר",["הַ","כַּ","דּוּר"]),W("חָזַר",["חָ","זַר"]),W("לַגָּאסְט!",["לַ","גָּאסְט"])]},
+  {reveal:2, words:[W("בּוּם!",["בּוּם"]),W("הַגָּאסְט",["הַ","גָּאסְט"]),W("נָפַל.",["נָ","פַל"])]},
+  {reveal:2, item:"tear", words:[ORI,W("מָצָא",["מָ","צָא"]),W("דִּמְעָה.",["דִּמְ","עָה"])],
+     me:{reveal:1, words:[W("מָצָאתִי",["מָ","צָא","תִי"]),W("דִּמְעָה.",["דִּמְ","עָה"])]}},
+  {reveal:2, words:[ORI,W("לֹא",["לֹא"]),W("פָּחַד!",["פָּ","חַד"])],
+     me:{reveal:1, words:[W("לֹא",["לֹא"]),W("פָּחַדְתִּי!",["פָּ","חַדְ","תִּי"])]}}
+];
+/* episode 21: piglins, still in the fire world. Something to learn: piglins get angry unless you wear gold; they love gold and trade for it. */
+const PAGES_PIGLIN = [
+  {reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("פִּיגְלִין!",["פִּיגְ","לִין"])]},
+  {reveal:1, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("כּוֹעֵס!",["כּוֹ","עֵס"])]},
+  {reveal:2, words:[W("לְאוֹרִי",["לְ","אוֹ","רִי"]),W("יֵשׁ",["יֵשׁ"]),W("זָהָב.",["זָ","הָב"])],
+     me:{reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("לִי",["לִי"]),W("זָהָב.",["זָ","הָב"])]}},
+  {reveal:3, item:"ghelmet", words:[ORI,W("חָבַשׁ",["חָ","בַשׁ"]),W("קַסְדַּת",["קַסְ","דַּת"]),W("זָהָב.",["זָ","הָב"])],
+     me:{reveal:2, words:[W("חָבַשְׁתִּי",["חָ","בַשְׁ","תִּי"]),W("קַסְדַּת",["קַסְ","דַּת"]),W("זָהָב.",["זָ","הָב"])]}},
+  {reveal:2, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("לֹא",["לֹא"]),W("כּוֹעֵס!",["כּוֹ","עֵס"])]},
+  {reveal:2, words:[W("פִּיגְלִין",["פִּיגְ","לִין"]),W("אוֹהֵב",["אוֹ","הֵב"]),W("זָהָב!",["זָ","הָב"])]},
+  {reveal:3, words:[ORI,W("נָתַן",["נָ","תַן"]),W("לוֹ",["לוֹ"]),W("זָהָב.",["זָ","הָב"])],
+     me:{reveal:2, words:[W("נָתַתִּי",["נָ","תַ","תִּי"]),W("לוֹ",["לוֹ"]),W("זָהָב.",["זָ","הָב"])]}},
+  {reveal:3, item:"potion", words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("נָתַן",["נָ","תַן"]),W("לְאוֹרִי",["לְ","אוֹ","רִי"]),W("שִׁקּוּי!",["שִׁ","קּוּי"])],
+     me:{reveal:3, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("נָתַן",["נָ","תַן"]),W("לִי",["לִי"]),W("שִׁקּוּי!",["שִׁ","קּוּי"])]}},
+  {reveal:2, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("חָבֵר",["חָ","בֵר"]),W("שֶׁל",["שֶׁל"]),ORI],
+     me:{reveal:1, words:[W("הַפִּיגְלִין",["הַ","פִּיגְ","לִין"]),W("חָבֵר",["חָ","בֵר"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}},
+  {reveal:3, words:[ORI,W("וְצָ׳ארְלִי",["וְ","צָ׳ארְ","לִי"]),W("בָּאוּ",["בָּ","אוּ"]),W("הַבַּיְתָה.",["הַ","בַּיְ","תָה"])],
+     me:{reveal:3, words:[W("צָ׳ארְלִי",["צָ׳ארְ","לִי"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("בָּאנוּ",["בָּא","נוּ"]),W("הַבַּיְתָה.",["הַ","בַּיְ","תָה"])]}}
+];
 /* collectible items: one slot each in the room; a page that gives an item says item:"id" or item:["id",count].
    future:true = waits for a later episode (shown as a silhouette, so there is something to look forward to). */
 const ITEMS = [
@@ -770,6 +1027,9 @@ const ITEMS = [
   {id:"diamond", name:"דַּיְמוֹנְד"}, {id:"dpick", name:"דַּיְמוֹנְד פִּיקְאַקְס"}, {id:"flint", name:"מַצִּית"}, {id:"dog", name:"צָ׳ארְלִי הַכֶּלֶב"},
   {id:"obsidian", name:"אוֹבְּסִידִיאַן"},
   {id:"firerod", name:"בְּלֵיז רוֹד"}, {id:"flower", name:"פֶּרַח"}, {id:"honey", name:"דְּבַשׁ"}, {id:"turtle", name:"צָב"}, {id:"tmap", name:"מַפַּת אוֹצָר"},
+  {id:"gold", name:"זָהָב"}, {id:"compass", name:"מַצְפֵּן"}, {id:"snowball", name:"כַּדּוּר שֶׁלֶג"}, {id:"fox", name:"שׁוּעָל"}, {id:"ice", name:"קֶרַח"}, {id:"carrot", name:"גֶּזֶר"}, {id:"horse", name:"סוּס"},
+  {id:"furnace", name:"תַּנּוּר"}, {id:"fish", name:"דָּג"}, {id:"potato", name:"תַּפּוּד"}, {id:"recipe", name:"מַתְכּוֹן"}, {id:"bamboo", name:"בַּמְבּוּק"}, {id:"sign", name:"שֶׁלֶט"},
+  {id:"menorah", name:"חֲנֻכִּיָּה"}, {id:"latke", name:"לְבִיבָה"}, {id:"sevivon", name:"סְבִיבוֹן"}, {id:"tear", name:"דִּמְעַת גָּאסְט"}, {id:"ghelmet", name:"קַסְדַּת זָהָב"}, {id:"potion", name:"שִׁקּוּי"},
   {id:"eye", name:"עַיִן", future:true}, {id:"egg", name:"בֵּיצַת דְּרָקוֹן", future:true}
 ];
 const ITEM = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
@@ -786,7 +1046,16 @@ const STORIES = [
   {id:"portal", title:"פֶּרֶק 9: הַפּוֹרְטָל", short:"הַפּוֹרְטָל", art:"art/s9/", day:[1], cover:8, pages:PAGES_PORTAL},
   {id:"fire", title:"פֶּרֶק 10: עוֹלַם הָאֵשׁ", short:"עוֹלַם הָאֵשׁ", art:"art/s10/", day:[], cover:7, pages:PAGES_FIRE},
   {id:"bees", title:"פֶּרֶק 11: הַדְּבוֹרִים", short:"הַדְּבוֹרִים", art:"art/s11/", day:[1,2,3,4,5,6], cover:5, pages:PAGES_BEES},
-  {id:"turtles", title:"פֶּרֶק 12: הַצָּבִים", short:"הַצָּבִים", art:"art/s12/", day:[], cover:5, pages:PAGES_TURTLES}
+  {id:"turtles", title:"פֶּרֶק 12: הַצָּבִים", short:"הַצָּבִים", art:"art/s12/", day:[], cover:5, pages:PAGES_TURTLES},
+  {id:"desert", title:"פֶּרֶק 13: הַמִּדְבָּר", short:"הַמִּדְבָּר", art:"art/s13/", day:[], cover:9, pages:PAGES_DESERT},
+  {id:"snow", title:"פֶּרֶק 14: הַשֶּׁלֶג", short:"הַשֶּׁלֶג", art:"art/s14/", day:[], cover:4, pages:PAGES_SNOW},
+  {id:"horse", title:"פֶּרֶק 15: הַסּוּס", short:"הַסּוּס", art:"art/s15/", day:[], cover:8, pages:PAGES_HORSE},
+  {id:"cook", title:"פֶּרֶק 16: הַתַּנּוּר", short:"הַתַּנּוּר", art:"art/s16/", day:[], cover:7, pages:PAGES_COOK},
+  {id:"mobs", title:"פֶּרֶק 17: הַקְּרִיפֶּר", short:"הַקְּרִיפֶּר", art:"art/s17/", day:[], cover:7, pages:PAGES_MOBS},
+  {id:"zoo", title:"פֶּרֶק 18: גַּן הַחַיּוֹת", short:"גַּן הַחַיּוֹת", art:"art/s18/", day:[], cover:10, pages:PAGES_ZOO},
+  {id:"hanukkah", title:"פֶּרֶק 19: חֲנֻכָּה", short:"חֲנֻכָּה", art:"art/s19/", day:[], cover:7, pages:PAGES_HANUKKAH},
+  {id:"ghast", title:"פֶּרֶק 20: הַגָּאסְט", short:"הַגָּאסְט", art:"art/s20/", day:[], cover:6, pages:PAGES_GHAST},
+  {id:"piglin", title:"פֶּרֶק 21: הַפִּיגְלִין", short:"הַפִּיגְלִין", art:"art/s21/", day:[], cover:8, pages:PAGES_PIGLIN}
 ];
 /* Ori's name in the story (Eran, 2026-11-18): pages written with the name may carry `me` (first person, no name).
    Parent panel → "השם של אורי בסיפור" switches them; the default is with the name. */
@@ -844,8 +1113,11 @@ const NAMED_4_9 = {
 STORIES.forEach(b=>{ const N=NAMED_4_9[b.id]; if(N) b.pages.forEach((p,j)=>{ const n=N[j+1]; if(n){ p.me={reveal:p.reveal, words:p.words}; p.reveal=n.reveal; p.words=n.words; } }); });
 STORIES.forEach(b=>b.pages.forEach(p=>{ if(p.me){ p.named={reveal:p.reveal, words:p.words}; } }));
 function applyNameMode(on){ STORIES.forEach(b=>b.pages.forEach(p=>{ if(!p.me) return; const v = on ? p.named : p.me; p.reveal=v.reveal; p.words=v.words; })); }
+const SAGA_N = STORIES.length; /* the saga; school texts (parent-added) are appended after it, see "school texts" below */
+const SCHOOL_ICON = '<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>';
 let BOOK = 0, PAGES = PAGES_ISLAND;
-function setBook(b){ BOOK = Math.max(0, Math.min(STORIES.length-1, b|0)); PAGES = STORIES[BOOK].pages; /* a story this version lacks (beta has more) keeps its saved choice */ if(BOOK===(b|0)) try{ localStorage.setItem("ori.t3.book", String(BOOK)); }catch(e){} }
+function setBook(b){ BOOK = Math.max(0, Math.min(STORIES.length-1, b|0)); PAGES = STORIES[BOOK].pages; /* a story this version lacks (beta has more) keeps its saved choice */ if(BOOK===(b|0) && !STORIES[BOOK].school) try{ localStorage.setItem("ori.t3.book", String(BOOK)); }catch(e){}
+  document.body.classList.toggle("school", !!STORIES[BOOK].school); }
 const CUE_WORD = {alef:"אַרְנָב",bet:"בֶּרֶז",gimel:"גִּבּוֹר עָל",dalet:"דַּחְלִיל",he:"הֶגֶה",vav:"וָפֶל",zayin:"זָנָב",het:"חֶדֶר",tet:"טֶלֶפוֹן",yod:"יוֹיוֹ",kaf:"כַּדּוּר",lamed:"לָשׁוֹן לְמַעְלָה",mem:"מְשֻׁלָּשׁ",nun:"נוּרָה",samekh:"סַל",ayin:"עַיִן",pe:"פֶּה",tsadi:"צָב",qof:"קוּקוּ",resh:"רֶגֶל",shin:"שִׁנַּיִם",tav:"תַּנִּין"};
 const VOWEL = {a:{c:"var(--v-a)",hex:"#C8321F",mark:"אַ",name:"פה פתוח"}, i:{c:"var(--v-i)",hex:"#1F5FD0",mark:"אִ",name:"חיוך רחב"}, e:{c:"var(--v-e)",hex:"#1E7F45",mark:"אֵ",name:"פה חצי פתוח"}, o:{c:"var(--v-o)",hex:"#C96A0A",mark:"אוֹ",name:"שפתיים עגולות"}, u:{c:"var(--v-u)",hex:"#7A35B5",mark:"אוּ",name:"שפתיים מכווצות"}};
 const MOUTH = {
@@ -930,9 +1202,9 @@ function cueInner(k, o){
   const kind = cueKind(k);
   if(o.custom || o.photo) return `<img class="ph" src="${o.img}" alt="">`;
   if(kind==="vowel"){ const v=k.slice(6), V=VOWEL[v];
-    if(o.id==="mouth") return MOUTH[v]+`<span>${V.mark}</span>`;
-    if(o.id==="mark") return `<span class="vm">${V.mark}</span>`;
-    return `<img src="${o.img}" alt=""><span>${o.word}</span>`; }
+    if(o.id==="mouth") return MOUTH[v]+`<span>${nkHTML(V.mark,v)}</span>`;
+    if(o.id==="mark") return `<span class="vm">${nkHTML(V.mark,v)}</span>`;
+    return `<img src="${o.img}" alt=""><span>${nkHTML(o.word,v)}</span>`; }
   if(o.rafe){ const L=k.slice(5), snd={"פ":"f","ב":"v","כ":"ח"}[L]; return (L==="כ" ? `<b class="rl">ח</b>` : RAFE_MOUTH) + `<span>${L} = ${snd}</span>`; }
   if(o.teacher) return `<img src="${o.img}" alt="">`;
   const L = kind==="rafe" ? k.slice(5) : k;
@@ -972,6 +1244,12 @@ function analyze(unit){
 }
 /* text with vowel marks removed (keeps dagesh, shva, shin/sin dot); the shuruk dot is removed so it shows in colour */
 function overlayText(unit){ const A=analyze(unit); return A.letters.map(l=>{ let m=l.marks.replace(/[ֱ-ֻ]/g,""); if(l.shuruk) m=m.replace("ּ",""); return l.ch+m; }).join(""); }
+/* cue label (e.g. אוֹ, אוֹצָר): letters in ink, only the marks of vowel v keep the colour; follows the colour setting */
+const V_MARKS = {a:/[ֲֳַָ]/g, i:/ִ/g, e:/[ֱֵֶ]/g, o:/[ֹֺ]/g, u:/ֻ|(?<=ו)ּ/g};
+function nkHTML(text, v){
+  if(settings.color==="tint" || !V_MARKS[v]) return text;
+  return `<i class="nk">${text}<i class="ov" aria-hidden="true">${text.replace(V_MARKS[v],"")}</i></i>`;
+}
 function unitHTML(unit, cls, colorMode){
   const A = analyze(unit), t = strip(unit), vc = A.vowel ? VOWEL[A.vowel].c : "var(--ink)";
   if(colorMode==="off" || !A.vowel) return `<span class="u ${cls}" style="color:var(--ink)">${t}</span>`;
@@ -981,6 +1259,8 @@ function unitHTML(unit, cls, colorMode){
 function cueItems(unit){
   const A = analyze(unit), items=[];
   A.letters.forEach((l,i)=>{
+    if(l.ch==="ש" && l.marks.includes("ׂ")){ if(i===A.vowelAt && A.vowel) items.push({type:"vowel", v:A.vowel}); return; } /* sin (school texts): the ש cards teach sh */
+
     if(!l.carrier && !l.silent && "בכפ".includes(l.ch) && !l.marks.includes("ּ")) items.push({type:"rafe", letter:l.ch});
     else if(!l.carrier && !l.silent && CUE_SETS[l.ch] && !/[׳']/.test(l.marks)) items.push({type:"letter", letter:l.ch});
     if(i===A.vowelAt && A.vowel) items.push({type:"vowel", v:A.vowel});
@@ -990,6 +1270,7 @@ function cueItems(unit){
 
 /* ---------- art ---------- */
 function artHTML(n, revealed, bees){
+  if(STORIES[BOOK].school) return `<div class="sart">${SCHOOL_ICON}</div>`; /* school texts have no pictures */
   const A = STORIES[BOOK].art;
   const pic = st => `<picture><source media="(orientation: portrait)" srcset="${A}p${n}-${st}-wide.svg"><img src="${A}p${n}-${st}-tall.svg" alt=""></picture>`;
   const day = STORIES[BOOK].day.includes(n);
@@ -1000,7 +1281,9 @@ function artHTML(n, revealed, bees){
 /* ---------- storage + settings ---------- */
 const $ = id => document.getElementById(id);
 const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
-const settings = Object.assign({mode:"units", modelAfter:"2", cues:"always", quiet:"reading", color:"tint", font:"alef", scale:1, theme:"dark", name:"on", unlock:"order"}, store.get("ori.t3.settings",{}));
+const settings = Object.assign({mode:"units", modelAfter:"2", cues:"always", quiet:"reading", color:"nikud", font:"alef", scale:1, theme:"dark", name:"on", unlock:"order"}, store.get("ori.t3.settings",{}));
+/* 2026-11-19 teacher: colour only the vowel mark, letters and letter-card frames stay neutral. One-time switch of the saved setting; the parent can still pick "כל היחידה צבועה" afterwards */
+if(!store.get("ori.t3.nikudColor1",false)){ settings.color="nikud"; store.set("ori.t3.settings", settings); store.set("ori.t3.nikudColor1", true); }
 applyNameMode(settings.name!=="off");
 let reads = store.get("ori.t3.letterReads",{});
 cueChoices = store.get("ori.t3.cueChoice",{});
@@ -1140,7 +1423,7 @@ function gotoPage(i){
   log("page_start"); startStep();
   preload(S.page+2);
 }
-function preload(n){ if(n>PAGES.length) return; const portrait=matchMedia("(orientation: portrait)").matches; ["base","reveal"].forEach(st=>{ const im=new Image(); im.src=`${STORIES[BOOK].art}p${n}-${st}-${portrait?"wide":"tall"}.svg`; }); }
+function preload(n){ if(n>PAGES.length || STORIES[BOOK].school) return; const portrait=matchMedia("(orientation: portrait)").matches; ["base","reveal"].forEach(st=>{ const im=new Image(); im.src=`${STORIES[BOOK].art}p${n}-${st}-${portrait?"wide":"tall"}.svg`; }); }
 function begin(withRec){
   newSession(); quietOverride=null; const first = startPage;
   $("start").hidden=true; $("end").hidden=true; $("app").hidden=false;
@@ -1185,7 +1468,7 @@ let startPage = 0;
 const live = () => S && !S.ended;
 let autoBook = true; // until Ori picks a story himself, home opens on the story he is up to
 function paintHome(){
-  if(autoBook && !live()){ const i = STORIES.findIndex((_,k)=>isOpen(k) && !isFinished(k)); if(i>=0 && (isFinished(BOOK) || !isOpen(BOOK))){ setBook(i); startPage=0; } }
+  if(autoBook && !live()){ const i = STORIES.findIndex((_,k)=>k<SAGA_N && isOpen(k) && !isFinished(k)); if(i>=0 && (isFinished(BOOK) || !isOpen(BOOK))){ setBook(i); startPage=0; } }
   const done = Object.keys(bookDone()).length, left = PAGES.length - done;
   $("bookTitle").innerHTML = STORIES[BOOK].title;
   paintBooks();
@@ -1214,8 +1497,9 @@ let shelfOpen = false;
 function paintBooks(){
   const card = (i, cls) => { const b=STORIES[i], d=pagesDone(i), n=b.pages.length;
     return `<button class="book ${cls||""}${i===BOOK?" on":""}" data-book="${i}"><img src="${b.art}thumb/p${b.cover}-reveal.jpg" alt="" loading="lazy"><span class="bt">${b.short}</span><span class="bp">${d>=n?"✓ ":""}${d}/${n}</span>${cls==="now"?`<i class="bar3"><b style="width:${Math.round(d/n*100)}%"></b></i>`:""}</button>`; };
-  const open = STORIES.map((_,i)=>i).filter(i=>isOpen(i) && !isFinished(i));
-  const locked = STORIES.map((_,i)=>i).filter(i=>!isOpen(i));
+  const saga = STORIES.slice(0,SAGA_N).map((_,i)=>i); /* school texts live on their own screen */
+  const open = saga.filter(i=>isOpen(i) && !isFinished(i));
+  const locked = saga.filter(i=>!isOpen(i));
   const now = open.includes(BOOK) ? BOOK : (open[0]!=null ? open[0] : BOOK);
   // beside the big card: the next open story (or the next locked one); everything else waits on the shelf
   const side = open.filter(i=>i!==now).sort((a,b)=>(a<now)-(b<now) || a-b).slice(0,1);
@@ -1223,14 +1507,15 @@ function paintBooks(){
   side.forEach(i=>{ h += card(i,"open"); });
   if(locked.length) h += `<button class="book locked" data-locked="${locked[0]}" aria-label="נעול"><img src="${STORIES[locked[0]].art}thumb/p1-base.jpg" alt="" loading="lazy"><span class="lock">🔒</span><span class="bt">${STORIES[locked[0]].short}</span>${locked.length>1?`<span class="bp">+${locked.length-1}</span>`:""}</button>`;
   h += `</div>`;
-  const rest = STORIES.map((_,i)=>i).filter(i=>i!==now && !side.includes(i) && isOpen(i));
+  const rest = saga.filter(i=>i!==now && !side.includes(i) && isOpen(i));
   if(rest.length) h += `<button class="shelfbtn" id="shelfBtn" aria-expanded="${shelfOpen}"><span>${rest.every(isFinished)?"סִפּוּרִים שֶׁקָּרָאתִי":"עוֹד סִפּוּרִים"}</span><b>${rest.length}</b><span class="chev">${shelfOpen?"▴":"▾"}</span></button>`
     + (shelfOpen ? `<div class="bshelf">${rest.map(i=>card(i,"done")).join("")}</div>` : "");
   $("books").innerHTML = h;
 }
 function openHome(){
+  if(STORIES[BOOK].school) return openSchool(); /* home button while reading a school text → the school list */
   if(S && live()) log("home_open");
-  $("app").hidden=true; $("end").hidden=true; $("room").hidden=true; $("start").hidden=false; document.body.classList.remove("quiet");
+  $("school").hidden=true; $("app").hidden=true; $("end").hidden=true; $("room").hidden=true; $("start").hidden=false; document.body.classList.remove("quiet");
   paintHome();
 }
 function resume(){ $("start").hidden=true; $("app").hidden=false; if(S.phase==="pageEnd") pageEnd(); else paint(); log("home_resume"); }
@@ -1255,7 +1540,7 @@ $("books").addEventListener("click",e=>{
 /* ---------- Ori's room: photo, totals, every treasure slot (open or still locked), letters ---------- */
 function paintAvatar(el){ const ph = store.get("ori.t3.photo", null);
   el.innerHTML = ph ? `<img src="${ph}" alt="התמונה של אורי">` : `<svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`; }
-function openRoom(){ if(S && live()) log("room_open"); $("start").hidden=true; $("end").hidden=true; $("app").hidden=true; $("room").hidden=false; document.body.classList.remove("quiet"); paintRoom(); $("room").scrollTop=0; }
+function openRoom(){ if(S && live()) log("room_open"); $("school").hidden=true; $("start").hidden=true; $("end").hidden=true; $("app").hidden=true; $("room").hidden=false; document.body.classList.remove("quiet"); paintRoom(); $("room").scrollTop=0; }
 function paintRoom(){
   paintAvatar($("roomAvatar")); $("photoLbl").textContent = store.get("ori.t3.photo",null) ? "החלף תמונה" : "הוסף תמונה";
   const inv = inventory(); const gotItems = ITEMS.filter(it=>inv[it.id]).length;
@@ -1263,12 +1548,12 @@ function paintRoom(){
   const order = [...LETTERS, ...FINALS];
   const mastered = order.filter(L=>(reads[L]||0)>=3).length;
   $("roomStats").innerHTML = `<div><b>${gotItems}<small>/${ITEMS.length}</small></b><span>חפצים נאספו</span></div><div><b>${seen}<small>/${ALL_WORDS.length}</small></b><span>מילים נחשפו</span></div><div><b>${mastered}<small>/${order.length}</small></b><span>אותיות שאורי שולט</span></div><div><b>⭐ ${PROG.stars}</b><span>כוכבים</span></div>`;
-  let next = null; STORIES.some((b,i)=>{ const k=b.pages.findIndex((_,j)=>!doneOf(i)[j+1]); if(k>=0){ next={b:i,p:k}; return true; } return false; });
+  let next = null; STORIES.slice(0,SAGA_N).some((b,i)=>{ const k=b.pages.findIndex((_,j)=>!doneOf(i)[j+1]); if(k>=0){ next={b:i,p:k}; return true; } return false; });
   $("roomNext").innerHTML = next ? `<span>האוצר הבא מחכה:</span> <b>${STORIES[next.b].short.replace(/[֑-ׇ]/g,"")} · דף ${next.p+1}</b> <button class="kb kb-g" data-go="${next.b}:${next.p}">לך לשם ←</button>` : `<b>כל האוצרות נפתחו! 🏆</b>`;
   const slot = (it, go) => { const n=inv[it.id]||0;
     return n ? `<button class="islot got" ${go?`data-go="${go}"`:""} aria-label="${bare(it.name)}"><img src="art/items/${it.id}.svg" alt="">${n>1?`<b class="cnt">${n}</b>`:""}<span class="nm">${it.name}</span></button>`
              : `<button class="islot" ${go?`data-go="${go}"`:""} aria-label="עדיין לא נאסף"><img src="art/items/${it.id}-locked.svg" alt=""><span class="q">?</span><span class="nm">…</span></button>`; };
-  $("roomBooks").innerHTML = STORIES.map((b,i)=>{ const D=doneOf(i), d=Object.keys(D).length;
+  $("roomBooks").innerHTML = STORIES.slice(0,SAGA_N).map((b,i)=>{ const D=doneOf(i), d=Object.keys(D).length;
     const seen = new Set(), slots = [];
     b.pages.forEach((p,j)=>{ const pi=pageItem(p); if(pi && !seen.has(pi.id)){ seen.add(pi.id); slots.push(slot(ITEM[pi.id], `${i}:${j}`)); } });
     return `<section class="shelf"><div class="sh"><h3>${b.title}</h3><span class="cnt">${d}/${b.pages.length} דפים</span><div class="bar2"><i style="width:${Math.round(d/b.pages.length*100)}%"></i></div></div><div class="inv">${slots.join("")}</div></section>`; }).join("")
@@ -1535,6 +1820,8 @@ $("restart").onclick=()=>{ $("veil").hidden=true; if(S){ $("end").hidden=true; $
 $("dlJson").onclick=()=>downloadLog("json"); $("dlCsv").onclick=()=>downloadLog("csv");
 $("cpLog").onclick=()=>{ const ev=S?S.events:allEvents(); navigator.clipboard.writeText(JSON.stringify(ev)).then(()=>{$("logInfo").textContent="היומן הועתק.";},()=>{$("logInfo").textContent="ההעתקה נכשלה.";}); };
 $("fsBtn").onclick=toggleFs;
+/* Ori asked (2026-11-22) to bring back coloured letters: one tap flips letters coloured (tint) / black with coloured nikud; saved */
+$("colorBtn").onclick=()=>{ settings.color = settings.color==="tint" ? "nikud" : "tint"; saveSettings(); log("color_mode",{color:settings.color, source:"topbar"}); if(S.phase==="pageEnd") pageEnd(); else paint(); };
 $("quietBtn").onclick=()=>{ quietOverride = !isQuiet(); log("quiet_mode",{on:quietOverride, source:"moon"}); if(S.phase==="pageEnd") pageEnd(); else paint(); };
 $("markBtn").onclick=()=>{ log("parent_marker"); const b=$("markBtn"); b.style.color="var(--amber)"; setTimeout(()=>b.style.color="",500); };
 $("stageEl").addEventListener("click",e=>{ const q=e.target.closest("[data-cue]"); if(q) return tapCue(q); const c=e.target.closest("[data-open]"); if(!c) return; const L=c.dataset.open; c.outerHTML=`<div class="card${SOUNDS[L]?" has-snd":""}" data-cue="${L}">${cueInner(L, cueChoice(L))}</div>`; log("cue_opened",{letter:L}); log("hint_shown",{letter:L, why:"tap"}); });
@@ -1547,6 +1834,100 @@ $("startNoRec").onclick=()=>{ goFs(); begin(false); };
 $("endStopRec").onclick=stopRec;
 $("endLog").onclick=()=>downloadLog("json");
 $("endAgain").onclick=()=>{ S.ended=false; $("end").hidden=true; $("app").hidden=false; gotoPage(0); };
+/* ---------- school texts (2026-11-20): texts Ori gets from the teacher. A parent pastes the vocalized text, gives it a name,
+   and it becomes a story for the same reader (units, teacher cues, nikud colours), without pictures or items.
+   Saved on this tablet only: localStorage "ori.t3.school" = [{id, title, text, created, updated}]. Pages/units are built from
+   the text on every load (school.js), so a better splitter later fixes old texts too. Progress: PROG.books["school-<id>"]. ---------- */
+let SCHOOL = store.get("ori.t3.school", []);
+let sagaBook = 0;
+function buildSchool(){
+  const cur = STORIES[BOOK] && STORIES[BOOK].id;
+  STORIES.splice(SAGA_N);
+  SCHOOL.forEach(t=>{ const r = SCHOOL_PARSE.parse(t.text), id = "school-"+t.id;
+    STORIES.push({id, school:true, sid:t.id, title:t.title, short:t.title, art:"", day:[], cover:1, pages:r.pages, issues:r.issues});
+    if(!PROG.books[id]) PROG.books[id] = {done:{}}; });
+  const i = STORIES.findIndex(b=>b.id===cur);
+  if(i>=0){ BOOK=i; PAGES=STORIES[i].pages; }
+}
+buildSchool();
+const schoolIdx = sid => STORIES.findIndex(b=>b.sid===sid);
+function saveSchool(){ store.set("ori.t3.school", SCHOOL); buildSchool(); saveProg(); }
+function openSchool(){
+  if(S && live()) log("school_open");
+  ["start","end","app","room"].forEach(k=>$(k).hidden=true); $("school").hidden=false; document.body.classList.remove("quiet");
+  paintSchool(); $("school").scrollTop=0;
+}
+function paintSchool(){
+  const list = SCHOOL.map(t=>schoolIdx(t.id)).filter(i=>i>=0);
+  if(!list.length){ $("schoolList").innerHTML = `<div class="sempty"><b>עוד אין כאן טקסטים.</b><br>להורה: לוחצים על <b>+ טקסט חדש</b>, נותנים שם, ומדביקים את הטקסט המנוקד שאורי קיבל מהמורה. כל משפט הופך לדף, ואורי קורא אותו כמו בסיפורים, עם הרמזים והצבעים.</div>`; return; }
+  $("schoolList").innerHTML = list.slice().reverse().map(i=>{ const b=STORIES[i], d=pagesDone(i), n=b.pages.length, words=b.pages.reduce((a,p)=>a+p.words.length,0);
+    const now = live() && BOOK===i;
+    return `<button class="scard${d>=n&&n?" done":""}${now?" now":""}" data-read="${b.sid}">
+      <span class="st">${b.title}</span>
+      <span class="sx">${b.pages.slice(0,2).map(p=>p.words.map(w=>w[0]).join(" ")).join(" ")}</span>
+      ${b.issues.length?`<span class="warn">⚠ ${b.issues.length===1?"מילה אחת":b.issues.length+" מילים"} לבדיקה (להורה)</span>`:""}
+      <span class="sp">${now?`ממשיכים · דף ${S.page+1}`:`${d}/${n} דפים · ${words} מילים`}<i><b style="width:${n?Math.round(d/n*100):0}%"></b></i></span>
+      <span class="sedit" data-edit="${b.sid}" role="button" aria-label="עריכה (להורה)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span>
+    </button>`; }).join("");
+}
+function readSchool(sid){
+  const b = schoolIdx(sid); if(b<0 || !STORIES[b].pages.length) return;
+  if(!STORIES[BOOK].school) sagaBook = BOOK;
+  $("school").hidden = true;
+  if(live() && BOOK===b){ $("app").hidden=false; return resume(); }
+  if(BOOK!==b){ if(live()) log("book_switch",{to:STORIES[b].id}); setBook(b); }
+  const D = doneOf(b); let first = STORIES[b].pages.findIndex((_,j)=>!D[j+1]); if(first<0) first=0;
+  if(live()){ $("app").hidden=false; log("page_jump",{to:first+1}); gotoPage(first); }
+  else { startPage=first; begin(false); }   /* a recording the parent already started keeps running */
+}
+function leaveSchool(){
+  if(STORIES[BOOK].school){ if(live()){ log("session_end",{stats:S.stats}); S.ended=true; } setBook(sagaBook); startPage=0; }
+  $("school").hidden=true; openHome();
+}
+$("schoolBtn").onclick = ()=>{ if(!STORIES[BOOK].school) sagaBook=BOOK; openSchool(); };
+$("schoolHome").onclick = leaveSchool;
+$("schoolAdd").onclick = ()=>openEditor(null);
+$("schoolList").addEventListener("click",e=>{
+  const ed = e.target.closest("[data-edit]"); if(ed){ e.stopPropagation(); return openEditor(ed.dataset.edit); }
+  const c = e.target.closest("[data-read]"); if(c) readSchool(c.dataset.read);
+});
+
+/* editor (parent): name + pasted text, live preview of pages and units, words to check */
+let edId = null, edDelArm = 0;
+function openEditor(sid){
+  edId = sid||null; const t = SCHOOL.find(x=>x.id===sid);
+  $("sedTitle").textContent = t ? "עריכת טקסט" : "טקסט חדש מבית הספר";
+  $("sedName").value = t ? t.title : ""; $("sedText").value = t ? t.text : "";
+  $("sedDel").hidden = !t; $("sedDel").textContent = "מחק"; edDelArm = 0;
+  $("schoolEd").hidden = false; paintEditor(); $("schoolEd").scrollTop=0;
+}
+const escH = s => s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function paintEditor(){
+  const r = SCHOOL_PARSE.parse($("sedText").value), words = r.pages.reduce((a,p)=>a+p.words.length,0);
+  const bad = new Set(r.issues.map(x=>x.page+":"+x.word));
+  $("sedSum").textContent = r.pages.length ? `${r.pages.length} דפים · ${words} מילים${r.issues.length?` · ${r.issues.length} לבדיקה`:" · הכול מנוקד ✓"}` : "התצוגה של הדפים תופיע כאן.";
+  $("sedIssues").innerHTML = r.issues.slice(0,12).map(x=>`<div>דף ${x.page+1}: <b>${escH(x.display)}</b> · ${x.kinds.map(k=>SCHOOL_PARSE.ISSUE_TEXT[k]||k).join(", ")}</div>`).join("") + (r.issues.length>12?`<div>ועוד ${r.issues.length-12}…</div>`:"");
+  $("sedPages").innerHTML = r.pages.map((p,i)=>`<div class="sedpg"><small>דף ${i+1}</small>${p.words.map((w,j)=>`<span class="w${bad.has(i+":"+j)?" bad":""}">${w[1].map(escH).join("<i>·</i>")}</span>`).join(" ")}</div>`).join("");
+  $("sedSave").disabled = !r.pages.length;
+}
+$("sedText").addEventListener("input", paintEditor);
+$("sedPaste").onclick = async()=>{ try{ const t = await navigator.clipboard.readText(); if(t){ const a=$("sedText"); a.value = a.value ? a.value.replace(/\s*$/,"\n")+t : t; paintEditor(); } }catch(err){ $("sedText").focus(); $("sedSum").textContent = "אין גישה ללוח. לוחצים לחיצה ארוכה בתיבה ← הדבק."; } };
+$("sedCancel").onclick = ()=>{ $("schoolEd").hidden = true; };
+$("sedSave").onclick = ()=>{
+  const text = SCHOOL_PARSE.normalize($("sedText").value).trim(); if(!SCHOOL_PARSE.parse(text).pages.length) return;
+  const title = $("sedName").value.trim() || text.split(/[\n.!?]/)[0].trim().split(" ").slice(0,4).join(" ");
+  const t = SCHOOL.find(x=>x.id===edId), at = new Date().toISOString();
+  if(t){ if(t.text!==text){ const id="school-"+t.id; PROG.books[id] = {done:{}}; } t.title=title; t.text=text; t.updated=at; }   /* changed text = pages may move, so its page progress starts over */
+  else SCHOOL.push({id: Date.now().toString(36), title, text, created:at, updated:at});
+  saveSchool(); if(S) log("school_saved",{title}); $("schoolEd").hidden = true; paintSchool();
+};
+$("sedDel").onclick = ()=>{
+  if(!edDelArm){ edDelArm = 1; $("sedDel").textContent = "בטוח? לחצו שוב למחיקה"; setTimeout(()=>{ edDelArm=0; $("sedDel").textContent="מחק"; }, 4000); return; }
+  const t = SCHOOL.find(x=>x.id===edId); if(!t) return;
+  if(STORIES[BOOK].sid===t.id){ if(live()){ log("session_end",{stats:S.stats}); S.ended=true; } setBook(sagaBook); }
+  SCHOOL = SCHOOL.filter(x=>x!==t); delete PROG.books["school-"+t.id]; saveSchool(); if(S) log("school_deleted",{title:t.title});
+  $("schoolEd").hidden = true; paintSchool();
+};
 window.addEventListener("beforeunload",e=>{ if(REC.on){ e.preventDefault(); e.returnValue=""; } });
 paintHome();
 applySettings(); checkRecover(); preload(1); loadSounds(); loadImages();
