@@ -1,5 +1,5 @@
 // Letter / sound cue pictures: original 16x16 pixel sprites in the same style as the item icons.
-// Usage: node art/cues.js  -> writes art/cues/{id}.svg
+// Usage: node art/cues.js  -> writes art/cues/{id}.svg (skips the hand-drawn 32x32 ones)
 const fs = require('fs'); const path = require('path');
 const { sprite, svg } = require('./items.js');
 const P = { r: '#D9483B', R: '#A8302A', o: '#E8732C', O: '#F2A541', y: '#F2C94C', Y: '#FFE58A', g: '#4F9A3A', G: '#8BD86A', d: '#2F6B2A',
@@ -83,6 +83,10 @@ const CUES = {
   'face-u': face(t => { t.rect(7, 9, 2, 2, P.x); t.px(6, 9, P.r); t.px(9, 9, P.r); t.px(6, 10, P.r); t.px(9, 10, P.r); t.rect(7, 8, 2, 1, P.r); t.rect(7, 11, 2, 1, P.r); }),
 };
 module.exports = { CUES };
-if (require.main === module) { const dir = path.join(__dirname, 'cues'); fs.mkdirSync(dir, { recursive: true });
-  for (const [id, g] of Object.entries(CUES)) fs.writeFileSync(path.join(dir, id + '.svg'), svg(g));
-  console.log(Object.keys(CUES).length + ' cue icons'); }
+// Cue pictures that are already hand-drawn 32x32 art in art/cues/ are left alone here
+// (import new ones with: node art/items-locked.js --cues-from DIR).
+if (require.main === module) { const dir = path.join(__dirname, 'cues'); fs.mkdirSync(dir, { recursive: true }); let n = 0, kept = 0;
+  for (const [id, g] of Object.entries(CUES)) { const f = path.join(dir, id + '.svg');
+    if (fs.existsSync(f) && /viewBox="0 0 32 32"/.test(fs.readFileSync(f, 'utf8'))) { kept++; continue; }
+    fs.writeFileSync(f, svg(g)); n++; }
+  console.log(n + ' cue icons written, ' + kept + ' hand-drawn 32x32 kept'); }
