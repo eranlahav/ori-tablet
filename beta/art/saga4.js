@@ -7,7 +7,7 @@ const A = require('./saga.js');
 const { hero, outdoor2, mobber, mobber2, iconBubble, poof, hmSaga } = A;
 const { turtle, bee } = require('./saga2.js');
 const { fox, horse } = require('./saga3.js');
-const { ITEMS: ICONS } = require('./items.js');
+const PIX = require('./pix.js');
 
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 const VIEW = { wide: { s: 54, cx: 848, cy: 40 }, tall: { s: 46, cx: 540, cy: 300 } };
@@ -29,22 +29,18 @@ function heroX(S, G, p) { const q = Object.assign({}, p); const extra = p.hold3;
 const dogX = (S, G, d) => { if (d) mobber2(S, G, Object.assign({ kind: 'dog' }, d)); };
 
 /* a speech bubble that shows a furnace recipe: food on top, fire in the middle, wood below -> the cooked food */
-const FLAME = ['................', '................', '.......O........', '......OO........', '......OYO.......', '.....OYYO..O....', '....OOYYOO.O....', '...OOYYWYOOO....', '...OYYWWWYYO....', '..OOYWWWWWYOO...', '..OYYWWWWWYYO...', '..OYYYWWWYYYO...', '...OYYYYYYYO....', '....OOOOOOO.....', '................', '................']
-  .map(r => [...r].map(ch => ({ O: '#E8732C', Y: '#F2C94C', W: '#FFF2C4' })[ch] || null));
-const ARROW = ['................', '................', '................', '................', '.........K......', '.........KK.....', '..KKKKKKKKWK....', '..KWWWWWWWWWK...', '..KWWWWWWWWWWK..', '..KWWWWWWWWWK...', '..KKKKKKKKWK....', '.........KK.....', '.........K......', '................', '................', '................']
-  .map(r => [...r].map(ch => ({ K: '#5A4A60', W: '#8E8099' })[ch] || null));
 function recipeBubble(at, inId, outId) { return (v) => { const [px, py] = P(v, at[0], at[1], at[2]); const s = v.s / 27; const q = 3.6 * s;
   const W = 190 * s, H = 176 * s, bx = Math.max(16 * s, Math.min(v.W - W - 16 * s, px - W / 2)), by = Math.max(H / 2 + 16 * s, py - 160 * s);
   let g = `<g><circle cx="${(px + 14 * s).toFixed(0)}" cy="${(py - 22 * s).toFixed(0)}" r="${7 * s}" fill="#FFF8EA"/><circle cx="${(px + 8 * s).toFixed(0)}" cy="${(py - 50 * s).toFixed(0)}" r="${10 * s}" fill="#FFF8EA"/>`;
   g += `<rect x="${bx.toFixed(0)}" y="${(by - H / 2).toFixed(0)}" width="${W.toFixed(0)}" height="${H.toFixed(0)}" rx="${22 * s}" fill="#FFF8EA" stroke="#E7D9BC" stroke-width="${3 * s}"/>`;
-  const icon = (grid, cx, cy, qq) => { grid.forEach((r, y) => r.forEach((c, x) => { if (c) g += `<rect x="${(cx - 8 * qq + x * qq).toFixed(1)}" y="${(cy - 8 * qq + y * qq).toFixed(1)}" width="${(qq + 0.4).toFixed(1)}" height="${(qq + 0.4).toFixed(1)}" fill="${c}"/>`; })); };
+  const icon = (id, cx, cy, qq) => { g += PIX.draw(id, cx, cy, 16 * qq); };
   const slot = (cx, cy) => { g += `<rect x="${(cx - 30 * s).toFixed(0)}" y="${(cy - 30 * s).toFixed(0)}" width="${60 * s}" height="${60 * s}" rx="${6 * s}" fill="#D9CDB4" stroke="#B8A888" stroke-width="${2 * s}"/>`; };
   const c1 = bx + 46 * s, c2 = bx + W - 46 * s;
-  slot(c1, by - 50 * s); icon(ICONS[inId], c1, by - 50 * s, q);
-  icon(FLAME, c1, by + 6 * s, 2.6 * s);
-  slot(c1, by + 56 * s); icon(ICONS.log, c1, by + 56 * s, q);
-  icon(ARROW, bx + W / 2 + 2 * s, by + 6 * s, 2.4 * s);
-  slot(c2, by + 6 * s); icon(ICONS[outId], c2, by + 6 * s, q);
+  slot(c1, by - 50 * s); icon(inId, c1, by - 50 * s, q);
+  icon('flame', c1, by + 6 * s, 2.6 * s);
+  slot(c1, by + 56 * s); icon('log', c1, by + 56 * s, q);
+  icon('arrowright', bx + W / 2 + 2 * s, by + 6 * s, 2.4 * s);
+  slot(c2, by + 6 * s); icon(outId, c2, by + 6 * s, q);
   return g + '</g>'; }; }
 
 /* ---------- episode 16: the furnace ---------- */

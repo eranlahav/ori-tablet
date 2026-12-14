@@ -180,7 +180,7 @@ const S6 = {
 };
 
 /* ---------- episodes 7-9 (2026-11-17): deep mine with a lava river, diamonds, the trader, the dog, the portal ---------- */
-const { ITEMS: ICONS } = require('./items.js');
+const PIX = require('./pix.js');
 const LAVA = ['#E8732C', '#F2853A', '#F09A3A', '#E06A28'], LAVA_TOP = '#FFB54A', OBS = ['#2A1E3C', '#35264C', '#2E2142'], DI = '#56D6E2', DI2 = '#C4F6FA';
 const RIVER = { y0: 9, y1: 10 }, BRIDGE = { x0: 13, x1: 14 };
 const inRiver = (x, y) => y >= RIVER.y0 && y <= RIVER.y1;
@@ -240,15 +240,12 @@ function portalFrame(S, x, y, z, lit) { for (let j = 0; j < 4; j++) for (let k =
   if (lit) S.box(x + 0.35, y + 1, z + 1, 0.3, 2, 3, '#A24BE0', { op: 0.88, nojit: true, top: '#C27BF0', sideR: '#9A3FD8', sideL: '#B460EA', sort: x + y + 2.1, decR: [[0.3, 0.4, 0.35, 0.35, '#D9A6FA'], [1.2, 1.5, 0.3, 0.3, '#D9A6FA'], [0.6, 2.3, 0.25, 0.25, '#E8C8FF']] }); }
 const deep = (o) => ({ noIsland: true, noClouds: true, sky: 'night', bg: caveBg(false), light: LIT, extra: deepRoom(o), view: CAVE_VIEW,
   glow: [11, 10, 1.2, 9, '#FF7A2A'], glow2: o.glow2 || null, top: o.top || null });
-// thought bubble with one of the item icons inside (16x16 sprite from items.js)
+// thought bubble with one picture inside (art/pix.js: the 32x32 scene or item art, else the 16x16 sprite)
 function iconBubble(at, id) { return (v) => { const [px, py] = T.P(v, at[0], at[1], at[2]); const s = v.s / 27; const bx = px + 70 * s, by = py - 95 * s, q = 5.2 * s;
   let g = `<g><circle cx="${(px + 18 * s).toFixed(0)}" cy="${(py - 22 * s).toFixed(0)}" r="${7 * s}" fill="#FFF8EA"/><circle cx="${(px + 38 * s).toFixed(0)}" cy="${(py - 48 * s).toFixed(0)}" r="${11 * s}" fill="#FFF8EA"/>`;
   g += `<rect x="${(bx - 62 * s).toFixed(0)}" y="${(by - 58 * s).toFixed(0)}" width="${124 * s}" height="${104 * s}" rx="${26 * s}" fill="#FFF8EA" stroke="#E7D9BC" stroke-width="${3 * s}"/>`;
-  const grid = id === 'heart' ? HEART : ICONS[id];
-  grid.forEach((r, y) => r.forEach((c, x) => { if (c) g += `<rect x="${(bx - 8 * q + x * q).toFixed(1)}" y="${(by - 6 * s - 8 * q + y * q).toFixed(1)}" width="${(q + 0.4).toFixed(1)}" height="${(q + 0.4).toFixed(1)}" fill="${c}"/>`; }));
+  g += PIX.draw(id, bx, by - 6 * s, 16 * q);
   return g + '</g>'; }; }
-const HEART = ['................', '................', '...KK.....KK....', '..KRRK...KRRK...', '.KRWRRK.KRRRRK..', '.KRWRRRKRRRRRK..', '.KRRRRRRRRRRRK..', '.KRRRRRRRRRRRK..', '..KRRRRRRRRRK...', '...KRRRRRRRK....', '....KRRRRRK.....', '.....KRRRK......', '......KRK.......', '.......K........', '................', '................']
-  .map(r => [...r].map(ch => ({ K: '#241C2E', R: '#E8404E', W: '#FFB3BA' })[ch] || null));
 function outdoor2(o) { const base = outdoor(o); const inner = base.extra;
   base.extra = (S, G, H) => { inner(S, G, H);
     if (o.pit) { const [x, y] = o.pit, z = G(x, y); S.box(x, y, z - 0.98, 1.6, 1.6, 0.99, '#1A1620', { nojit: true, top: '#0E0B12', sort: x + y + 3 }); }
