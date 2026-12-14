@@ -1,5 +1,5 @@
 // Collectible item icons: original 16x16 pixel sprites (drawn here from simple shapes, auto-outlined).
-// Usage: node art/items.js  -> writes art/items/{id}.svg
+// Usage: node art/items.js  -> writes art/items/{id}.svg (skips the hand-drawn 32x32 ones)
 const fs = require('fs'); const path = require('path');
 const K = '#241C2E';
 function sprite(draw) { const g = Array.from({ length: 16 }, () => Array(16).fill(null));
@@ -91,6 +91,10 @@ const ITEMS = {
   egg: sprite(({ rect, px }) => { rect(6, 1, 4, 1, '#2A1E3C'); rect(5, 2, 6, 2, '#2A1E3C'); rect(4, 4, 8, 4, '#2A1E3C'); rect(3, 8, 10, 4, '#2A1E3C'); rect(4, 12, 8, 2, '#2A1E3C'); rect(6, 14, 4, 1, '#2A1E3C'); [[6, 4], [9, 6], [5, 9], [10, 10], [7, 12], [8, 8]].forEach(([x, y]) => px(x, y, '#9A4FD8')); px(6, 3, '#4A3570'); px(5, 5, '#4A3570'); }),
 };
 module.exports = { ITEMS, svg, sprite, K };
-if (require.main === module) { const dir = path.join(__dirname, 'items'); fs.mkdirSync(dir, { recursive: true });
-  for (const [id, g] of Object.entries(ITEMS)) { fs.writeFileSync(path.join(dir, id + '.svg'), svg(g)); fs.writeFileSync(path.join(dir, id + '-locked.svg'), svg(g, true)); }
-  console.log(Object.keys(ITEMS).length + ' icons'); }
+// Icons that are already hand-drawn 32x32 art in art/items/ are left alone here (see items-locked.js);
+// the 16x16 sprites above still draw the small item pictures inside story scenes.
+if (require.main === module) { const dir = path.join(__dirname, 'items'); fs.mkdirSync(dir, { recursive: true }); let n = 0, kept = 0;
+  for (const [id, g] of Object.entries(ITEMS)) { const f = path.join(dir, id + '.svg');
+    if (fs.existsSync(f) && /viewBox="0 0 32 32"/.test(fs.readFileSync(f, 'utf8'))) { kept++; continue; }
+    fs.writeFileSync(f, svg(g)); fs.writeFileSync(path.join(dir, id + '-locked.svg'), svg(g, true)); n++; }
+  console.log(n + ' icons written, ' + kept + ' hand-drawn 32x32 icons kept'); }
