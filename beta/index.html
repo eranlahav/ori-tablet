@@ -2148,9 +2148,9 @@ function pickChoices(target, n, pool){
   const picked=[]; for(const c of cand){ if(picked.length>=n-1) break; if(picked.some(p=>lookalike(p,c.id))) continue; picked.push(c.id); }
   return shuffle([target,...picked]); }
 function startRound(n){ const pool=gPool(); GR={n, pool, targets:pickTargets(pool), i:0, got:[], busy:false};
-  $("gDone").hidden=true; gView("gPlay"); paintHot(); nextWord(); }
+  $("gDone").hidden=true; gView("gPlay"); paintHot(); gNextWord(); }
 function paintHot(){ $("gHot").innerHTML = Array.from({length:ROUND},(_,k)=>`<i${k===GR.got.length?' class="cur"':""}>${GR.got[k]?`<img src="${gIcon(GR.got[k])}" alt="">`:""}</i>`).join(""); }
-function nextWord(){
+function gNextWord(){ /* not "nextWord": that name is the story reader's, and a second one replaced it */
   const t=GR.targets[GR.i]; GR.busy=false; GR.tries=0;
   $("gWorldImg").src="art/games/world.svg"; gBubble("");
   $("gWord").textContent = ITEM[t].name; fitWord();
@@ -2187,7 +2187,7 @@ $("gFrames").addEventListener("click",e=>{ const f=e.target.closest(".gframe"); 
   $("gFrames").querySelectorAll(".gframe").forEach(o=>{ if(o!==f) o.classList.add("dim"); });
   $("gWorldImg").src="art/games/world-cheer.svg"; gBubble(PRAISE[Math.floor(Math.random()*PRAISE.length)]); chime();
   flyToSlot(f.querySelector("img"), t, ()=>{ GR.got.push(t); paintHot(); const im=$("gHot").children[GR.got.length-1].querySelector("img"); if(im) im.classList.add("pop"); gStars($("gHot").children[GR.got.length-1]);
-    setTimeout(()=>{ GR.i++; if(GR.i>=GR.targets.length) roundDone(); else nextWord(); }, 900); });
+    setTimeout(()=>{ GR.i++; if(GR.i>=GR.targets.length) roundDone(); else gNextWord(); }, 900); });
 });
 function flyToSlot(img, id, done){ const slot=$("gHot").children[GR.got.length]; if(!slot || matchMedia("(prefers-reduced-motion: reduce)").matches || !img.animate){ done(); return; }
   const a=img.getBoundingClientRect(), b=slot.getBoundingClientRect(), fly=document.createElement("img"); fly.src=gIcon(id); fly.className="gfly";
