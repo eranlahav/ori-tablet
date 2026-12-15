@@ -5,7 +5,7 @@ const T = require('./stories.js');
 const { renderAll, P } = T;
 const A = require('./saga.js');
 const { hero, outdoor2, fireWorld, mobber2, iconBubble, poof, hmSaga, CAVE_VIEW } = A;
-const { ITEMS: ICONS } = require('./items.js');
+const PIX = require('./pix.js');
 
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 const VIEW = { wide: { s: 54, cx: 848, cy: 40 }, tall: { s: 46, cx: 540, cy: 300 } };
@@ -38,7 +38,7 @@ function rowBubble(at, cells) { return (v) => { const [px, py] = P(v, at[0], at[
   cells.forEach((c, i) => { const cx = bx + (55 + i * 70) * s, cy = by;
     g += `<rect x="${(cx - 30 * s).toFixed(0)}" y="${(cy - 30 * s).toFixed(0)}" width="${60 * s}" height="${60 * s}" rx="${6 * s}" fill="${c.letter ? '#3D6FB0' : '#D9CDB4'}" stroke="${c.letter ? '#2E5A94' : '#B8A888'}" stroke-width="${2 * s}"/>`;
     if (c.letter) { const q = 6.4 * s; LETTERS[c.letter].forEach((r, y) => [...r].forEach((ch, x) => { if (ch === 'X') g += `<rect x="${(cx - 2.5 * q + x * q).toFixed(1)}" y="${(cy - 3.5 * q + y * q).toFixed(1)}" width="${(q + 0.4).toFixed(1)}" height="${(q + 0.4).toFixed(1)}" fill="#F2C94C"/>`; })); }
-    else { const q = 3.4 * s; ICONS[c.icon].forEach((r, y) => r.forEach((col, x) => { if (col) g += `<rect x="${(cx - 8 * q + x * q).toFixed(1)}" y="${(cy - 8 * q + y * q).toFixed(1)}" width="${(q + 0.4).toFixed(1)}" height="${(q + 0.4).toFixed(1)}" fill="${col}"/>`; })); } });
+    else g += PIX.draw(c.icon, cx, cy, 16 * 3.4 * s); });
   return g + '</g>'; }; }
 
 /* ---------- episode 19: Hanukkah ---------- */
