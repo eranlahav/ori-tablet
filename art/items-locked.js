@@ -8,8 +8,10 @@
 //   node art/items-locked.js --from DIR      -> first imports DIR/{id}.svg (32x32, rect-only pixel art)
 //                                               into art/items/{id}.svg, keeping only the <rect> pixels,
 //                                               then writes the locked versions
-// The older 16x16 sprites in items.js are still used inside story scenes; items.js no longer
-// overwrites any icon that is already a 32x32 drawing.
+//   node art/items-locked.js --cues-from DIR  -> imports 32x32 letter-cue pictures into art/cues/
+//   node art/items-locked.js --scene-from DIR -> imports 32x32 story-scene pictures (heart, flame...) into art/scene/
+// items.js and cues.js no longer overwrite a picture that is already a 32x32 drawing.
+// Story scenes draw item and scene pictures through art/pix.js, which prefers this 32x32 art.
 const fs = require('fs'); const path = require('path');
 const DIR = path.join(__dirname, 'items');
 const N = 32, EDGE = '#140F1C', FILL = '#2E2640';
@@ -45,16 +47,24 @@ function locked(rects) {
   return out;
 }
 
-if (require.main === module) {
-  const i = process.argv.indexOf('--from');
-  if (i > 0) { const from = process.argv[i + 1]; let n = 0;
-    for (const f of fs.readdirSync(from).filter(f => /^[a-z0-9]+\.svg$/.test(f))) {
-      const rects = parse(fs.readFileSync(path.join(from, f), 'utf8'), f);
-      if (!rects) throw new Error(`${f}: not a 32x32 icon`);
-      fs.writeFileSync(path.join(DIR, f), toSvg(rects)); n++;
-    }
-    console.log(`imported ${n} icons from ${from}`);
+function importDir(from, to) { let n = 0; fs.mkdirSync(to, { recursive: true });
+  for (const f of fs.readdirSync(from).filter(f => /^[a-z0-9-]+\.svg$/.test(f))) {
+    const rects = parse(fs.readFileSync(path.join(from, f), 'utf8'), f);
+    if (!rects) throw new Error(`${f}: not a 32x32 icon`);
+    fs.writeFileSync(path.join(to, f), toSvg(rects)); n++;
   }
+  console.log(`imported ${n} pictures from ${from} into ${path.relative(__dirname, to)}`); }
+// Read a 32x32 rect-only picture back as a grid of colours (null = empty), for drawing it inside story scenes.
+function grid32(file) { const rects = parse(fs.readFileSync(file, 'utf8'), file); if (!rects) return null;
+  const g = Array.from({ length: N }, () => Array(N).fill(null));
+  rects.forEach(r => { for (let x = r.x; x < r.x + r.w; x++) for (let y = r.y; y < r.y + r.h; y++) g[y][x] = r.fill; });
+  return g; }
+
+if (require.main === module) {
+  const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
+  if (arg('--from')) importDir(arg('--from'), DIR);
+  if (arg('--cues-from')) importDir(arg('--cues-from'), path.join(__dirname, 'cues'));
+  if (arg('--scene-from')) importDir(arg('--scene-from'), path.join(__dirname, 'scene'));
   let n = 0;
   for (const f of fs.readdirSync(DIR).filter(f => /^[a-z0-9]+\.svg$/.test(f))) {
     const rects = parse(fs.readFileSync(path.join(DIR, f), 'utf8'), f);
@@ -63,4 +73,4 @@ if (require.main === module) {
   }
   console.log(`${n} locked icons`);
 }
-module.exports = { parse, locked, toSvg };
+module.exports = { parse, locked, toSvg, grid32 };
