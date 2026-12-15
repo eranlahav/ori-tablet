@@ -10,7 +10,7 @@ const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;
   ok(errs.length===0,'no script errors '+errs.slice(0,3).join(' | '));
   ok(!$('gamesNew').hidden,'new tag shows before first visit');
   $('gamesBtn').click(); ok(!$('games').hidden && $('start').hidden,'games screen opens'); ok($('gamesNew').hidden,'new tag gone');
-  ok(d.querySelectorAll('#gCards .gcard').length===4,'hall has 1 game + 3 coming soon');
+  ok(d.querySelectorAll('#gCards .gcard').length===4,'hall has 2 games + 2 coming soon');
   d.querySelector('[data-game="wordpick"]').click(); ok(!$('gLevels').hidden,'level pick opens'); ok(d.querySelectorAll('.gstep').length===4,'4 levels');
   for(const n of [2,5]){
     d.querySelector(`.gstep[data-n="${n}"]`).click(); ok(!$('gPlay').hidden,'play opens n='+n);
@@ -25,6 +25,34 @@ const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;
   const saved=JSON.parse(w.localStorage.getItem('ori.games.wordpick')); ok(saved.rounds[2]===1&&saved.rounds[5]===1,'rounds saved '+JSON.stringify(saved.rounds));
   ok(Object.values(saved.words).some(r=>r.miss>=1),'miss saved');
   ok(d.querySelector('.gstep[data-n="2"] .won'),'level 2 shows done mark');
+  /* game 2: pairs */
+  $('gBack1').click(); ok(!$('gHall').hidden,'back to hall');
+  d.querySelector('[data-game="pairs"]').click(); ok(!$('g2Sets').hidden,'pairs: set pick opens');
+  const sets=[...d.querySelectorAll('#g2SetList .g2set')]; ok(sets.length===6,'6 word sets (mine + 5 vowels)');
+  ok(d.querySelector('[data-set="u"]').disabled,'shuruk set waits for pictures'); ok(!d.querySelector('[data-set="o"]').disabled,'holam set open');
+  d.querySelector('[data-set="i"]').click(); ok(!$('g2Lev').hidden,'card count opens');
+  const dis=[...d.querySelectorAll('#g2Steps .gstep')].map(b=>b.disabled); ok(JSON.stringify(dis)==='[false,false,true,true]','hiriq (3 words): only 4 and 6 cards '+JSON.stringify(dis));
+  $('g2Back2').click(); ok(!$('g2Sets').hidden,'back to sets');
+  const tap=el=>el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+  async function playBoard(n, mistake){
+    const cs=[...d.querySelectorAll('#g2Board .g2c')]; ok(cs.length===n,`board has ${cs.length} cards`);
+    const keys=[...new Set(cs.map(c=>c.dataset.k))]; ok(keys.length===n/2 && keys.every(k=>cs.filter(c=>c.dataset.k===k&&c.dataset.t==='w').length===1 && cs.filter(c=>c.dataset.k===k&&c.dataset.t==='p').length===1),'each word has exactly one picture');
+    const words=cs.filter(c=>c.dataset.t==='w').map(c=>c.textContent); ok(new Set(words).size===words.length,'no repeated word');
+    if(mistake){ const w1=cs.find(c=>c.dataset.t==='w'), w2=cs.find(c=>c.dataset.t==='w'&&c!==w1), wp=cs.find(c=>c.dataset.t==='p'&&c.dataset.k!==w1.dataset.k);
+      tap(w1); ok(w1.classList.contains('sel'),'tap selects'); tap(w2); ok(w2.classList.contains('sel')&&!w1.classList.contains('sel'),'second word moves the selection');
+      tap(w1); tap(wp); ok(w1.classList.contains('bad')&&wp.classList.contains('bad'),'wrong pair shakes red'); await sleep(750); ok(!w1.classList.contains('bad')&&!w1.classList.contains('gone'),'wrong pair goes back'); }
+    for(const k of keys){ const p=cs.find(c=>c.dataset.k===k&&c.dataset.t==='p'), q=cs.find(c=>c.dataset.k===k&&c.dataset.t==='w'); tap(p); tap(q); ok(p.classList.contains('good')&&q.classList.contains('good'),'match '+q.textContent); }
+    await sleep(500); ok(cs.every(c=>c.classList.contains('gone')),'board cleared'); }
+  d.querySelector('[data-set="e"]').click(); d.querySelector('#g2Steps [data-n="4"]').click(); ok(!$('g2Play').hidden,'pairs play opens');
+  for(let b=0;b<3;b++){ await playBoard(4, b===0); await sleep(b<2?2100:600); }
+  ok(!$('g2Done').hidden,'pairs round end after 3 boards of 4');
+  $('g2Level').click(); d.querySelector('#g2Steps [data-n="20"]').click(); await playBoard(20,false); await sleep(600); ok(!$('g2Done').hidden,'20-card board ends the round');
+  $('g2ToHall').click(); d.querySelector('[data-game="pairs"]').click(); d.querySelector('[data-set="mine"]').click(); d.querySelector('#g2Steps [data-n="12"]').click(); await playBoard(12,true); await sleep(600);
+  const ps=JSON.parse(w.localStorage.getItem('ori.games.pairs')); ok(ps.rounds['e:4']===1&&ps.rounds['e:20']===1&&ps.rounds['mine:12']===1,'pairs rounds saved '+JSON.stringify(ps.rounds));
+  ok(Object.values(ps.words).some(r=>r.miss>=1),'pairs miss saved');
+  ok(JSON.parse(w.localStorage.getItem('ori.games.wordpick')).rounds[2]===1,'game 1 save untouched');
+  $('g2Home3').click(); ok(!$('start').hidden && $('games').hidden,'pairs home returns');
+  $('gamesBtn').click(); d.querySelector('[data-game="wordpick"]').click();
   $('gHome2').click(); ok(!$('start').hidden && $('games').hidden,'home returns');
   $('roomBtn').click(); ok(!$('room').hidden && $('games').hidden,'room opens');
   ok(errs.length===0,'still no errors '+errs.slice(0,3).join(' | '));
