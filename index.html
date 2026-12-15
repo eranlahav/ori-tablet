@@ -518,6 +518,33 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
 .gdone .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .gdone .row button{height:76px;padding:0 26px;border-radius:22px;font-family:var(--word);font-size:30px;font-weight:700}
 @media (prefers-reduced-motion: reduce){.gframe.bad,.ghot img.pop{animation:none!important}}
+/* game 2 "זוּגוֹת" (2026-12-15): face-up word cards and picture cards, join each word to its picture */
+.g2sets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-bottom:16px}
+.g2set{position:relative;border-radius:26px;padding:14px 10px 18px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-family:var(--word);font-size:clamp(26px,3.8vh,38px);font-weight:700}
+.g2set .mark{font-size:clamp(44px,7vh,66px);line-height:1}
+.g2set .ics{display:flex;gap:8px}
+.g2set .ics img{width:44px;height:44px;image-rendering:pixelated;background:#FFFDF7;border-radius:8px;padding:3px}
+.g2set.locked{background:var(--surface);color:var(--dim-on-dark);box-shadow:0 9px 0 #1A1526;cursor:default}
+.g2set.locked .ics img{filter:grayscale(1);opacity:.5}
+.g2set .won{position:absolute;top:-12px;left:-12px;width:40px;height:40px;border-radius:40px;background:#36A54F;border:3px solid #fff;display:grid;place-items:center}
+@media (orientation: portrait){ .g2sets{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.gstep:disabled{opacity:.4;filter:grayscale(.8)}
+.g2wrap{position:relative;flex:1;min-height:360px;border-radius:26px;border:4px solid var(--line);overflow:hidden;background:#8CC8EE url(art/games/meadow.svg) center bottom/cover no-repeat;display:grid;place-items:center;padding:14px}
+.g2board{display:grid;grid-template-columns:repeat(var(--c),var(--s));gap:var(--gap);--gap:clamp(8px,1.4vw,16px)}
+.g2c{position:relative;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .13);background:#8A5A3A;box-shadow:0 calc(var(--s) * .05) 0 #5F3B1F,0 8px 14px rgba(0,0,0,.35);padding:calc(var(--s) * .07);transition:transform .12s ease,box-shadow .12s ease,opacity .35s ease,background .2s ease}
+.g2c i{display:grid;place-items:center;width:100%;height:100%;background:var(--paper);border-radius:calc(var(--s) * .07);overflow:hidden}
+.g2c img{width:80%;height:80%;object-fit:contain;image-rendering:pixelated}
+.g2c span{font-family:var(--word);font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.25;padding-bottom:.05em}
+.g2c.sel{background:var(--amber);box-shadow:0 calc(var(--s) * .05) 0 #B5761A,0 0 0 5px #FFE58A,0 12px 18px rgba(0,0,0,.35);transform:translateY(-6px)}
+.g2c.bad{background:#D9503F;box-shadow:0 calc(var(--s) * .05) 0 #7A2018,0 0 30px 6px rgba(229,72,59,.6);animation:gshake .5s}
+.g2c.bad i{background:#FFE3DE}
+.g2c.good{background:#36A54F;box-shadow:0 calc(var(--s) * .05) 0 #195C2A,0 0 34px 10px rgba(75,210,106,.6)}
+.g2c.good i{background:#E4F8E6}
+.g2c.gone{opacity:0;transform:scale(.6);pointer-events:none}
+.g2cheer{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,16,30,.45);z-index:10}
+.g2cheer img{width:min(92%,calc(40vh * 1240 / 420));border-radius:22px;border:4px solid var(--line)}
+.g2cheer b{position:absolute;top:12%;background:#FFFDF7;color:var(--ink);border-radius:22px;padding:6px 26px;font-family:var(--word);font-size:clamp(30px,5vh,48px)}
+@media (prefers-reduced-motion: reduce){.g2c.bad{animation:none!important}.g2c{transition:none}}
 </style>
 </head>
 <body class="quiet">
@@ -601,6 +628,19 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
     <div class="gframes" id="gFrames"></div>
     <div class="ghot" id="gHot"></div>
     <div class="gdone" id="gDone" hidden></div>
+  </div>
+  <!-- game 2 "זוּגוֹת" (2026-12-15): pick a word set, pick how many cards, join each word card to its picture card -->
+  <div class="gv" id="g2Sets" hidden>
+    <div class="gtop"><button class="kb kb-v" id="g2Back1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>חזרה</button><button class="kb kb-v" id="g2Home1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>מסך הבית</button><h1>זוּגוֹת</h1></div>
+    <div class="g2sets" id="g2SetList"></div>
+  </div>
+  <div class="gv" id="g2Lev" hidden>
+    <div class="gtop"><button class="kb kb-v" id="g2Back2"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>חזרה</button><button class="kb kb-v" id="g2Home2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>מסך הבית</button></div>
+    <div class="glev"><h2>כַּמָּה קְלָפִים?</h2><div class="gsteps" id="g2Steps"></div></div>
+  </div>
+  <div class="gv" id="g2Play" hidden>
+    <div class="gtop"><button class="kb kb-v" id="g2Back3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>חזרה</button><button class="kb kb-v" id="g2Home3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>מסך הבית</button></div>
+    <div class="g2wrap" id="g2Wrap"><div class="g2board" id="g2Board"></div><div class="g2cheer" id="g2Cheer" hidden></div><div class="gdone" id="g2Done" hidden></div></div>
   </div>
 </section>
 <section class="screen sed" id="schoolEd" hidden>
@@ -2098,8 +2138,8 @@ applySettings(); checkRecover(); preload(1); loadSounds(); loadImages();
    Wrong tap: that frame shakes red with an X and is set aside, Ori says "נַסֵּה שׁוּב", nothing is lost.
    Right tap: the item flies into the next of 5 hotbar slots. 5 words = one round.
    Saved on this tablet only, in new keys: "ori.games.seen" (games opened once), "ori.games.wordpick" = {rounds:{2:n..5:n}, words:{id:{ok,miss}}}. */
-const GAMES = [ {id:"wordpick", name:"מָה מָצָאתִי?", icons:["diamond","axolotl"]} ];
-const GAME_SLOTS = 3; /* placeholder stations shown as "בְּקָרוֹב" */
+const GAMES = [ {id:"wordpick", name:"מָה מָצָאתִי?", icons:["diamond","axolotl"]}, {id:"pairs", name:"זוּגוֹת", icons:["bow","arrow"]} ];
+const GAME_SLOTS = 2; /* placeholder stations shown as "בְּקָרוֹב" */
 /* items that look alike or are the same thing never stand side by side */
 const LOOKALIKE = [["map","dmap","tmap","recipe"],["treasure","gold"],["helmet","ghelmet"],["pickaxe","dpick"],["iron","netherite"],["potato","latke"],["dog","fox"],["snowball","cegg","egg"],["tear","ice"],["honey","potion"],["log","sign"]];
 const lookalike = (a,b) => LOOKALIKE.some(g=>g.includes(a)&&g.includes(b));
@@ -2113,7 +2153,7 @@ const LOCK_SVG = '<svg width="54" height="54" viewBox="0 0 24 24" fill="none" st
 const X_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const V_SVG = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>';
 
-function gView(v){ ["gHall","gLevels","gPlay"].forEach(k=>$(k).hidden = k!==v); $("games").scrollTop=0; }
+function gView(v){ ["gHall","gLevels","gPlay","g2Sets","g2Lev","g2Play"].forEach(k=>$(k).hidden = k!==v); $("games").scrollTop=0; }
 function openGames(){
   if(S && live()) log("games_open");
   ["start","end","app","room","school"].forEach(k=>$(k).hidden=true); $("games").hidden=false; document.body.classList.remove("quiet");
@@ -2124,7 +2164,7 @@ function paintHall(){
   $("gCards").innerHTML = GAMES.map(g=>`<button class="kb kb-g gcard" data-game="${g.id}"><span>${g.name}</span><span class="ics">${g.icons.map(i=>`<i><img src="${gIcon(i)}" alt=""></i>`).join("")}</span></button>`).join("")
     + Array.from({length:GAME_SLOTS},()=>`<div class="gcard locked">${LOCK_SVG}<span>בְּקָרוֹב</span></div>`).join("");
 }
-$("gCards").addEventListener("click",e=>{ const t=e.target.closest("[data-game]"); if(t && t.dataset.game==="wordpick") openLevels(); });
+$("gCards").addEventListener("click",e=>{ const t=e.target.closest("[data-game]"); if(t && t.dataset.game==="wordpick") openLevels(); if(t && t.dataset.game==="pairs") pairsOpen(); });
 
 /* the words: items Ori has collected; until he has 8, every item */
 function gPool(){ const inv=inventory(); const all=ITEMS.filter(i=>!i.future); const got=all.filter(i=>inv[i.id]); return got.length>=8 ? got : all; }
@@ -2205,6 +2245,96 @@ $("gamesNew").hidden = !!store.get("ori.games.seen", false);
 ["gHome1","gHome2","gHome3"].forEach(k=>$(k).onclick=openHome);
 $("gBack1").onclick=()=>{ paintHall(); gView("gHall"); };
 $("gBack2").onclick=openLevels;
+
+/* ---------- game 2 "זוּגוֹת" (2026-12-15) ----------
+   Like the "זוגות" game in the video Eran sent: every card is face up, half are words with nikud and half their pictures.
+   Tap a word and then its picture (either order). Right: both turn green and leave the board. Wrong: both shake red,
+   a low buzz, then they go back; nothing is lost. A cleared board shows Ori cheering by his open chest.
+   Word sets: "הָאוֹצָרוֹת שֶׁלִּי" (items Ori collected, as in game 1) or one vowel sound per set, like "זוגות חולם".
+   A vowel set lists only words whose picture is already in the app; the 25 pictures Eran is drawing go in PAIRS_VOWELS
+   when they arrive (list: ori-games/game2/pictures-needed.md). Levels are card counts: 4, 6, 12, 20 (2, 3, 6, 10 pairs);
+   4 and 6 play 3 and 2 boards per round. Every top-level name here starts with "pairs" or "PAIRS" so nothing else is replaced.
+   Saved on this tablet only, in a new key: "ori.games.pairs" = {rounds:{"<set>:<cards>":n}, words:{key:{ok,miss}}}. */
+const PAIRS_C = id => ({k:"c:"+id, img:`art/cues/${id}.svg`});
+const PAIRS_I = id => ({k:"i:"+id, img:gIcon(id)});
+const PAIRS_VOWELS = [
+  {id:"a", name:"קָמַץ וּפַתָּח", mark:"אָ", words:[ ["יָם","c","sea"],["יָד","c","hand"],["דָּג","c","fish"],["הַר","c","mountain"],["כַּף","c","spoon"],["נָחָשׁ","c","snake"],["זָהָב","c","gold"],["מַפָּה","i","map"],["פָּנָס","i","lantern"] ]},
+  {id:"i", name:"חִירִיק", mark:"אִ", words:[ ["אִי","c","island"],["מִיץ","c","juice"],["טִיל","c","rocket"] ]},
+  {id:"e", name:"צֵירֵה וּסֶגּוֹל", mark:"אֵ", words:[ ["לֵב","c","heart"],["נֵר","c","candle"],["אֵשׁ","c","fire"],["עֵץ","i","log"],["חֵץ","i","arrow"],["סֵפֶר","c","book"],["דֶּלֶת","c","door"],["כֶּלֶב","c","dog"],["כֶּתֶר","c","crown"],["גֶּזֶר","c","carrot"],["שֶׁמֶשׁ","c","sun"],["קֶשֶׁת","i","bow"],["חֶרֶב","i","sword"],["עֶצֶם","i","bone"],["דֶּרֶךְ","c","road"],["גֶּשֶׁם","c","rain"] ]},
+  {id:"o", name:"חוֹלָם", mark:"אוֹ", words:[ ["תּוֹף","c","drum"],["קוֹף","c","monkey"],["עוֹף","c","chicken"],["חוֹף","c","beach"],["רוֹבּוֹט","c","robot"] ]},
+  {id:"u", name:"שׁוּרוּק", mark:"אוּ", words:[ ["תּוּת","c","strawberry"] ]}
+];
+const PAIRS_LEVELS = [4,6,12,20], PAIRS_BOARDS = {4:3, 6:2, 12:1, 20:1};
+let PAIRS_SAVE = store.get("ori.games.pairs", {rounds:{}, words:{}});
+if(!PAIRS_SAVE.rounds) PAIRS_SAVE.rounds={}; if(!PAIRS_SAVE.words) PAIRS_SAVE.words={};
+let pairsSet = null, pairsGame = null; /* pairsGame: {cards, boards, b, words:[entries], board:[entries], left, sel, busy, found:[entries]} */
+function pairsSave(){ store.set("ori.games.pairs", PAIRS_SAVE); }
+function pairsWords(setId){
+  if(setId==="mine") return gPool().map(i=>({...PAIRS_I(i.id), w:i.name, id:i.id}));
+  const v=PAIRS_VOWELS.find(x=>x.id===setId); return v ? v.words.map(([w,kind,id])=>({...(kind==="i"?PAIRS_I(id):PAIRS_C(id)), w, id})) : []; }
+function pairsSets(){ return [{id:"mine", name:"הָאוֹצָרוֹת שֶׁלִּי", mark:""}, ...PAIRS_VOWELS]; }
+function pairsOpen(){
+  $("g2SetList").innerHTML = pairsSets().map(st=>{ const ws=pairsWords(st.id), ok=ws.length>=2;
+    const won=PAIRS_LEVELS.some(n=>PAIRS_SAVE.rounds[st.id+":"+n]);
+    return `<button class="kb kb-g g2set${ok?"":" locked"}" data-set="${st.id}"${ok?"":" disabled"}>${st.mark?`<span class="mark">${st.mark}</span>`:""}<span>${st.name}</span><span class="ics">${shuffle(ws).slice(0,3).map(x=>`<img src="${x.img}" alt="">`).join("")}</span>${ok?"":"<span>בְּקָרוֹב</span>"}${won?`<span class="won">${V_SVG}</span>`:""}</button>`; }).join("");
+  gView("g2Sets"); }
+$("g2SetList").addEventListener("click",e=>{ const t=e.target.closest("[data-set]"); if(t && !t.disabled) pairsLevels(t.dataset.set); });
+function pairsLevels(setId){ pairsSet=setId; const have=pairsWords(setId).length;
+  $("g2Steps").innerHTML = PAIRS_LEVELS.map(n=>`<button class="kb kb-c gstep" data-n="${n}"${have>=n/2?"":" disabled"}><b>${n}</b>${PAIRS_SAVE.rounds[setId+":"+n]?`<span class="won">${V_SVG}</span>`:""}</button>`).join("");
+  gView("g2Lev"); }
+$("g2Steps").addEventListener("click",e=>{ const t=e.target.closest("[data-n]"); if(t && !t.disabled) pairsStart(+t.dataset.n); });
+/* words he mixed up before come back more often; no two look-alike pictures or same-looking words on one board */
+function pairsPick(pool, k){ const left=pool.slice(), out=[];
+  while(out.length<k && left.length){ const w=left.map(x=>{ const r=PAIRS_SAVE.words[x.k]||{}; return 1 + 2*(r.miss||0)/(1+(r.ok||0)); });
+    let x=Math.random()*w.reduce((a,b)=>a+b,0), j=0; while(j<w.length-1 && (x-=w[j])>0) j++;
+    const c=left.splice(j,1)[0]; if(out.some(o=>lookalike(o.id,c.id) || bareWord(o.w)===bareWord(c.w))) continue; out.push(c); }
+  return out; }
+function pairsStart(cards){ const pool=pairsWords(pairsSet), need=cards/2, want=Math.max(1,Math.min(PAIRS_BOARDS[cards], Math.floor(pool.length/need)));
+  const words=pairsPick(pool, need*want); /* look-alikes can leave fewer words: then the last board is smaller */
+  pairsGame={cards, boards:Math.max(1,Math.ceil(words.length/need)), b:0, words, found:[]};
+  $("g2Done").hidden=true; $("g2Cheer").hidden=true; gView("g2Play"); pairsBoard(); }
+function pairsBoard(){ const g=pairsGame, need=g.cards/2; g.board=g.words.slice(g.b*need, g.b*need+need); g.left=g.board.length; g.sel=null; g.busy=false;
+  const cards=shuffle([...g.board.map(x=>({x, t:"w"})), ...g.board.map(x=>({x, t:"p"}))]);
+  $("g2Board").innerHTML = cards.map(({x,t})=>`<button class="g2c" data-k="${x.k}" data-t="${t}" aria-label="${bareWord(x.w)}"><i>${t==="w"?`<span>${x.w}</span>`:`<img src="${x.img}" alt="">`}</i></button>`).join("");
+  pairsLayout(); }
+/* card size: the biggest square that fits the board on this screen */
+function pairsLayout(){ const g=pairsGame; if(!g || $("g2Play").hidden) return; const n=g.cards, wrap=$("g2Wrap"), bd=$("g2Board");
+  const land = wrap.clientWidth >= wrap.clientHeight;
+  const grid = {4:[2,2], 6:[3,2], 12:[4,3], 20:[5,4]}[n] || [4,3];
+  const [c,r] = land ? grid : [grid[1],grid[0]];
+  const gap = parseFloat(getComputedStyle(bd).getPropertyValue("--gap")) || 12;
+  const s = Math.max(60, Math.floor(Math.min((wrap.clientWidth-40-(c-1)*gap)/c, (wrap.clientHeight-40-(r-1)*gap)/r, 230)));
+  bd.style.setProperty("--c", c); bd.style.setProperty("--s", s+"px");
+  bd.querySelectorAll('.g2c[data-t="w"] span').forEach(el=>{ let fs=s*0.34; el.style.fontSize=fs+"px"; const box=s*0.78;
+    while(el.scrollWidth>box && fs>10){ fs*=0.9; el.style.fontSize=fs+"px"; } }); }
+window.addEventListener("resize",()=>{ if(!$("g2Play").hidden) pairsLayout(); });
+$("g2Board").addEventListener("click",e=>{ const c=e.target.closest(".g2c"); const g=pairsGame;
+  if(!c || !g || g.busy || c.classList.contains("gone")) return;
+  if(!g.sel){ g.sel=c; c.classList.add("sel"); return; }
+  if(g.sel===c){ c.classList.remove("sel"); g.sel=null; return; }
+  if(g.sel.dataset.t===c.dataset.t){ g.sel.classList.remove("sel"); g.sel=c; c.classList.add("sel"); return; }
+  const a=g.sel, wordCard = a.dataset.t==="w" ? a : c; g.sel=null; a.classList.remove("sel");
+  const r=PAIRS_SAVE.words[wordCard.dataset.k]||(PAIRS_SAVE.words[wordCard.dataset.k]={ok:0,miss:0});
+  if(a.dataset.k!==c.dataset.k){ r.miss++; pairsSave(); g.busy=true; [a,c].forEach(o=>o.classList.add("bad")); buzz();
+    setTimeout(()=>{ [a,c].forEach(o=>o.classList.remove("bad")); g.busy=false; }, 700); return; }
+  r.ok++; pairsSave(); [a,c].forEach(o=>o.classList.add("good")); chime();
+  g.found.push(g.board.find(x=>x.k===c.dataset.k)); g.left--;
+  setTimeout(()=>{ [a,c].forEach(o=>o.classList.add("gone")); }, 450);
+  if(g.left===0){ g.busy=true; setTimeout(pairsBoardDone, 900); } });
+function pairsBoardDone(){ const g=pairsGame; g.b++;
+  if(g.b<g.boards){ const ch=$("g2Cheer"); ch.innerHTML=`<img src="art/games/world-cheer.svg" alt=""><b>${PRAISE[Math.floor(Math.random()*PRAISE.length)]}</b>`; ch.hidden=false; chime();
+    setTimeout(()=>{ ch.hidden=true; pairsBoard(); }, 1500); return; }
+  const key=pairsSet+":"+g.cards; PAIRS_SAVE.rounds[key]=(PAIRS_SAVE.rounds[key]||0)+1; pairsSave();
+  if(S && live()) log("game_round",{game:"pairs", set:pairsSet, cards:g.cards});
+  const d=$("g2Done");
+  d.innerHTML=`<div><img src="art/games/world-cheer.svg" alt="" style="width:min(100%,520px);border-radius:18px"><h2>כָּל הַכָּבוֹד!</h2><p>מָצָאתָ ${g.found.length} זוּגוֹת</p>
+    <div class="row"><button class="kb kb-g" id="g2Again">עוֹד סִבּוּב</button><button class="kb kb-b" id="g2Level">רָמָה אַחֶרֶת</button><button class="kb kb-v" id="g2ToHall">חֲדַר הַמִּשְׂחָקִים</button></div></div>`;
+  d.hidden=false; chime(); gStars(d.firstElementChild);
+  $("g2Again").onclick=()=>pairsStart(g.cards); $("g2Level").onclick=()=>pairsLevels(pairsSet); $("g2ToHall").onclick=()=>{ paintHall(); gView("gHall"); }; }
+["g2Home1","g2Home2","g2Home3"].forEach(k=>$(k).onclick=openHome);
+$("g2Back1").onclick=()=>{ paintHall(); gView("gHall"); };
+$("g2Back2").onclick=pairsOpen;
+$("g2Back3").onclick=()=>pairsLevels(pairsSet);
 
 /* install as an app (home-screen icon, opens full screen without the address bar) */
 const standalone = matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: standalone)").matches;
