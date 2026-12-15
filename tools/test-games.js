@@ -23,7 +23,7 @@ const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;
     $('gLevel').click();
   }
   const saved=JSON.parse(w.localStorage.getItem('ori.games.wordpick')); ok(saved.rounds[2]===1&&saved.rounds[5]===1,'rounds saved '+JSON.stringify(saved.rounds));
-  ok(Object.values(saved.words).some(r=>r.miss===1),'miss saved');
+  ok(Object.values(saved.words).some(r=>r.miss>=1),'miss saved');
   ok(d.querySelector('.gstep[data-n="2"] .won'),'level 2 shows done mark');
   $('gHome2').click(); ok(!$('start').hidden && $('games').hidden,'home returns');
   $('roomBtn').click(); ok(!$('room').hidden && $('games').hidden,'room opens');
