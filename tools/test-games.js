@@ -29,9 +29,13 @@ const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;
   $('gBack1').click(); ok(!$('gHall').hidden,'back to hall');
   d.querySelector('[data-game="pairs"]').click(); ok(!$('g2Sets').hidden,'pairs: set pick opens');
   const sets=[...d.querySelectorAll('#g2SetList .g2set')]; ok(sets.length===6,'6 word sets (mine + 5 vowels)');
-  ok(d.querySelector('[data-set="u"]').disabled,'shuruk set waits for pictures'); ok(!d.querySelector('[data-set="o"]').disabled,'holam set open');
+  ok(!d.querySelector('[data-set="u"]').disabled,'shuruk set open'); ok(!d.querySelector('[data-set="o"]').disabled,'holam set open');
+  const lv=s=>{ d.querySelector(`[data-set="${s}"]`).click(); const r=JSON.stringify([...d.querySelectorAll('#g2Steps .gstep')].map(b=>b.disabled)); $('g2Back2').click(); return r; };
+  for(const s of ['a','i','e','o']) ok(lv(s)==='[false,false,false,false]',s+' set: every card count open');
+  ok(lv('u')==='[false,false,false,true]','shuruk (9 words): up to 12 cards');
+  /* every vowel-set picture file exists */
+  const VW=w.eval('PAIRS_VOWELS'); const missing=VW.flatMap(v=>v.words).filter(([,k,id])=>!fs.existsSync(path.join(dir, k==='i'?`art/items/${id}.svg`:`art/cues/${id}.svg`))); ok(missing.length===0,'all vowel pictures exist '+missing.map(m=>m[2]).join(','));
   d.querySelector('[data-set="i"]').click(); ok(!$('g2Lev').hidden,'card count opens');
-  const dis=[...d.querySelectorAll('#g2Steps .gstep')].map(b=>b.disabled); ok(JSON.stringify(dis)==='[false,false,true,true]','hiriq (3 words): only 4 and 6 cards '+JSON.stringify(dis));
   $('g2Back2').click(); ok(!$('g2Sets').hidden,'back to sets');
   const tap=el=>el.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
   async function playBoard(n, mistake){
@@ -43,12 +47,13 @@ const ok=(c,m)=>{ console.log((c?'PASS ':'FAIL ')+m); if(!c) process.exitCode=1;
       tap(w1); tap(wp); ok(w1.classList.contains('bad')&&wp.classList.contains('bad'),'wrong pair shakes red'); await sleep(750); ok(!w1.classList.contains('bad')&&!w1.classList.contains('gone'),'wrong pair goes back'); }
     for(const k of keys){ const p=cs.find(c=>c.dataset.k===k&&c.dataset.t==='p'), q=cs.find(c=>c.dataset.k===k&&c.dataset.t==='w'); tap(p); tap(q); ok(p.classList.contains('good')&&q.classList.contains('good'),'match '+q.textContent); }
     await sleep(500); ok(cs.every(c=>c.classList.contains('gone')),'board cleared'); }
+  $('g2Back2').click(); d.querySelector('[data-set="u"]').click(); d.querySelector('#g2Steps [data-n="12"]').click(); await playBoard(12,false); await sleep(600); ok(!$('g2Done').hidden,'shuruk 12-card round ends'); $('g2Level').click(); $('g2Back2').click();
   d.querySelector('[data-set="e"]').click(); d.querySelector('#g2Steps [data-n="4"]').click(); ok(!$('g2Play').hidden,'pairs play opens');
   for(let b=0;b<3;b++){ await playBoard(4, b===0); await sleep(b<2?2100:600); }
   ok(!$('g2Done').hidden,'pairs round end after 3 boards of 4');
   $('g2Level').click(); d.querySelector('#g2Steps [data-n="20"]').click(); await playBoard(20,false); await sleep(600); ok(!$('g2Done').hidden,'20-card board ends the round');
   $('g2ToHall').click(); d.querySelector('[data-game="pairs"]').click(); d.querySelector('[data-set="mine"]').click(); d.querySelector('#g2Steps [data-n="12"]').click(); await playBoard(12,true); await sleep(600);
-  const ps=JSON.parse(w.localStorage.getItem('ori.games.pairs')); ok(ps.rounds['e:4']===1&&ps.rounds['e:20']===1&&ps.rounds['mine:12']===1,'pairs rounds saved '+JSON.stringify(ps.rounds));
+  const ps=JSON.parse(w.localStorage.getItem('ori.games.pairs')); ok(ps.rounds['e:4']===1&&ps.rounds['e:20']===1&&ps.rounds['mine:12']===1&&ps.rounds['u:12']===1,'pairs rounds saved '+JSON.stringify(ps.rounds));
   ok(Object.values(ps.words).some(r=>r.miss>=1),'pairs miss saved');
   ok(JSON.parse(w.localStorage.getItem('ori.games.wordpick')).rounds[2]===1,'game 1 save untouched');
   $('g2Home3').click(); ok(!$('start').hidden && $('games').hidden,'pairs home returns');
