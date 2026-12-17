@@ -2251,18 +2251,18 @@ $("gBack2").onclick=openLevels;
    Tap a word and then its picture (either order). Right: both turn green and leave the board. Wrong: both shake red,
    a low buzz, then they go back; nothing is lost. A cleared board shows Ori cheering by his open chest.
    Word sets: "הָאוֹצָרוֹת שֶׁלִּי" (items Ori collected, as in game 1) or one vowel sound per set, like "זוגות חולם".
-   A vowel set lists only words whose picture is already in the app; the 25 pictures Eran is drawing go in PAIRS_VOWELS
-   when they arrive (list: ori-games/game2/pictures-needed.md). Levels are card counts: 4, 6, 12, 20 (2, 3, 6, 10 pairs);
+   Vowel sets use the letter-card pictures in art/cues/ and item icons; 25 of them (roof ... cuckoo) were drawn for this
+   game by Eran's image agent (2026-12-16). Levels are card counts: 4, 6, 12, 20 (2, 3, 6, 10 pairs);
    4 and 6 play 3 and 2 boards per round. Every top-level name here starts with "pairs" or "PAIRS" so nothing else is replaced.
    Saved on this tablet only, in a new key: "ori.games.pairs" = {rounds:{"<set>:<cards>":n}, words:{key:{ok,miss}}}. */
 const PAIRS_C = id => ({k:"c:"+id, img:`art/cues/${id}.svg`});
 const PAIRS_I = id => ({k:"i:"+id, img:gIcon(id)});
 const PAIRS_VOWELS = [
-  {id:"a", name:"קָמַץ וּפַתָּח", mark:"אָ", words:[ ["יָם","c","sea"],["יָד","c","hand"],["דָּג","c","fish"],["הַר","c","mountain"],["כַּף","c","spoon"],["נָחָשׁ","c","snake"],["זָהָב","c","gold"],["מַפָּה","i","map"],["פָּנָס","i","lantern"] ]},
-  {id:"i", name:"חִירִיק", mark:"אִ", words:[ ["אִי","c","island"],["מִיץ","c","juice"],["טִיל","c","rocket"] ]},
+  {id:"a", name:"קָמַץ וּפַתָּח", mark:"אָ", words:[ ["יָם","c","sea"],["יָד","c","hand"],["דָּג","c","fish"],["הַר","c","mountain"],["כַּף","c","spoon"],["נָחָשׁ","c","snake"],["זָהָב","c","gold"],["מַפָּה","i","map"],["פָּנָס","i","lantern"],["גַּג","c","roof"],["צָב","c","turtle"],["סַל","c","basket"],["פַּח","c","bin"],["גָּמָל","c","camel"] ]},
+  {id:"i", name:"חִירִיק", mark:"אִ", words:[ ["אִי","c","island"],["מִיץ","c","juice"],["טִיל","c","rocket"],["פִּיל","c","elephant"],["סִיר","c","pot"],["תִּיק","c","bag"],["קִיר","c","wall"],["כִּיס","c","pocket"],["גִּיר","c","chalk"],["עִיר","c","city"] ]},
   {id:"e", name:"צֵירֵה וּסֶגּוֹל", mark:"אֵ", words:[ ["לֵב","c","heart"],["נֵר","c","candle"],["אֵשׁ","c","fire"],["עֵץ","i","log"],["חֵץ","i","arrow"],["סֵפֶר","c","book"],["דֶּלֶת","c","door"],["כֶּלֶב","c","dog"],["כֶּתֶר","c","crown"],["גֶּזֶר","c","carrot"],["שֶׁמֶשׁ","c","sun"],["קֶשֶׁת","i","bow"],["חֶרֶב","i","sword"],["עֶצֶם","i","bone"],["דֶּרֶךְ","c","road"],["גֶּשֶׁם","c","rain"] ]},
-  {id:"o", name:"חוֹלָם", mark:"אוֹ", words:[ ["תּוֹף","c","drum"],["קוֹף","c","monkey"],["עוֹף","c","chicken"],["חוֹף","c","beach"],["רוֹבּוֹט","c","robot"] ]},
-  {id:"u", name:"שׁוּרוּק", mark:"אוּ", words:[ ["תּוּת","c","strawberry"] ]}
+  {id:"o", name:"חוֹלָם", mark:"אוֹ", words:[ ["תּוֹף","c","drum"],["קוֹף","c","monkey"],["עוֹף","c","chicken"],["חוֹף","c","beach"],["רוֹבּוֹט","c","robot"],["דּוֹב","c","bear"],["שׁוֹר","c","bull"],["כּוֹס","c","cup"],["חוֹר","c","hole"],["גּוֹל","c","goal"] ]},
+  {id:"u", name:"שׁוּרוּק", mark:"אוּ", words:[ ["תּוּת","c","strawberry"],["סוּס","c","horse"],["שׁוּם","c","garlic"],["בּוּל","c","stamp"],["חוּט","c","thread"],["צוּק","c","cliff"],["גּוּר","c","cub"],["לוּל","c","coop"],["קוּקוּ","c","cuckoo"] ]}
 ];
 const PAIRS_LEVELS = [4,6,12,20], PAIRS_BOARDS = {4:3, 6:2, 12:1, 20:1};
 let PAIRS_SAVE = store.get("ori.games.pairs", {rounds:{}, words:{}});
