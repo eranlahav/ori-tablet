@@ -17,7 +17,9 @@ const HEB_MARK = /[֑-ׇ]/;
 function normalize(text){
   return String(text||"")
     .replace(/\r\n?/g,"\n")
-    .replace(/[​-‏‪-‮⁦-⁩﻿­]/g,"")   // zero-width, direction marks, soft hyphen
+    .replace(/\u2029/g,"\n")                                // paragraph separator = a new line
+    .replace(/[\v\f\u0085\u2028\u200b\u1680\u180e]/g," ")    // soft line breaks (Word Shift+Enter, Notes/Pages) and zero-width spaces separate words; deleting them glued words together
+    .replace(/[‌-‏‪-‮⁦-⁩﻿­]/g,"")   // joiners, direction marks, soft hyphen
     .replace(/[  -   　\t]/g," ")
     .normalize("NFC")
     .replace(/׃/g,":")                                   // sof pasuq
@@ -105,7 +107,7 @@ function parse(text){
   const sentences = [];
   clean.split(/\n/).forEach(line=>{
     // maqaf joins two words: read them as two words, the first keeps the maqaf so the sentence looks the same
-    const toks = line.replace(/־/g,"־ ").split(" ").filter(t=>t.trim());
+    const toks = line.replace(/־/g,"־ ").split(/\s+/).filter(t=>t.trim());
     let cur=[];
     toks.forEach(t=>{ cur.push(t); if(/[.!?:]["'”״)]*$/.test(t) && !/^[.!?:]+$/.test(t)) { sentences.push(cur); cur=[]; } });
     if(cur.length) sentences.push(cur);
