@@ -187,5 +187,5 @@ const S24 = {
 };
 
 const SAGA6 = { s22: { pages: S22, hm: hmSaga }, s23: { pages: S23, hm: hmSaga }, s24: { pages: S24, hm: hmSaga } };
-module.exports = { SAGA6 };
+module.exports = { SAGA6, guy, heroX };
 if (require.main === module) { renderAll(SAGA6, process.argv.slice(2), __dirname); console.log('done'); }

@@ -83,3 +83,16 @@ Same rules as 19–21. One exception on purpose: אַקְוַרְיוּם (ep 24
 | 24 | הָאַקְוַרְיוּם | a green moss cave with a pool; a pink axolotl; Ori takes it in a bucket of water, builds a glass aquarium, more axolotls come, a blue one too, he feeds them fish | דְּלִי מַיִם, אַקְסוֹלוֹטְל |
 
 Art: `beta/art/saga6.js` (node beta/art/saga6.js s22|s23|s24), original block designs for Guy, the chicken, the axolotl, the debris block and the aquarium. Words to check with Ori: נֶתֶרַיְט, צִ׳יקֶן ג׳וֹקִי, זוֹמְבִּי, תַּרְנְגֹלֶת, אַקְסוֹלוֹטְל, אַקְוַרְיוּם, חָפַר.
+
+## Update 2026-12-25: episodes 25–27 (Eran: a journey with Guy to special places, rare items, having fun together)
+Same rules as 19–24. One journey in three stories that also stand alone; each has a place, a rare item and a moment of fun between the friends. No word ends in a stolen patach (so אֲוִיר, not רוּחַ; the key is only in the picture).
+
+| # | Episode | What happens | Items |
+|---|---|---|---|
+| 25 | הַמַּסָּע לַיָּם | in a boat, Guy gives a dolphin a fish, they jump in and race it ("מִי רִאשׁוֹן?"), it leads them to a buried chest with the heart of the sea | דּוֹלְפִין, לֵב הַיָּם |
+| 26 | הַמַּסָּע לַבְּרִיז | a door to a copper hall; the breeze's wind throws both friends in the air, Guy laughs "עוֹד פַּעַם!"; his arrow bounces back, Ori wins with the sword; a vault with a heavy core; they build a mace | בְּרִיז רוֹד, מֵיס |
+| 27 | הַמַּסָּע לַגּ׳וּנְגֶּל | a parrot gets seeds and sits on Ori's shoulder; at night a skeleton's arrow hits a creeper and it drops a music disc; a party, the parrot and the friends dance, the heart and the mace stand on a shelf | תֻּכִּי, דִּיסְק |
+
+True to the game: fed dolphins lead to buried treasure, which always holds a heart of the sea; a breeze deflects arrows and drops a rod; a mace = breeze rod + heavy core (from a trial chamber vault); a creeper killed by a skeleton's arrow drops a disc; parrots are tamed with seeds and dance near a jukebox.
+
+Art: the picture script (who is where on each page) is `beta/art/saga7.js`, and how everything looks is `beta/art/saga7-parts.js`, so a new graphic style can replace only the second file. Item icons: `tools/make-icons-25-27.py`, then `node beta/art/items-locked.js --from DIR`. Thumbs as before (tall at width 440, y 150..430). Words to check with Ori: בְּרִיז, הֵבִי קוֹר, מֵיס, דִּיסְק, ג׳וּנְגֶּל, תֻּכִּי.
