@@ -1213,6 +1213,63 @@ const PAGES_AXOLOTL = [
   {reveal:3, words:[W("זֶה",["זֶה"]),W("הָאַקְוַרְיוּם",["הָ","אַקְ","וַרְ","יוּם"]),W("שֶׁל",["שֶׁל"]),ORI],
      me:{reveal:2, words:[W("זֶה",["זֶה"]),W("הָאַקְוַרְיוּם",["הָ","אַקְ","וַרְ","יוּם"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]}}
 ];
+/* episodes 25-27 (2026-12-25, Eran asked for: a journey with Guy to special places, to get rare items and have fun together).
+   Kept at the level of 19-24: short pages (2-5 words), at most one mid-word closed syllable per page in the name version
+   (דּוֹלְפִין, קָפְצוּ, חָפְרוּ, אַרְגָּז, פִּתְאוֹם, ג׳וּנְגֶּל, רוֹקְדִים), lots of repeated patterns (פִּתְאוֹם בָּא, יֵשׁ פֹּה, נָתַן לוֹ, יָרָה חֵץ, נָפַל,
+   ... שֶׁל אוֹרִי). No soft כ/ך, no sin, no ף, no word ending in a stolen patach (so אֲוִיר and not רוּחַ, and the key is only in the picture).
+   Kids' words: דּוֹלְפִין, בְּרִיז, בְּרִיז רוֹד, הֵבִי קוֹר, מֵיס, ג׳וּנְגֶּל, דִּיסְק. */
+/* episode 25: the dolphin sea. Something to learn: a dolphin that gets a fish leads you to a treasure, and swimming next to it is fast;
+   the heart of the sea is only found in a buried treasure chest. */
+const PAGES_SEA = [
+  {reveal:2, words:[ORI,W("וְגַיְא",["וְ","גַיְא"]),W("בַּסִּירָה!",["בַּ","סִּי","רָה"])],
+     me:{reveal:2, words:[W("גַּיְא",["גַּיְא"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("בַּסִּירָה!",["בַּ","סִּי","רָה"])]}},
+  {reveal:2, words:[W("בַּיָּם",["בַּ","יָּם"]),W("יֵשׁ",["יֵשׁ"]),W("דּוֹלְפִין!",["דּוֹלְ","פִין"])]},
+  {reveal:3, item:"dolphin", words:[W("גַּיְא",["גַּיְא"]),W("נָתַן",["נָ","תַן"]),W("לוֹ",["לוֹ"]),W("דָּג.",["דָּג"])]},
+  {reveal:3, words:[ORI,W("וְגַיְא",["וְ","גַיְא"]),W("קָפְצוּ",["קָפְ","צוּ"]),W("לַמַּיִם!",["לַ","מַּ","יִם"])],
+     me:{reveal:3, words:[W("גַּיְא",["גַּיְא"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("קָפַצְנוּ",["קָ","פַצְ","נוּ"]),W("לַמַּיִם!",["לַ","מַּ","יִם"])]}},
+  {reveal:1, words:[W("הַדּוֹלְפִין",["הַ","דּוֹלְ","פִין"]),W("מָהִיר",["מָ","הִיר"]),W("מְאֹד!",["מְ","אֹד"])]},
+  {reveal:2, words:[W("מִי",["מִי"]),W("רִאשׁוֹן?",["רִא","שׁוֹן"]),W("הַדּוֹלְפִין",["הַ","דּוֹלְ","פִין"]),W("רִאשׁוֹן!",["רִא","שׁוֹן"])]},
+  {reveal:1, words:[W("הַדּוֹלְפִין",["הַ","דּוֹלְ","פִין"]),W("עָצַר:",["עָ","צַר"]),W("פֹּה!",["פֹּה"])]},
+  {reveal:2, words:[ORI,W("וְגַיְא",["וְ","גַיְא"]),W("חָפְרוּ",["חָפְ","רוּ"]),W("בַּחוֹל.",["בַּ","חוֹל"])],
+     me:{reveal:2, words:[W("גַּיְא",["גַּיְא"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("חָפַרְנוּ",["חָ","פַרְ","נוּ"]),W("בַּחוֹל.",["בַּ","חוֹל"])]}},
+  {reveal:2, item:"seaheart", words:[W("בָּאַרְגָּז",["בָּ","אַרְ","גָּז"]),W("יֵשׁ",["יֵשׁ"]),W("לֵב",["לֵב"]),W("הַיָּם!",["הַ","יָּם"])]},
+  {reveal:3, words:[W("הַלֵּב",["הַ","לֵּב"]),W("שֶׁל",["שֶׁל"]),ORI,W("וְגַיְא!",["וְ","גַיְא"])],
+     me:{reveal:3, words:[W("הַלֵּב",["הַ","לֵּב"]),W("שֶׁלִּי",["שֶׁ","לִּי"]),W("וְשֶׁל",["וְ","שֶׁל"]),W("גַּיְא!",["גַּיְא"])]}}
+];
+/* episode 26: the copper hall under the ground, home of the breeze. Something to learn: the breeze's wind throws you up in the air,
+   arrows bounce back from it (so Ori uses the sword), and a mace is built from a breeze rod and a heavy core that hides in a vault. */
+const PAGES_BREEZE = [
+  {reveal:2, words:[W("גַּיְא",["גַּיְא"]),W("מָצָא",["מָ","צָא"]),W("דֶּלֶת.",["דֶּ","לֶת"])]},
+  {reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("חֶדֶר",["חֶ","דֶר"]),W("גָּדוֹל!",["גָּ","דוֹל"])]},
+  {reveal:2, words:[W("פִּתְאוֹם",["פִּתְ","אוֹם"]),W("בָּא",["בָּא"]),W("בְּרִיז!",["בְּ","רִיז"])]},
+  {reveal:2, words:[W("הַבְּרִיז",["הַ","בְּ","רִיז"]),W("יָרָה",["יָ","רָה"]),W("אֲוִיר!",["אֲ","וִיר"])]},
+  {reveal:3, words:[W("הוּפָּה!",["הוּ","פָּה"]),ORI,W("וְגַיְא",["וְ","גַיְא"]),W("בָּאֲוִיר!",["בָּ","אֲ","וִיר"])],
+     me:{reveal:3, words:[W("הוּפָּה!",["הוּ","פָּה"]),W("גַּיְא",["גַּיְא"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("בָּאֲוִיר!",["בָּ","אֲ","וִיר"])]}},
+  {reveal:3, words:[W("גַּיְא",["גַּיְא"]),W("צָחַק:",["צָ","חַק"]),W("עוֹד",["עוֹד"]),W("פַּעַם!",["פַּ","עַם"])]},
+  {reveal:4, words:[W("גַּיְא",["גַּיְא"]),W("יָרָה",["יָ","רָה"]),W("חֵץ.",["חֵץ"]),W("הַחֵץ",["הַ","חֵץ"]),W("חָזַר!",["חָ","זַר"])]},
+  {reveal:3, item:"breezerod", words:[ORI,W("הִכָּה.",["הִ","כָּה"]),W("הַבְּרִיז",["הַ","בְּ","רִיז"]),W("נָפַל!",["נָ","פַל"])],
+     me:{reveal:2, words:[W("הִכֵּיתִי.",["הִ","כֵּי","תִי"]),W("הַבְּרִיז",["הַ","בְּ","רִיז"]),W("נָפַל!",["נָ","פַל"])]}},
+  {reveal:2, words:[W("בַּכַּסֶּפֶת",["בַּ","כַּ","סֶּ","פֶת"]),W("יֵשׁ",["יֵשׁ"]),W("הֵבִי",["הֵ","בִי"]),W("קוֹר!",["קוֹר"])]},
+  {reveal:3, item:"mace", words:[ORI,W("וְגַיְא",["וְ","גַיְא"]),W("בָּנוּ",["בָּ","נוּ"]),W("מֵיס!",["מֵיס"])],
+     me:{reveal:3, words:[W("גַּיְא",["גַּיְא"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("בָּנִינוּ",["בָּ","נִי","נוּ"]),W("מֵיס!",["מֵיס"])]}}
+];
+/* episode 27: the jungle party. Something to learn: seeds make a parrot your friend and it rides on your shoulder; when a skeleton's arrow
+   hits a creeper, the creeper drops a music disc; parrots dance to the music. The heart of the sea and the mace stand on the shelf at the party. */
+const PAGES_JUNGLE = [
+  {reveal:1, words:[W("זֶה",["זֶה"]),W("הַגּ׳וּנְגֶּל!",["הַ","גּ׳וּנְ","גֶּל"])]},
+  {reveal:2, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("תֻּכִּי!",["תֻּ","כִּי"])]},
+  {reveal:3, words:[ORI,W("נָתַן",["נָ","תַן"]),W("לוֹ",["לוֹ"]),W("זְרָעִים.",["זְ","רָ","עִים"])],
+     me:{reveal:2, words:[W("נָתַתִּי",["נָ","תַ","תִּי"]),W("לוֹ",["לוֹ"]),W("זְרָעִים.",["זְ","רָ","עִים"])]}},
+  {reveal:2, item:"parrot", words:[W("הַתֻּכִּי",["הַ","תֻּ","כִּי"]),W("עַל",["עַל"]),W("אוֹרִי!",["אוֹ","רִי"])],
+     me:{reveal:1, words:[W("הַתֻּכִּי",["הַ","תֻּ","כִּי"]),W("עָלַי!",["עָ","לַי"])]}},
+  {reveal:2, words:[W("פִּתְאוֹם",["פִּתְ","אוֹם"]),W("בָּא",["בָּא"]),W("קְרִיפֶּר!",["קְ","רִי","פֶּר"])]},
+  {reveal:2, words:[W("סְקֶלֶטוֹן",["סְ","קֶ","לֶ","טוֹן"]),W("יָרָה",["יָ","רָה"]),W("חֵץ!",["חֵץ"])]},
+  {reveal:2, words:[W("הַחֵץ",["הַ","חֵץ"]),W("פָּגַע",["פָּ","גַע"]),W("בַּקְּרִיפֶּר!",["בַּ","קְּ","רִי","פֶּר"])]},
+  {reveal:2, item:"disc", words:[W("מֵהַקְּרִיפֶּר",["מֵ","הַ","קְּ","רִי","פֶּר"]),W("נָפַל",["נָ","פַל"]),W("דִּיסְק!",["דִּיסְק"])]},
+  {reveal:3, words:[W("יֵשׁ",["יֵשׁ"]),W("מוּזִיקָה!",["מוּ","זִי","קָה"]),W("הַתֻּכִּי",["הַ","תֻּ","כִּי"]),W("רוֹקֵד!",["רוֹ","קֵד"])]},
+  {reveal:3, words:[W("גַּם",["גַּם"]),ORI,W("וְגַיְא",["וְ","גַיְא"]),W("רוֹקְדִים!",["רוֹקְ","דִים"])],
+     me:{reveal:3, words:[W("גַּם",["גַּם"]),W("גַּיְא",["גַּיְא"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("רוֹקְדִים!",["רוֹקְ","דִים"])]}}
+];
 /* collectible items: one slot each in the room; a page that gives an item says item:"id" or item:["id",count].
    future:true = waits for a later episode (shown as a silhouette, so there is something to look forward to). */
 const ITEMS = [
@@ -1228,6 +1285,7 @@ const ITEMS = [
   {id:"furnace", name:"תַּנּוּר"}, {id:"fish", name:"דָּג"}, {id:"potato", name:"תַּפּוּד"}, {id:"recipe", name:"מַתְכּוֹן"}, {id:"bamboo", name:"בַּמְבּוּק"}, {id:"sign", name:"שֶׁלֶט"},
   {id:"menorah", name:"חֲנֻכִּיָּה"}, {id:"latke", name:"לְבִיבָה"}, {id:"sevivon", name:"סְבִיבוֹן"}, {id:"tear", name:"דִּמְעַת גָּאסְט"}, {id:"ghelmet", name:"קַסְדַּת זָהָב"}, {id:"potion", name:"שִׁקּוּי"},
   {id:"netherite", name:"נֶתֶרַיְט"}, {id:"cegg", name:"בֵּיצָה"}, {id:"chicken", name:"תַּרְנְגֹלֶת"}, {id:"bucket", name:"דְּלִי מַיִם"}, {id:"axolotl", name:"אַקְסוֹלוֹטְל"},
+  {id:"dolphin", name:"דּוֹלְפִין"}, {id:"seaheart", name:"לֵב הַיָּם"}, {id:"breezerod", name:"בְּרִיז רוֹד"}, {id:"mace", name:"מֵיס"}, {id:"parrot", name:"תֻּכִּי"}, {id:"disc", name:"דִּיסְק"},
   {id:"eye", name:"עַיִן", future:true}, {id:"egg", name:"בֵּיצַת דְּרָקוֹן", future:true}
 ];
 const ITEM = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
@@ -1256,7 +1314,10 @@ const STORIES = [
   {id:"piglin", title:"פֶּרֶק 21: הַפִּיגְלִין", short:"הַפִּיגְלִין", art:"art/s21/", day:[], cover:8, pages:PAGES_PIGLIN},
   {id:"guy", title:"פֶּרֶק 22: גַּיְא וְהַנֶּתֶרַיְט", short:"הַנֶּתֶרַיְט", art:"art/s22/", day:[], cover:9, pages:PAGES_GUY},
   {id:"jockey", title:"פֶּרֶק 23: צִ׳יקֶן ג׳וֹקִי", short:"צִ׳יקֶן ג׳וֹקִי", art:"art/s23/", day:[], cover:7, pages:PAGES_JOCKEY},
-  {id:"aquarium", title:"פֶּרֶק 24: הָאַקְוַרְיוּם", short:"הָאַקְוַרְיוּם", art:"art/s24/", day:[], cover:10, pages:PAGES_AXOLOTL}
+  {id:"aquarium", title:"פֶּרֶק 24: הָאַקְוַרְיוּם", short:"הָאַקְוַרְיוּם", art:"art/s24/", day:[], cover:10, pages:PAGES_AXOLOTL},
+  {id:"sea", title:"פֶּרֶק 25: הַמַּסָּע לַיָּם", short:"לֵב הַיָּם", art:"art/s25/", day:[], cover:5, pages:PAGES_SEA},
+  {id:"breeze", title:"פֶּרֶק 26: הַמַּסָּע לַבְּרִיז", short:"הַבְּרִיז", art:"art/s26/", day:[], cover:5, pages:PAGES_BREEZE},
+  {id:"jungle", title:"פֶּרֶק 27: הַמַּסָּע לַגּ׳וּנְגֶּל", short:"הַגּ׳וּנְגֶּל", art:"art/s27/", day:[], cover:10, pages:PAGES_JUNGLE}
 ];
 /* Ori's name in the story (Eran, 2026-11-18): pages written with the name may carry `me` (first person, no name).
    Parent panel → "השם של אורי בסיפור" switches them; the default is with the name. */
@@ -2141,7 +2202,7 @@ applySettings(); checkRecover(); preload(1); loadSounds(); loadImages();
 const GAMES = [ {id:"wordpick", name:"מָה מָצָאתִי?", icons:["diamond","axolotl"]}, {id:"pairs", name:"זוּגוֹת", icons:["bow","arrow"]} ];
 const GAME_SLOTS = 2; /* placeholder stations shown as "בְּקָרוֹב" */
 /* items that look alike or are the same thing never stand side by side */
-const LOOKALIKE = [["map","dmap","tmap","recipe"],["treasure","gold"],["helmet","ghelmet"],["pickaxe","dpick"],["iron","netherite"],["potato","latke"],["dog","fox"],["snowball","cegg","egg"],["tear","ice"],["honey","potion"],["log","sign"]];
+const LOOKALIKE = [["map","dmap","tmap","recipe"],["treasure","gold"],["helmet","ghelmet"],["pickaxe","dpick"],["iron","netherite"],["potato","latke"],["dog","fox"],["snowball","cegg","egg"],["tear","ice"],["honey","potion"],["log","sign"],["firerod","breezerod"],["dolphin","fish"],["parrot","chicken"],["seaheart","diamond"]];
 const lookalike = (a,b) => LOOKALIKE.some(g=>g.includes(a)&&g.includes(b));
 const bareWord = w => w.replace(/[֑-ׇ]/g,"");
 const ROUND = 5;
