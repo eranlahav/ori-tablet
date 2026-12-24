@@ -186,5 +186,5 @@ const S18 = {
 };
 
 const SAGA4 = { s16: { pages: S16, hm: hmSaga }, s17: { pages: S17, hm: hmSaga }, s18: { pages: S18, hm: hmSaga } };
-module.exports = { SAGA4 };
+module.exports = { SAGA4, creeper };
 if (require.main === module) { renderAll(SAGA4, process.argv.slice(2), __dirname); console.log('done'); }
