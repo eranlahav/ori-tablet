@@ -545,9 +545,46 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
 .g2cheer img{width:min(92%,calc(40vh * 1240 / 420));border-radius:22px;border:4px solid var(--line)}
 .g2cheer b{position:absolute;top:12%;background:#FFFDF7;color:var(--ink);border-radius:22px;padding:6px 26px;font-family:var(--word);font-size:clamp(30px,5vh,48px)}
 @media (prefers-reduced-motion: reduce){.g2c.bad{animation:none!important}.g2c{transition:none}}
+/* the way back to the page of all the games: see the script at the top of <body> */
+#hubHome,#hubNote{display:none}
+html.hub{--house:clamp(60px,7.5vh,72px)}
+html.hub #hubHome{box-sizing:border-box;position:fixed;top:20px;right:24px;z-index:60;width:var(--house);height:var(--house);margin:0;padding:0;display:grid;place-items:center;border:0;border-radius:18px;background:linear-gradient(#5B4E7E,#473C65);box-shadow:0 7px 0 #2A2240,inset 0 2px 0 #ffffff26;color:#F4EAD6;cursor:pointer;touch-action:manipulation}
+html.hub #hubHome::after{content:"";position:absolute;inset:-20px -24px -14px -14px}
+html.hub #hubHome:active{transform:translateY(4px);box-shadow:0 3px 0 #2A2240}
+html.hub #hubHome svg,html.hub .hubstep svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html.hub #hubHome svg{width:50%;height:50%}
+html.hub #hubNote.on{display:block;position:fixed;top:calc(20px + var(--house) + 20px);right:24px;z-index:60;max-width:min(520px,80vw);padding:14px 20px;border-radius:16px;background:#F4EAD6;color:#2A2240;font-size:22px;font-weight:700;line-height:1.4}
+html.hub :is(.starttop,.gtop,.app>.top){padding-inline-start:calc(var(--house) + 16px);min-height:calc(var(--house) + 6px)}
+html.hub .phead{padding-inline-start:calc(var(--house) + 16px)}
+html.hub .hubstep svg{width:28px;height:28px}
+html.hub :is(#gHome2,#gHome3,#g2Home1,#g2Home2,#g2Home3,#installBtn){display:none}   /* the arrow beside those houses already goes back; "add to home screen" is for the app opened alone */
 </style>
 </head>
 <body class="quiet">
+<!-- THE WAY BACK. The page of all the games opens this app in a tab of its own, with "?hub" in the address. Only then a house stands top right on
+     every screen, and it closes this tab, so the page of the games is there again. That page's address is not written here. Opened any other way, nothing below shows. -->
+<button id="hubHome" type="button" aria-label="לכל המשחקים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+<div id="hubNote" role="status"></div>
+<script>
+(function(){
+  var mark = /[?&]hub\b/, on = mark.test(location.search), $ = function(id){ return document.getElementById(id); };
+  if(window.ORI_LEAVING) return;                            // on the way to the other version of the app
+  // that move drops "?hub" from the address, but it is still in the address we came from
+  if(!on) try{ var from = new URL(document.referrer); on = from.origin===location.origin && from.pathname.split("/")[1]===location.pathname.split("/")[1] && mark.test(from.search); if(on) history.replaceState(null, "", location.pathname+"?hub"); }catch(e){}
+  if(!on) return;
+  document.documentElement.classList.add("hub");
+  var t = 0, note = function(s){ $("hubNote").textContent = s; $("hubNote").classList.add("on"); clearTimeout(t); t = setTimeout(function(){ $("hubNote").classList.remove("on"); }, 6000); };
+  // every answer is already saved when it is given, so there is nothing to wait for
+  $("hubHome").onclick = function(e){
+    e.stopPropagation();
+    if(typeof REC!=="undefined" && REC.on){ note("ההקלטה עוד פועלת. קודם עוצרים ושומרים אותה."); return; }
+    window.close();                                         // the browser allows it for a tab that was opened by a link and went nowhere since
+    setTimeout(function(){ if(!document.hidden) note("כדי לחזור למשחקים, סוגרים את הדף הזה."); }, 700);
+  };
+  // the app's own houses go one step back, so here they are an arrow
+  document.addEventListener("DOMContentLoaded", function(){ ["homeBtn","roomHome","schoolHome","gHome1","endHome"].forEach(function(id){ var b=$(id); b.classList.add("hubstep"); b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'+(id==="homeBtn" ? "" : "חזרה"); b.setAttribute("aria-label","חזרה"); }); });
+})();
+</script>
 
 <!-- START -->
 <section class="screen home" id="start">

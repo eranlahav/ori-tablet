@@ -21,3 +21,12 @@ Recording (front camera + audio) is started only by the parent and stays on the 
 - The handwriting app lives in its own repo, https://github.com/eranlahav/ori-cave (https://eranlahav.github.io/ori-cave/).
   It was moved out of `write/` because a home-screen install there replaced the reading app's icon
   (its scope sat inside this app's `/ori-tablet/` scope). `write/` is now only a redirect.
+
+## Opened from the page of all the games
+
+- That page opens the app in a tab of its own, with `?hub` in the address (`/ori-tablet/?hub`). Then (and only then) a house stands
+  top right on every screen and closes the tab, which brings the page of the games back; the app's own houses turn into an arrow,
+  one step back. Opened from the home-screen icon, nothing changes. Nothing is saved for it.
+- The move from stable to beta drops `?hub`; beta finds it again in `document.referrer`.
+- While a recording runs the house doesn't close the tab. If the browser refuses to close it, a line says to close it by hand.
+- Check: `node tools/test-hub.js beta` (needs jsdom).
