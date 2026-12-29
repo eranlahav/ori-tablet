@@ -20,11 +20,11 @@ dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0}dt,dd{margin:0;pad
 <h2>איפה נמצא יומן הקריאה</h2><dl id="where"></dl><p class="soft">המספרים כאן עוזרים להבין למה המקום עוד לא התפנה. שום דבר לא זז מהעמוד הזה.</p>
 <h2>לבדוק שהקובץ תקין</h2><p>אחרי השמירה בוחרים את הקובץ, והעמוד משווה אותו למה שיש בטאבלט.</p>
 <label class="file">לבחור קובץ<input id="pick" type="file" accept=".json,application/json"></label><p id="same" role="status"></p>
-<p class="soft">בקובץ יש גם את התמונה של אורי ואת ההקלטות של הרמזים, אם יש כאלה. כדאי לשמור אותו במקום פרטי. סרטונים של הקראה לא נכללים.</p>
+<p class="soft">בקובץ יש גם את התמונה של אורי, את הציורים שלו ואת ההקלטות של הרמזים, אם יש כאלה. כדאי לשמור אותו במקום פרטי. סרטונים של הקראה לא נכללים.</p>
 </main><script>
 {
 'use strict';
-const $ = id => document.getElementById(id), FULL = 5200000, DBS = [['ori-cue-sounds', 's'], ['ori-cue-images', 'i'], ['ori-log', 's']];
+const $ = id => document.getElementById(id), FULL = 5200000, DBS = [['ori-cue-sounds', 's'], ['ori-cue-images', 'i'], ['ori-log', 's'], ['ori.paint', 'docs'], ['ori.pasuk', 'docs']];   // the last two: his drawings, and the verses, in the games' site at the same address
 const json = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keys = () => Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)).filter(k => k.startsWith('ori.')).sort();
 const num = n => Number(n || 0).toLocaleString('he');
