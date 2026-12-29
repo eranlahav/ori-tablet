@@ -333,6 +333,7 @@ body.quiet .rec.off{display:none}
 /* drawn cue cards (Ori's own choices): letter + picture + word, like the teacher's cards */
 .dc{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;align-items:center;justify-items:center;padding:6% 6% 4%;direction:rtl}
 .dc .dl{font-family:var(--word);font-weight:700;font-size:calc(var(--cs) * .5);line-height:1;color:var(--lc)}
+.dc .dm{font-size:calc(var(--cs) * .4);line-height:1.35;white-space:nowrap} /* with its vowel under it, or a ו beside it */
 .cue .card .dc img,.dc img{width:92%;height:auto;max-height:100%;object-fit:contain;image-rendering:pixelated;mix-blend-mode:normal}
 .dc .dw{grid-column:1 / 3;font-family:var(--word);font-weight:700;font-size:calc(var(--cs) * .15);line-height:1.1;color:#6B3A1F;white-space:nowrap}
 .dc .dw .hl,.cue.vowel .card .hl{color:var(--lc,#B2524A);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
@@ -814,6 +815,8 @@ html.hub :is(#gHome2,#gHome3,#g2Home1,#g2Home2,#g2Home3,#installBtn){display:non
           <div class="hint">לכל אות (גם אותיות סופיות, וגם ב כ פ בלי נקודה) ולכל צליל ניקוד יש עד 4 רמזים. הרמז של המורה הוא ברירת המחדל. מה שאורי בוחר נשמר ומופיע בזמן הקריאה.</div>
           <div class="seg" data-set="cues"><button data-v="always">תמיד גלויים</button><button data-v="fade">דוהים אחרי 3 קריאות נכונות</button></div>
           <div class="hint">רמז לכל אות ביחידה, צמוד לאות שלו. במצב דהייה: אחרי 3 קריאות נכונות של אות הרמז קטן, ואחרי 6 הוא הופך לכפתור קטן שנפתח בלחיצה.</div>
+          <div class="seg" data-set="byVowel"><button data-v="on">באות פ: ציור לכל תנועה</button><button data-v="off">באות פ: ציור אחד</button></div>
+          <div class="hint">ניסיון, בינתיים רק באות פ עם נקודה: פיצה, פרה, פרח, פופקורן, פורים ופסנתר, לפי התנועה. הרמז שאורי בחר לאות פ נשמר, וחוזר כשעוברים לציור אחד.</div>
           <button class="pbtn" id="resetFade" style="flex:none">איפוס ספירת הקריאות</button>
         </section>
         <section class="sec"><h3>תצוגה</h3>
@@ -1536,6 +1539,12 @@ const SHEET_NAME = {"sheet1-kipa":"ילד עם כיפה","sheet2-photos":"תמו
 /* letter picture cards Eran sent (2026-11-17, 54 cards in a PDF), cut one per card: art/cues/letters/<letter>-<n>.jpg.
    Not used: שִׂמְלָה and שַׂקִּית (sin, sounds s) as cues for ש (shin). */
 [["א", "alef-1", "אִמָּא"], ["א", "alef-2", "אַרְיֵה"], ["ב", "bet-1", "בַּיִת"], ["ב", "bet-2", "בַּרְוָז"], ["ג", "gimel-1", "גֶּזֶר"], ["ג", "gimel-2", "גָּמָל"], ["ד", "dalet-1", "דָּג"], ["ד", "dalet-2", "דֶּלֶת"], ["ה", "he-1", "הֶגֶה"], ["ה", "he-2", "הַר"], ["ו", "vav-1", "וָו"], ["ו", "vav-2", "וֶרֶד"], ["ז", "zayin-1", "זְאֵב"], ["ז", "zayin-2", "זַיִת"], ["ח", "het-1", "חַלּוֹן"], ["ח", "het-2", "חָתוּל"], ["ט", "tet-1", "טַבַּעַת"], ["ט", "tet-2", "טֶלֶפוֹן"], ["י", "yod-1", "יָד"], ["י", "yod-2", "יָרֵחַ"], ["ך", "final-kaf-1", "נָסִיךְ"], ["ך", "final-kaf-2", "שְׂרוֹךְ"], ["כ", "kaf-1", "כַּדּוּר"], ["כ", "kaf-2", "כֶּלֶב"], ["ל", "lamed-1", "לִימוֹן"], ["ל", "lamed-2", "לֵיצָן"], ["ם", "final-mem-1", "גֶּשֶׁם"], ["ם", "final-mem-2", "יָם"], ["מ", "mem-1", "מַיִם"], ["מ", "mem-2", "מֶלֶךְ"], ["ן", "final-nun-1", "עָנָן"], ["ן", "final-nun-2", "שֵׁן"], ["נ", "nun-1", "נַעַל"], ["נ", "nun-2", "נֵר"], ["ס", "samekh-1", "סוּס"], ["ס", "samekh-2", "סֵפֶר"], ["ע", "ayin-1", "עוּגָה"], ["ע", "ayin-2", "עַיִן"], ["ף", "final-pe-1", "אַף"], ["ף", "final-pe-2", "מַדָּף"], ["פ", "pe-1", "פֶּה"], ["פ", "pe-2", "פִּיל"], ["ץ", "final-tsadi-1", "עֵץ"], ["ץ", "final-tsadi-2", "קוֹץ"], ["צ", "tsadi-1", "צָב"], ["צ", "tsadi-2", "צַלַּחַת"], ["ק", "qof-1", "קוֹף"], ["ק", "qof-2", "קַטָּר"], ["ר", "resh-1", "רֹאשׁ"], ["ר", "resh-2", "רַכֶּבֶת"], ["ש", "shin-1", "שֶׁמֶשׁ"], ["ש", "shin-2", "שֵׁן"], ["ת", "tav-1", "תִּינוֹק"], ["ת", "tav-2", "תַּפּוּחַ"]].forEach(([L, f, word])=>CUE_SETS[L].push({id:"card-"+f, photo:true, img:`art/cues/letters/${f}.jpg`, word, label:"כרטיס תמונה"}));
+/* a drawing for each vowel of a letter (Eran, 2026-12-29). For now only פ with a dagesh, to try it. The key is the letter's own vowel;
+   "s" is a letter without one (shva). It stands in place of the letter's chosen cue while settings.byVowel is on; the choice itself stays saved.
+   פֶּרַח is written with segol; tzere and segol are one sound here. */
+const CUE_BY_VOWEL = {
+  "פ":{i:D_("pizza","פִּיצָה"), a:D_("cow","פָּרָה"), e:I_("flower","פֶּרַח"), o:D_("popcorn","פּוֹפְּקוֹרְן"), u:D_("purim","פּוּרִים"), s:D_("piano","פְּסַנְתֵּר")}
+};
 const CUE_KEYS = [...LETTERS, ...FINALS, "rafe:ב", "rafe:כ", "rafe:פ", ...["a","i","e","o","u"].map(v=>"vowel:"+v)];
 let cueChoices = {};
 const SOUNDS = {}; /* cue key -> recorded Blob (IndexedDB ori-cue-sounds) */
@@ -1543,15 +1552,16 @@ const cueKind = k => k.startsWith("vowel:") ? "vowel" : k.startsWith("rafe:") ? 
 /* pictures the parent loaded on this tablet (IndexedDB ori-cue-images, never uploaded): extra options after the built-in ones */
 const CUSTOM = {};
 const cueOptions = k => (CUE_SETS[k]||[]).concat(CUSTOM[k]||[]);
-const cueChoice = k => cueOptions(k).find(o=>o.id===cueChoices[k]) || cueOptions(k)[0];
+const cueByVowel = (k, v) => settings.byVowel!=="off" && v && CUE_BY_VOWEL[k] ? CUE_BY_VOWEL[k][v] : null;
+const cueChoice = (k, v) => cueByVowel(k, v) || cueOptions(k).find(o=>o.id===cueChoices[k]) || cueOptions(k)[0];
 const letterColor = L => ["#7E95AA","#C9862A","#9C4A1E","#CF8080"][L.charCodeAt(0)%4];
 /* underline the letter the cue is about: for finals and soft ב/כ/פ it is not the first letter of the word */
 function markLetter(word, L){ let done=false; return word.replace(/([א-ת])([֑-ׇ]*)/g,(m,ch,mk)=>{ if(done || ch!==L || mk.includes("ּ")) return m; done=true; return `<span class="hl">${m}</span>`; }); }
 const cueLabel = k => { const kind=cueKind(k);
   if(kind==="vowel"){ const v=k.slice(6); return {a:"קמץ / פתח",i:"חיריק",e:"צירה / סגול",o:"חולם",u:"שורוק / קובוץ"}[v]; }
   if(kind==="rafe") return `${k.slice(5)} בלי נקודה`; if(kind==="final") return `${k} סופית`; return k; };
-/* the inside of a cue card for key k with option o */
-function cueInner(k, o){
+/* the inside of a cue card for key k with option o; m = the letter as it is written in the word, with its vowel (only for a drawing by vowel) */
+function cueInner(k, o, m){
   const kind = cueKind(k);
   if(o.custom || o.photo) return `<img class="ph" src="${o.img}" alt="">`;
   if(kind==="vowel"){ const v=k.slice(6), V=VOWEL[v];
@@ -1561,15 +1571,15 @@ function cueInner(k, o){
   if(o.rafe){ const L=k.slice(5), snd={"פ":"f","ב":"v","כ":"ח"}[L]; return (L==="כ" ? `<b class="rl">ח</b>` : RAFE_MOUTH) + `<span>${L} = ${snd}</span>`; }
   if(o.teacher) return `<img src="${o.img}" alt="">`;
   const L = kind==="rafe" ? k.slice(5) : k;
-  return `<div class="dc" style="--lc:${letterColor(L)}"><b class="dl">${L}</b><img src="${o.img}" alt=""><span class="dw">${kind==="letter" ? o.word : markLetter(o.word, L)}</span></div>`;
+  return `<div class="dc" style="--lc:${letterColor(L)}"><b class="dl${m?" dm":""}">${m||L}</b><img src="${o.img}" alt=""><span class="dw">${kind==="letter" ? o.word : markLetter(o.word, L)}</span></div>`;
 }
 /* a whole cue (stem + card); extra = attributes for the card */
-function cueCard(k, o, cls, extra){
+function cueCard(k, o, cls, extra, m){
   const kind = cueKind(k), alt = o.word ? `: ${o.word}` : "";
   const hs = extra && extra.includes("data-snd") ? " has-snd" : "";
   if(kind==="vowel"){ const V=VOWEL[k.slice(6)]; return `<div class="cue vowel${o.custom||o.photo?" photo":""} ${cls||""}" style="--vc:${V.c};--lc:${V.c}"><span class="stem"></span><div class="card${hs}" ${extra||""} role="img" aria-label="${V.name}${alt}">${cueInner(k,o)}</div></div>`; }
   if(kind==="rafe") return `<div class="cue rafe${o.rafe?"":" drawn"} ${cls||""}"><span class="stem"></span><div class="card${hs}" ${extra||""} role="img" aria-label="${k.slice(5)} בלי נקודה${alt}">${cueInner(k,o)}</div></div>`;
-  return `<div class="cue letter ${cls||""}" style="--vc:${S && S.curVowel ? VOWEL[S.curVowel].c : "transparent"}"><span class="stem"></span><div class="card${hs}" ${extra||""} role="img" aria-label="רמז לאות ${k}${alt}">${cueInner(k,o)}</div></div>`;
+  return `<div class="cue letter ${cls||""}" style="--vc:${S && S.curVowel ? VOWEL[S.curVowel].c : "transparent"}"><span class="stem"></span><div class="card${hs}" ${extra||""} role="img" aria-label="רמז לאות ${k}${alt}">${cueInner(k,o,m)}</div></div>`;
 }
 const FONTS = {alef:"'Alef'", noto:"'Noto Sans Hebrew'", rubik:"'Rubik'", frank:"'Frank Ruhl Libre'"};
 
@@ -1615,7 +1625,8 @@ function cueItems(unit){
     if(l.ch==="ש" && l.marks.includes("ׂ")){ if(i===A.vowelAt && A.vowel) items.push({type:"vowel", v:A.vowel}); return; } /* sin (school texts): the ש cards teach sh */
 
     if(!l.carrier && !l.silent && "בכפ".includes(l.ch) && !l.marks.includes("ּ")) items.push({type:"rafe", letter:l.ch});
-    else if(!l.carrier && !l.silent && CUE_SETS[l.ch] && !/[׳']/.test(l.marks)) items.push({type:"letter", letter:l.ch});
+    else if(!l.carrier && !l.silent && CUE_SETS[l.ch] && !/[׳']/.test(l.marks)) { const c = A.letters[i+1], vav = c && c.carrier && c.ch==="ו" ? c : null; /* the letter's own vowel, also when it sits on the next ו */
+      items.push({type:"letter", letter:l.ch, v:l.v || (vav ? (vav.shuruk ? "u" : "o") : "s"), m:l.ch+l.marks+(vav ? vav.ch+vav.marks : "")}); }
     if(i===A.vowelAt && A.vowel) items.push({type:"vowel", v:A.vowel});
   });
   return items;
@@ -1637,7 +1648,7 @@ const $ = id => document.getElementById(id);
 const LOG_KEY = "ori.tab.sessions", UNSAVED = new Map(), LOG_DEBT = new Map();
 const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
   set(k,v){ let raw; try{ raw=JSON.stringify(v); localStorage.setItem(k,raw); UNSAVED.delete(k); return true; }catch(e){ if(raw!==undefined && k!==LOG_KEY) UNSAVED.set(k,raw); saveFailed(); return false; } } };
-const settings = Object.assign({mode:"units", modelAfter:"2", cues:"always", quiet:"reading", color:"nikud", font:"alef", scale:1, theme:"dark", name:"on", unlock:"order"}, store.get("ori.t3.settings",{}));
+const settings = Object.assign({mode:"units", modelAfter:"2", cues:"always", quiet:"reading", color:"nikud", font:"alef", scale:1, theme:"dark", name:"on", unlock:"order", byVowel:"on"}, store.get("ori.t3.settings",{}));
 /* 2026-11-19 teacher: colour only the vowel mark, letters and letter-card frames stay neutral. One-time switch of the saved setting; the parent can still pick "כל היחידה צבועה" afterwards */
 if(!store.get("ori.t3.nikudColor1",false)){ settings.color="nikud"; store.set("ori.t3.settings", settings); store.set("ori.t3.nikudColor1", true); }
 applyNameMode(settings.name!=="off");
@@ -1742,11 +1753,12 @@ const cueKeyOf = it => it.type==="letter" ? it.letter : it.type==="rafe" ? "rafe
 function cueHTML(it, small){
   const k = cueKeyOf(it), tap = `data-cue="${k}"${SOUNDS[k] ? ` data-snd="1"` : ""}`;
   if(it.type!=="letter") return cueCard(k, cueChoice(k), "", tap);
+  const own = cueByVowel(k, it.v), by = own ? ` data-v="${it.v}" data-m="${it.m}"` : "", o = own || cueChoice(k);
   const n = reads[it.letter]||0, fade = settings.cues==="fade" && !small;
   const state = fade ? (n>=6 ? "chip" : n>=3 ? "faded" : "") : "";
   const vc = S && S.curVowel ? VOWEL[S.curVowel].c : "transparent";
-  if(state==="chip") return `<div class="cue letter chip" style="--vc:${vc}"><span class="stem"></span><div class="card" data-open="${it.letter}" role="button" aria-label="פתח רמז לאות ${it.letter}">${it.letter}</div></div>`;
-  return cueCard(k, cueChoice(k), state, tap);
+  if(state==="chip") return `<div class="cue letter chip" style="--vc:${vc}"><span class="stem"></span><div class="card" data-open="${it.letter}"${by} role="button" aria-label="פתח רמז לאות ${it.letter}">${it.letter}</div></div>`;
+  return cueCard(k, o, state, tap+by, own ? it.m : "");
 }
 function paint(){
   paintTop();
@@ -2010,8 +2022,8 @@ const SOUND_NOTE = {
   "vowel:a":"קמץ ופתח (אָ אַ): פותחים את הפה גדול: אַ.", "vowel:i":"חיריק (אִ): חיוך רחב: אִי.", "vowel:e":"צירה וסגול (אֵ אֶ): הפה חצי פתוח: אֶ.",
   "vowel:o":"חולם (אוֹ): השפתיים עגולות: אוֹ.", "vowel:u":"שורוק וקובוץ (אוּ): השפתיים קטנות וקדימה: אוּ."
 };
-function cueTip(k){
-  const o=cueChoice(k), kind=cueKind(k), w=o.word, note=SOUND_NOTE[k]||"";
+function cueTip(k, v){
+  const o=cueChoice(k, v), kind=cueKind(k), w=o.word, note=SOUND_NOTE[k]||"";
   let like = "";
   if(w && o.id==="face") like = `כמו <span class="tw">${w}</span>`;
   else if(w && kind==="final") like = `כמו בסוף של <span class="tw">${w}</span>`;
@@ -2028,9 +2040,9 @@ function playSound(k){ const b=SOUNDS[k]; if(!b) return false; try{ if(curAudio)
 function tapCue(card){
   const k=card.dataset.cue; if(!k) return; const played=playSound(k);
   card.classList.remove("playing"); void card.offsetWidth; card.classList.add("playing");
-  log("cue_tapped",{key:k, option:cueChoice(k).id, sound:played});
+  log("cue_tapped",{key:k, option:cueChoice(k, card.dataset.v).id, sound:played});
   if(played){ hideTip(); return; }
-  const t=$("cueTip"); t.innerHTML=`<b>${cueMark(k)}</b><div>${cueTip(k)}<small>אין עדיין הקלטה של הצליל. אבא יכול להקליט אותו בבחירת רמזים.</small></div>`; t.hidden=false;
+  const t=$("cueTip"); t.innerHTML=`<b>${card.dataset.m||cueMark(k)}</b><div>${cueTip(k, card.dataset.v)}<small>אין עדיין הקלטה של הצליל. אבא יכול להקליט אותו בבחירת רמזים.</small></div>`; t.hidden=false;
   clearTimeout(tipTimer); tipTimer=setTimeout(hideTip, 9000);
 }
 /* sound store */
@@ -2104,7 +2116,8 @@ function paintCuePick(){
   const k=cpKey, kind=cueKind(k), cur=cueChoice(k), i=CUE_KEYS.indexOf(k);
   const what = kind==="vowel" ? `<b style="color:${VOWEL[k.slice(6)].hex}">${VOWEL[k.slice(6)].mark}</b> (${cueLabel(k)})` : kind==="rafe" ? `<b>${k.slice(5)}</b> בלי נקודה` : kind==="final" ? `<b>${k}</b> סופית` : `<b>${k}</b>`;
   $("cpTitle").textContent = cueLabel(k);
-  body.innerHTML = `<div class="cpq">אֵיזֶה רֶמֶז הֲכִי עוֹזֵר לְךָ? ${what}</div>
+  body.innerHTML = `<div class="cpq">אֵיזֶה רֶמֶז הֲכִי עוֹזֵר לְךָ? ${what}</div>${CUE_BY_VOWEL[k] && settings.byVowel!=="off" ? `
+    <div style="text-align:center;font-size:19px;line-height:1.45;color:var(--ink-on-dark)">עכשיו לאות ${k} יש ציור לכל תנועה, והוא מופיע בזמן הקריאה במקום הבחירה כאן. משנים את זה בהגדרות, תחת "רמזים".</div>` : ""}
     <div class="cpopts cues">${cueOptions(k).map(o=>`<button class="cpopt${o===cur?" on":""}" data-opt="${o.id}">${cueCard(k,o,"")}<span>${o.teacher?"הרמז של המורה":o.rafe?"הכרטיס של הצליל":o.id==="mouth"?"צורת הפה":o.id==="mark"?"רק הסימן":o.id==="face"?"פרצוף של הצליל":o.photo?o.label:o.custom?`<span class="cpdel" data-del="${o.dbid}" role="button">🗑 הסר</span>`:""}</span><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span></button>`).join("")}</div>
     <div class="cpload" style="justify-content:center"><label>➕ הוסף תמונה משלך ל${cueMark(k)}<input type="file" id="cpLoadOne" accept="image/*" multiple hidden></label></div>
     <section class="sec cprec"><h3>הַצְּלִיל שֶׁל ${cueMark(k)}</h3>
@@ -2242,7 +2255,7 @@ $("fsBtn").onclick=toggleFs;
 $("colorBtn").onclick=()=>{ settings.color = settings.color==="tint" ? "nikud" : "tint"; saveSettings(); log("color_mode",{color:settings.color, source:"topbar"}); if(S.phase==="pageEnd") pageEnd(); else paint(); };
 $("quietBtn").onclick=()=>{ quietOverride = !isQuiet(); log("quiet_mode",{on:quietOverride, source:"moon"}); if(S.phase==="pageEnd") pageEnd(); else paint(); };
 $("markBtn").onclick=()=>{ log("parent_marker"); const b=$("markBtn"); b.style.color="var(--amber)"; setTimeout(()=>b.style.color="",500); };
-$("stageEl").addEventListener("click",e=>{ const q=e.target.closest("[data-cue]"); if(q) return tapCue(q); const c=e.target.closest("[data-open]"); if(!c) return; const L=c.dataset.open; c.outerHTML=`<div class="card${SOUNDS[L]?" has-snd":""}" data-cue="${L}">${cueInner(L, cueChoice(L))}</div>`; log("cue_opened",{letter:L}); log("hint_shown",{letter:L, why:"tap"}); });
+$("stageEl").addEventListener("click",e=>{ const q=e.target.closest("[data-cue]"); if(q) return tapCue(q); const c=e.target.closest("[data-open]"); if(!c) return; const L=c.dataset.open, {v, m}=c.dataset; c.outerHTML=`<div class="card${SOUNDS[L]?" has-snd":""}" data-cue="${L}"${v?` data-v="${v}" data-m="${m}"`:""}>${cueInner(L, cueChoice(L, v), m)}</div>`; log("cue_opened",{letter:L}); log("hint_shown",{letter:L, why:"tap"}); });
 $("bOk").onclick=onOk; $("bAgain").onclick=onAgain; $("bWhole").onclick=onWhole;
 $("bSentAgain").onclick=()=>{ if(tooSoon(END_GUARD_MS)) return; S.misses++; log("mark",{outcome:"sentence_again", ms_on_step:now()-S.t0}); };
 $("bNext").onclick=()=>{ if(tooSoon(END_GUARD_MS)) return; log("mark",{outcome:"sentence_correct", ms_on_step:now()-S.t0}); reward(); const first=!bookDone()[S.page+1]; bookDone()[S.page+1]=true; saveProg();
