@@ -17,6 +17,7 @@ dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0}dt,dd{margin:0;pad
 <p><button id="save" type="button" disabled>לשמור קובץ גיבוי</button></p><p id="say" role="status"></p>
 <h2>מה יש לו</h2><dl id="have"></dl>
 <h2>כמה מקום תפוס</h2><div class="bar"><i id="fill" style="width:0"></i></div><p id="room"></p><p class="soft">המקום המלא הוא הערכה, לפי מה שנהוג בדפדפן.</p>
+<h2>איפה נמצא יומן הקריאה</h2><dl id="where"></dl><p class="soft">המספרים כאן עוזרים להבין למה המקום עוד לא התפנה. שום דבר לא זז מהעמוד הזה.</p>
 <h2>לבדוק שהקובץ תקין</h2><p>אחרי השמירה בוחרים את הקובץ, והעמוד משווה אותו למה שיש בטאבלט.</p>
 <label class="file">לבחור קובץ<input id="pick" type="file" accept=".json,application/json"></label><p id="same" role="status"></p>
 <p class="soft">בקובץ יש גם את התמונה של אורי ואת ההקלטות של הרמזים, אם יש כאלה. כדאי לשמור אותו במקום פרטי. סרטונים של הקראה לא נכללים.</p>
@@ -39,18 +40,39 @@ async function store(name, box) { const db = await open(name); if (!db) return [
   return Promise.all(rows.map(async ([k, v]) => [k, await pack(v)])); } finally { db.close(); } }
 async function everything() { const data = {}; for (const k of keys()) data[k] = localStorage.getItem(k); const more = {}; for (const [n, box] of DBS) more[n] = await store(n, box); return { app: 'ori-backup', v: 1, made: new Date().toISOString(), data, more }; }
 
+const fillIn = (id, lines) => $(id).replaceChildren(...lines.flatMap(([a, b]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = a; d.textContent = b; return [t, d]; }));
 function show() {
   const p = json('ori.t3.progress', {}), w = json('ori.write.v1', {}), reads = json('ori.t3.letterReads', {}), books = Object.entries(p.books || {}).filter(([k]) => !k.startsWith('school-')), pages = books.map(([, b]) => Object.keys(b.done || {}).length);
   const lines = [['דפים שקרא בסיפורים', pages.reduce((a, b) => a + b, 0)], ['סיפורים שהתחיל', pages.filter(Boolean).length], ['מילים שונות שקרא', Object.keys(p.seen || {}).length], ['כוכבים', p.stars], ['אותיות שקרא שלוש פעמים ויותר', Object.values(reads).filter(n => n >= 3).length], ['אמרלדים בכתיבה', w.gems], ['אותיות שהשלים בכתיבה', Object.values(w.letters || {}).filter(l => l.done).length]];
-  $('have').replaceChildren(...lines.flatMap(([a, b]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = a; d.textContent = num(b); return [t, d]; }));
+  fillIn('have', lines.map(([a, b]) => [a, num(b)]));
   let all = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); all += k.length + localStorage.getItem(k).length; } const log = (localStorage.getItem('ori.tab.sessions') || '').length, pc = n => Math.round(100 * n / FULL);
   $('fill').style.width = Math.min(100, pc(all)) + '%'; $('room').textContent = `תפוס בערך ${pc(all)} אחוז. מתוכם ${pc(log)} הם יומן הקריאה.`;
 }
+
+/* where the reading log is now: the old place (localStorage), the roomier one (IndexedDB ori-log), and what could hold the move back. Reads only */
+const limit = p => { let t; return Promise.race([p, new Promise((_, no) => { t = setTimeout(() => no(new Error('no answer')), 10000); })]).finally(() => clearTimeout(t)); };
+const ask = (name, box, how) => limit((async () => { const db = await open(name); if (!db) return null; try { if (!db.objectStoreNames.contains(box)) return null;
+  return await new Promise((yes, no) => { const q = db.transaction(box).objectStore(box)[how](); q.onsuccess = () => yes(q.result); q.onerror = () => no(q.error); }); } finally { db.close(); } })());
+let round = 0;
+async function where() {
+  const me = ++round, rows = [], yes = v => v ? 'כן' : 'לא', bad = e => e && (e.name !== 'Error' && e.name || e.message) || 'error', trying = async (label, f) => { let v; try { v = await f(); } catch (e) { v = bad(e); } rows.push([label, v]); };
+  let old = {}; await trying('קטעי קריאה במקום הישן', () => { const raw = localStorage.getItem('ori.tab.sessions'); if (!raw) return '0'; old = JSON.parse(raw) || {}; return num(Object.keys(old).length); });
+  let far = []; const t0 = performance.now(); await trying('קטעי קריאה במקום המרווח', async () => { far = await ask('ori-log', 's', 'getAll'); const n = far ? num(far.length) : 'המקום עוד לא נוצר'; far = far || []; return n; });
+  rows.push(['אלפיות שנייה לקריאת המקום המרווח', num(Math.round(performance.now() - t0))]);
+  const there = new Map(far.map(s => [s.id, JSON.stringify(s)])), both = Object.keys(old).filter(id => there.has(id)), same = both.filter(id => there.get(id) === JSON.stringify(old[id])).length;
+  rows.push(['זהים בשני המקומות', num(same)], ['נמצאים בשניהם אבל שונים', num(both.length - same)], ['קטעים עם שם לא תקין', num(Object.entries(old).filter(([id, s]) => !s || s.id !== id || !Array.isArray(s.events)).length)]);
+  rows.push(['הקלטה שנקטעה ומחכה', yes(json('ori.tab.recMeta', null))]); await trying('חלקי הקלטה שנשארו', async () => num(await ask('ori-rec', 'chunks', 'count')));
+  const beta = localStorage.getItem('ori.channel') === 'beta'; rows.push(['הגרסה שנפתחת', beta ? 'ניסיון' : 'רגילה']);
+  for (const [label, at] of [['התיקון נמצא בגרסה הרגילה', '../index.html'], ['התיקון נמצא בגרסת הניסיון', '../beta/index.html']]) await trying(label, async () => { const r = await limit(fetch(at)); return r.ok ? yes((await r.text()).includes('indexedDB.open("ori-log"')) : String(r.status); });
+  if (me === round) fillIn('where', rows);
+}
+const again = () => { show(); where(); };
+addEventListener('pageshow', e => { if (e.persisted) again(); }); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') again(); });
 let made = null;
 $('save').onclick = async () => { $('save').disabled = true; $('say').textContent = 'אוסף…'; try { made = await everything(); const a = document.createElement('a'), d = new Date(), two = n => String(n).padStart(2, '0'); a.href = URL.createObjectURL(new Blob([JSON.stringify(made)], { type: 'application/json' })); a.download = `ori-backup-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); $('say').textContent = 'הקובץ נשלח להורדות. עכשיו כדאי לבדוק אותו למטה.'; } catch { $('say').textContent = 'לא הצלחתי לאסוף הכול, ולכן לא נשמר קובץ.'; } $('save').disabled = false; };
 $('pick').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const x = JSON.parse(await f.text()), now = await everything(); if (x.app !== 'ori-backup') throw 0; const n = Object.keys(now.data).filter(k => x.data[k] !== now.data[k]).length, m = DBS.filter(([d]) => JSON.stringify(x.more[d] || []) !== JSON.stringify(now.more[d])).length;
   $('same').textContent = n + m ? 'הקובץ תקין, אבל מאז נשמרו דברים חדשים או שונים. כדאי לשמור קובץ חדש.' : 'הקובץ תקין, והכול נמצא בו.'; } catch { $('same').textContent = 'זה לא קובץ גיבוי של אורי, או שהוא נפגם.'; } };
 if (!keys().length) $('say').textContent = 'אין כאן שום דבר של אורי. צריך לפתוח את העמוד בטאבלט שלו, באותו דפדפן.'; else $('save').disabled = false;
-show();
+again();
 }
 </script></body></html>
