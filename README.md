@@ -32,4 +32,5 @@ Recording (front camera + audio) is started only by the parent and stays on the 
   one step back. Opened from the home-screen icon, nothing changes. Nothing is saved for it.
 - The move from stable to beta drops `?hub`; beta finds it again in `document.referrer`.
 - While a recording runs the house doesn't close the tab. If the browser refuses to close it, a line says to close it by hand.
+- `own=room,games` in that address: the page of the games has its own room, or opens the word games itself, so the room or games button isn't shown here. `game=wordpick` or `game=pairs` opens that game straight. Without `?hub` nothing changes.
 - Check: `node tools/test-hub.js beta` (needs jsdom).

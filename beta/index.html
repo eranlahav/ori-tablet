@@ -561,6 +561,8 @@ html.hub :is(.starttop,.gtop,.app>.top){padding-inline-start:calc(var(--house) +
 html.hub .phead{padding-inline-start:calc(var(--house) + 16px)}
 html.hub .hubstep svg{width:28px;height:28px}
 html.hub :is(#gHome2,#gHome3,#g2Home1,#g2Home2,#g2Home3,#installBtn){display:none}   /* the arrow beside those houses already goes back; "add to home screen" is for the app opened alone */
+/* what the page of the games has of its own ("own=room,games" in the address) isn't shown here a second time. "game=" opens one word game, and its way out is the house */
+html.hasroom :is(#roomBtn,#endRoom),html.hasgames #gamesBtn,html.onegame :is(#gBack1,#gHome1,#g2Back1,#gToHall,#g2ToHall){display:none!important}
 </style>
 </head>
 <body class="quiet">
@@ -571,12 +573,15 @@ html.hub :is(#gHome2,#gHome3,#g2Home1,#g2Home2,#g2Home3,#installBtn){display:non
 <div id="saveNote" role="alert" hidden>השמירה לא הצליחה, אין מספיק מקום. להשאיר את האפליקציה פתוחה ולקרוא להורה. היא מנסה לשמור שוב.</div>
 <script>
 (function(){
-  var mark = /[?&]hub\b/, on = mark.test(location.search), $ = function(id){ return document.getElementById(id); };
+  var mark = /[?&]hub\b/, q = location.search, on = mark.test(q), $ = function(id){ return document.getElementById(id); };
   if(window.ORI_LEAVING) return;                            // on the way to the other version of the app
   // that move drops "?hub" from the address, but it is still in the address we came from
-  if(!on) try{ var from = new URL(document.referrer); on = from.origin===location.origin && from.pathname.split("/")[1]===location.pathname.split("/")[1] && mark.test(from.search); if(on) history.replaceState(null, "", location.pathname+"?hub"); }catch(e){}
+  if(!on) try{ var from = new URL(document.referrer); on = from.origin===location.origin && from.pathname.split("/")[1]===location.pathname.split("/")[1] && mark.test(from.search); if(on){ q = from.search; history.replaceState(null, "", location.pathname+q); } }catch(e){}
   if(!on) return;
-  document.documentElement.classList.add("hub");
+  var cl = document.documentElement.classList; cl.add("hub");
+  var own = (/[?&]own=([a-z,]+)/.exec(q)||[])[1] || "", game = (/[?&]game=(wordpick|pairs)\b/.exec(q)||[])[1];
+  if(/\broom\b/.test(own)) cl.add("hasroom"); if(/\bgames\b/.test(own)) cl.add("hasgames");
+  if(game){ cl.add("onegame"); document.addEventListener("DOMContentLoaded", function(){ openGames(); if(game==="pairs") pairsOpen(); else openLevels(); }); }
   var t = 0, note = function(s){ $("hubNote").textContent = s; $("hubNote").classList.add("on"); clearTimeout(t); t = setTimeout(function(){ $("hubNote").classList.remove("on"); }, 6000); };
   // every answer is already saved when it is given, so there is nothing to wait for
   $("hubHome").onclick = function(e){
