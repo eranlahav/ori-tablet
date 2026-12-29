@@ -546,6 +546,8 @@ html.ch-beta body::after{content:"בטא";position:fixed;top:6px;left:6px;z-inde
 .g2cheer b{position:absolute;top:12%;background:#FFFDF7;color:var(--ink);border-radius:22px;padding:6px 26px;font-family:var(--word);font-size:clamp(30px,5vh,48px)}
 @media (prefers-reduced-motion: reduce){.g2c.bad{animation:none!important}.g2c{transition:none}}
 /* the way back to the page of all the games: see the script at the top of <body> */
+#saveNote{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:70;max-width:min(620px,60vw);padding:14px 20px;border-radius:16px;background:#F4EAD6;color:#2A2240;font-size:22px;font-weight:700;line-height:1.4;pointer-events:none}
+#saveNote[hidden]{display:none}
 #hubHome,#hubNote{display:none}
 html.hub{--house:clamp(60px,7.5vh,72px)}
 html.hub #hubHome{box-sizing:border-box;position:fixed;top:20px;right:24px;z-index:60;width:var(--house);height:var(--house);margin:0;padding:0;display:grid;place-items:center;border:0;border-radius:18px;background:linear-gradient(#5B4E7E,#473C65);box-shadow:0 7px 0 #2A2240,inset 0 2px 0 #ffffff26;color:#F4EAD6;cursor:pointer;touch-action:manipulation}
@@ -565,6 +567,7 @@ html.hub :is(#gHome2,#gHome3,#g2Home1,#g2Home2,#g2Home3,#installBtn){display:non
      every screen, and it closes this tab, so the page of the games is there again. That page's address is not written here. Opened any other way, nothing below shows. -->
 <button id="hubHome" type="button" aria-label="לכל המשחקים"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
 <div id="hubNote" role="status"></div>
+<div id="saveNote" role="alert" hidden>השמירה לא הצליחה, אין מספיק מקום. להשאיר את האפליקציה פתוחה ולקרוא להורה. היא מנסה לשמור שוב.</div>
 <script>
 (function(){
   var mark = /[?&]hub\b/, on = mark.test(location.search), $ = function(id){ return document.getElementById(id); };
@@ -1630,7 +1633,10 @@ function artHTML(n, revealed, bees){
 
 /* ---------- storage + settings ---------- */
 const $ = id => document.getElementById(id);
-const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+/* set() says whether the value was really saved. A value that did not fit is kept in UNSAVED, room is made, and it is tried again (see "room for the log") */
+const LOG_KEY = "ori.tab.sessions", UNSAVED = new Map(), LOG_DEBT = new Map();
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ let raw; try{ raw=JSON.stringify(v); localStorage.setItem(k,raw); UNSAVED.delete(k); return true; }catch(e){ if(raw!==undefined && k!==LOG_KEY) UNSAVED.set(k,raw); saveFailed(); return false; } } };
 const settings = Object.assign({mode:"units", modelAfter:"2", cues:"always", quiet:"reading", color:"nikud", font:"alef", scale:1, theme:"dark", name:"on", unlock:"order"}, store.get("ori.t3.settings",{}));
 /* 2026-11-19 teacher: colour only the vowel mark, letters and letter-card frames stay neutral. One-time switch of the saved setting; the parent can still pick "כל היחידה צבועה" afterwards */
 if(!store.get("ori.t3.nikudColor1",false)){ settings.color="nikud"; store.set("ori.t3.settings", settings); store.set("ori.t3.nikudColor1", true); }
@@ -1660,7 +1666,70 @@ function log(type, extra){
     unit: w ? (S.phase==="blend" ? strip(w[0]) : strip(w[1][S.ui]||"")) : null, unit_index: S.phase==="units" ? S.ui+1 : null, try:S.misses+1, mode:settings.mode, quiet:isQuiet(), color:settings.color, font:settings.font}, extra||{});
   S.events.push(e); persist();
 }
-function persist(){ const all=store.get("ori.tab.sessions",{}); all[S.id]={id:S.id, started:S.started, events:S.events, stats:S.stats}; store.set("ori.tab.sessions",all); }
+const liveSession = () => ({id:S.id, started:S.started, events:S.events, stats:S.stats});
+function persist(){ LOG_DEBT.set(S.id, liveSession()); saveLog(); }
+function saveLog(){ const all=store.get(LOG_KEY,{}); LOG_DEBT.forEach((s,id)=>{ all[id]=s; }); if(store.set(LOG_KEY,all)) LOG_DEBT.clear(); }
+
+/* ---------- room for the log (2026-12-29) ----------
+   localStorage holds about 5 million characters for all of Ori's apps together, and the reading log alone took half of it.
+   The story being read is still written to localStorage "ori.tab.sessions" at every tap, in the same shape as always, so every
+   version of the app can read it. Older sessions move to IndexedDB "ori-log" (one record per session), which has far more room.
+   moveLog(): copy, read back in a new transaction, compare; only then the old place is freed, and only of sessions that came
+   back identical. Anything that fails or is cut in the middle leaves the old place as it was, and the next launch starts over.
+   In the beta nothing is freed until the regular version can read the new place too: they share the data.
+   Whoever needs the whole log asks allSessions(), which joins both places. */
+let logDbP = null, logMove = null, rescue = 0, rescueAt = 0, rescueNext = 0;
+const inTime = p => new Promise((res,rej)=>{ const t=setTimeout(()=>rej(new Error("too slow")), 8000); p.then(v=>{ clearTimeout(t); res(v); }, e=>{ clearTimeout(t); rej(e); }); });
+function logDb(){
+  if(!logDbP){ const p = logDbP = inTime(new Promise((res,rej)=>{ const r=indexedDB.open("ori-log",1);
+      r.onupgradeneeded=()=>r.result.createObjectStore("s",{keyPath:"id"}); r.onerror=()=>rej(r.error);
+      r.onsuccess=()=>{ const d=r.result; d.onclose=()=>{ logDbP=null; }; d.onversionchange=()=>{ d.close(); logDbP=null; }; res(d); }; }));
+    p.catch(()=>{ if(logDbP===p) logDbP=null; }); }
+  return logDbP;
+}
+async function logRead(){ const d=await logDb(); return inTime(new Promise((res,rej)=>{ const t=d.transaction("s"), q=t.objectStore("s").getAll(); q.onsuccess=()=>res(q.result); t.onabort=t.onerror=()=>rej(t.error||q.error); })); }
+async function logWrite(list){ const d=await logDb(); return inTime(new Promise((res,rej)=>{ const t=d.transaction("s","readwrite",{durability:"strict"}), o=t.objectStore("s"); t.oncomplete=()=>res(); t.onabort=t.onerror=()=>rej(t.error); list.forEach(s=>o.put(s)); })); }
+const isSession = s => !!s && typeof s.id==="string" && Array.isArray(s.events);
+async function allSessions(){
+  const all=new Map(), add=s=>{ if(isSession(s) && !(all.has(s.id) && all.get(s.id).events.length>s.events.length)) all.set(s.id,s); };
+  let missing=false; try{ (await logRead()).forEach(add); }catch(e){ missing = "indexedDB" in window; }
+  Object.values(store.get(LOG_KEY,{})).forEach(add); LOG_DEBT.forEach(s=>add(s)); if(S) add(liveSession());
+  return {list:[...all.values()].sort((a,b)=>a.started-b.started), missing};
+}
+async function regularReadsLog(){
+  if(!/\/beta\//.test(location.pathname)) return true;
+  try{ const r=await fetch("../index.html",{cache:"no-cache"}); return r.ok && (await r.text()).includes('indexedDB.open("ori-log"'); }catch(e){ return false; }
+}
+function moveLog(force){
+  if(logMove) return force ? logMove.then(()=>moveLog(true)) : logMove;
+  return logMove = moveLogNow(force).catch(()=>false).finally(()=>{ logMove=null; });
+}
+async function moveLogNow(force){
+  if(REC.on && !force) return false;
+  const want=new Map(), old=JSON.parse(localStorage.getItem(LOG_KEY)||"{}"); /* unreadable: stop here, touch nothing */
+  Object.keys(old).forEach(id=>{ if(isSession(old[id]) && old[id].id===id) want.set(id, JSON.stringify(old[id])); });
+  LOG_DEBT.forEach((s,id)=>want.set(id, JSON.stringify(s)));
+  if(!want.size) return true;
+  const have=new Map((await logRead()).map(s=>[s.id,s])), put=[];
+  want.forEach((raw,id)=>{ const h=have.get(id), s=JSON.parse(raw); if(!h || (h.events.length<=s.events.length && JSON.stringify(h)!==raw)) put.push(s); });
+  if(put.length) await logWrite(put);
+  const back=new Map((await logRead()).map(s=>[s.id,JSON.stringify(s)]));
+  if(!force && !await regularReadsLog()) return true;
+  /* from here on nothing waits, so nobody can write in between */
+  const safe=(id,s)=>!(S && S.id===id) && want.has(id) && back.get(id)===want.get(id) && JSON.stringify(s)===want.get(id);
+  LOG_DEBT.forEach((s,id)=>{ if(safe(id,s)) LOG_DEBT.delete(id); });
+  const all=JSON.parse(localStorage.getItem(LOG_KEY)||"{}"), gone=Object.keys(all).filter(id=>safe(id,all[id]));
+  gone.forEach(id=>{ delete all[id]; });
+  if(gone.length){ if(Object.keys(all).length) localStorage.setItem(LOG_KEY, JSON.stringify(all)); else localStorage.removeItem(LOG_KEY); }
+  return true;
+}
+/* a save that did not fit: make room and try again; if it still does not fit, say so on the screen until it does */
+function retrySaves(){ UNSAVED.forEach((raw,k)=>{ try{ localStorage.setItem(k,raw); UNSAVED.delete(k); }catch(e){} }); if(LOG_DEBT.size) saveLog(); return !UNSAVED.size && !LOG_DEBT.size; }
+function saveFailed(){
+  if(rescue) return; clearTimeout(rescueNext); rescue=setTimeout(async ()=>{ let ok=false;
+    try{ ok=retrySaves(); if(!ok && now()-rescueAt>30000){ rescueAt=now(); await moveLog(true); ok=retrySaves(); } }catch(e){}
+    rescue=0; $("saveNote").hidden=ok; if(!ok) rescueNext=setTimeout(saveFailed, 10000); }, 0);
+}
 
 /* ---------- painting ---------- */
 const curPage = () => PAGES[S.page];
@@ -2089,22 +2158,21 @@ async function startRec(){
   REC.timer = setInterval(paintRec, 1000); paintRec(); attachPreview();
 }
 function stopRec(){ if(!REC.on || !REC.rec) return; log("rec_stop"); REC.rec.stop(); }
-function finishRec(){
+async function finishRec(){
   REC.on=false; clearInterval(REC.timer); REC.stream.getTracks().forEach(t=>t.stop());
   const blob = new Blob(REC.chunks,{type:REC.mime}), ext = REC.mime.includes("mp4") ? "mp4" : "webm", name = `ori-${REC.id.slice(4,20)}.${ext}`;
-  const logBlob = recLogBlob(REC.started, now(), name), logName = name.replace(/\.\w+$/, ".json");
-  download(blob, name); setTimeout(()=>download(logBlob, logName), 600);
+  const from = REC.started, to = now(), logName = name.replace(/\.\w+$/, ".json");
+  download(blob, name); const logBlob = await recLogBlob(from, to, name); setTimeout(()=>download(logBlob, logName), 600);
   REC.saved.push({name, size:blob.size, blob, logName, logBlob});
-  store.set("ori.tab.recMeta", null); idbClear(); paintRec(); paintSaved();
+  if(!REC.on){ store.set("ori.tab.recMeta", null); idbClear(); } paintRec(); paintSaved();
   $("endStopRec").hidden=true; if(!$("start").hidden) paintHome();
   if(!$("end").hidden) $("endNote").textContent = `ההקלטה נשמרה: ${name} (${(blob.size/1e6).toFixed(1)}MB) בתיקיית ההורדות, יחד עם היומן ${logName}.`;
 }
 /* the log that belongs to one recording: every event from every story read while it ran (not only the last story) */
-function recLogBlob(fromMs, toMs, videoName){
-  const all = store.get("ori.tab.sessions",{});
-  if(S) all[S.id] = {id:S.id, started:S.started, events:S.events, stats:S.stats};
+async function recLogBlob(fromMs, toMs, videoName){
+  const all = (await allSessions()).list;
   const t = e => Date.parse(e.iso);
-  const ev = Object.values(all).flatMap(s=>s.events.map(e=>Object.assign({session:s.id},e))).filter(e=>t(e)>=fromMs-1000 && t(e)<=toMs+1000).sort((a,b)=>t(a)-t(b));
+  const ev = all.flatMap(s=>s.events.map(e=>Object.assign({session:s.id},e))).filter(e=>t(e)>=fromMs-1000 && t(e)<=toMs+1000).sort((a,b)=>t(a)-t(b));
   const books = [...new Set(ev.map(e=>e.book))];
   return new Blob([JSON.stringify({app:"ori-tablet-v3", recording:videoName, rec_started:new Date(fromMs).toISOString(), rec_stopped:new Date(toMs).toISOString(),
     sessions:[...new Set(ev.map(e=>e.session))], books, pages:Object.fromEntries(books.map(b=>{ const st=STORIES.find(x=>x.id===b); return [b, st ? st.pages.map(p=>p.words.map(w=>w[0]).join(" ")) : []]; })), events:ev},null,1)],{type:"application/json"});
@@ -2129,17 +2197,17 @@ async function checkRecover(){
   const meta=store.get("ori.tab.recMeta",null); if(!meta) return;
   const parts=await idbAll(); if(!parts.length) return;
   const name = `ori-recovered-${meta.id.slice(4,20)}.${meta.mime.includes("mp4")?"mp4":"webm"}`, blob = new Blob(parts,{type:meta.mime});
-  const evs = Object.values(store.get("ori.tab.sessions",{})).flatMap(s=>s.events).map(e=>Date.parse(e.iso)).filter(t=>t>=meta.started);
-  const logBlob = recLogBlob(meta.started, evs.length ? Math.max(...evs) : meta.started, name);
+  const evs = (await allSessions()).list.flatMap(s=>s.events).map(e=>Date.parse(e.iso)).filter(t=>t>=meta.started);
+  const logBlob = await recLogBlob(meta.started, evs.length ? Math.max(...evs) : meta.started, name);
   download(blob, name); setTimeout(()=>download(logBlob, name.replace(/\.\w+$/, ".json")), 600);
   store.set("ori.tab.recMeta",null); await idbClear();
   $("recover").hidden=false; $("recover").innerHTML=`<span>הקלטה קודמת שנקטעה נשמרה אוטומטית לתיקיית ההורדות: ${name}</span>`;
 }
 
 /* ---------- log export ---------- */
-function allEvents(){ const all=store.get("ori.tab.sessions",{}); return Object.values(all).flatMap(s=>s.events.map(e=>Object.assign({session:s.id},e))); }
-function downloadLog(kind){
-  const ev = S ? S.events.map(e=>Object.assign({session:S.id},e)) : allEvents(), id = S ? S.id.slice(0,16) : "all";
+async function allEvents(){ const {list,missing}=await allSessions(); if(missing) $("logInfo").textContent="חלק מהיומן לא נקרא הפעם. כדאי לסגור את האפליקציה, לפתוח ולנסות שוב."; return list.flatMap(s=>s.events.map(e=>Object.assign({session:s.id},e))); }
+async function downloadLog(kind){
+  const ev = S ? S.events.map(e=>Object.assign({session:S.id},e)) : await allEvents(), id = S ? S.id.slice(0,16) : "all";
   if(kind==="json") download(new Blob([JSON.stringify({app:"ori-tablet-v3", session:S?S.id:null, recording:REC.saved.map(r=>r.name), pages:PAGES.map(p=>p.words.map(w=>w[0]).join(" ")), events:ev},null,1)],{type:"application/json"}), `ori-log-${id}.json`);
   else { const cols=["session","type","iso","t_session_s","t_video_s","page","word_index","word","step","unit_index","unit","try","outcome","ms_on_step","letter","reveal_word","quiet","mode","color","font"];
     const esc=v=>v==null?"":`"${String(typeof v==="object"?JSON.stringify(v):v).replace(/"/g,'""')}"`;
@@ -2168,7 +2236,7 @@ $("prevPage").onclick=()=>{ $("veil").hidden=true; if(S){ $("end").hidden=true; 
 $("skipPage").onclick=()=>{ $("veil").hidden=true; if(S){ log("page_skipped"); gotoPage(S.page+1);} };
 $("restart").onclick=()=>{ $("veil").hidden=true; if(S){ $("end").hidden=true; $("app").hidden=false; gotoPage(0);} };
 $("dlJson").onclick=()=>downloadLog("json"); $("dlCsv").onclick=()=>downloadLog("csv");
-$("cpLog").onclick=()=>{ const ev=S?S.events:allEvents(); navigator.clipboard.writeText(JSON.stringify(ev)).then(()=>{$("logInfo").textContent="היומן הועתק.";},()=>{$("logInfo").textContent="ההעתקה נכשלה.";}); };
+$("cpLog").onclick=async ()=>{ const ev=S?S.events:await allEvents(); navigator.clipboard.writeText(JSON.stringify(ev)).then(()=>{$("logInfo").textContent="היומן הועתק.";},()=>{$("logInfo").textContent="ההעתקה נכשלה.";}); };
 $("fsBtn").onclick=toggleFs;
 /* Ori asked (2026-11-22) to bring back coloured letters: one tap flips letters coloured (tint) / black with coloured nikud; saved */
 $("colorBtn").onclick=()=>{ settings.color = settings.color==="tint" ? "nikud" : "tint"; saveSettings(); log("color_mode",{color:settings.color, source:"topbar"}); if(S.phase==="pageEnd") pageEnd(); else paint(); };
@@ -2280,7 +2348,7 @@ $("sedDel").onclick = ()=>{
 };
 window.addEventListener("beforeunload",e=>{ if(REC.on){ e.preventDefault(); e.returnValue=""; } });
 paintHome();
-applySettings(); checkRecover(); preload(1); loadSounds(); loadImages();
+applySettings(); checkRecover().catch(()=>{}).then(()=>setTimeout(moveLog, 4000)); preload(1); loadSounds(); loadImages();
 /* ---------- games area (2026-12-14) ----------
    A hall of game stations; more games = more cards in GAMES. Game 1 "מָה מָצָאתִי?": a word with nikud on a sign,
    2-5 item pictures (the level), tap the one that matches. Words are the items Ori has collected (his treasures and room).

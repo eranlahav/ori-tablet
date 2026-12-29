@@ -13,6 +13,9 @@ Recording (front camera + audio) is started only by the parent and stays on the 
   Escape hatch: open the address with `?stable` (or `?beta`).
 - Both versions share the same saved data (localStorage `ori.t3.*`, `ori.tab.*`, IndexedDB), so beta
   must keep the data format readable by stable: only add keys or fields, never rename or reshape them.
+- The reading log: the story being read is written to localStorage `ori.tab.sessions` at every tap. Older sessions move to
+  IndexedDB `ori-log` (more room), and leave the old place only after a copy was read back and compared, and only once
+  stable can read the new place too. Whoever needs the whole log calls `allSessions()`. Test: `node tools/test-log.js`.
 - **Promote beta to stable**: `tools/promote-beta.sh`, then commit and open a PR. The page works out
   which version it is from its folder, so the copy needs no edits.
 
