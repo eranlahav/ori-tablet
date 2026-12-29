@@ -815,8 +815,8 @@ html.hub :is(#gHome2,#gHome3,#g2Home1,#g2Home2,#g2Home3,#installBtn){display:non
           <div class="hint">לכל אות (גם אותיות סופיות, וגם ב כ פ בלי נקודה) ולכל צליל ניקוד יש עד 4 רמזים. הרמז של המורה הוא ברירת המחדל. מה שאורי בוחר נשמר ומופיע בזמן הקריאה.</div>
           <div class="seg" data-set="cues"><button data-v="always">תמיד גלויים</button><button data-v="fade">דוהים אחרי 3 קריאות נכונות</button></div>
           <div class="hint">רמז לכל אות ביחידה, צמוד לאות שלו. במצב דהייה: אחרי 3 קריאות נכונות של אות הרמז קטן, ואחרי 6 הוא הופך לכפתור קטן שנפתח בלחיצה.</div>
-          <div class="seg" data-set="byVowel"><button data-v="on">באות פ: ציור לכל תנועה</button><button data-v="off">באות פ: ציור אחד</button></div>
-          <div class="hint">ניסיון, בינתיים רק באות פ עם נקודה: פיצה, פרה, פרח, פופקורן, פורים ופסנתר, לפי התנועה. הרמז שאורי בחר לאות פ נשמר, וחוזר כשעוברים לציור אחד.</div>
+          <div class="seg" data-set="byVowel"><button data-v="on">ציור לכל תנועה, בכל האותיות</button><button data-v="pe">רק באות פ</button><button data-v="off">ציור אחד לכל אות</button></div>
+          <div class="hint">ניסיון: הציור של האות מתחלף לפי התנועה, למשל בית ל־בַּ ובניין ל־בִּ. אות שסוגרת הברה, או תנועה שעוד אין לה ציור, נשארת עם הרמז שאורי בחר. הבחירות של אורי נשמרות, וחוזרות כשעוברים לציור אחד.</div>
           <button class="pbtn" id="resetFade" style="flex:none">איפוס ספירת הקריאות</button>
         </section>
         <section class="sec"><h3>תצוגה</h3>
@@ -1539,11 +1539,34 @@ const SHEET_NAME = {"sheet1-kipa":"ילד עם כיפה","sheet2-photos":"תמו
 /* letter picture cards Eran sent (2026-11-17, 54 cards in a PDF), cut one per card: art/cues/letters/<letter>-<n>.jpg.
    Not used: שִׂמְלָה and שַׂקִּית (sin, sounds s) as cues for ש (shin). */
 [["א", "alef-1", "אִמָּא"], ["א", "alef-2", "אַרְיֵה"], ["ב", "bet-1", "בַּיִת"], ["ב", "bet-2", "בַּרְוָז"], ["ג", "gimel-1", "גֶּזֶר"], ["ג", "gimel-2", "גָּמָל"], ["ד", "dalet-1", "דָּג"], ["ד", "dalet-2", "דֶּלֶת"], ["ה", "he-1", "הֶגֶה"], ["ה", "he-2", "הַר"], ["ו", "vav-1", "וָו"], ["ו", "vav-2", "וֶרֶד"], ["ז", "zayin-1", "זְאֵב"], ["ז", "zayin-2", "זַיִת"], ["ח", "het-1", "חַלּוֹן"], ["ח", "het-2", "חָתוּל"], ["ט", "tet-1", "טַבַּעַת"], ["ט", "tet-2", "טֶלֶפוֹן"], ["י", "yod-1", "יָד"], ["י", "yod-2", "יָרֵחַ"], ["ך", "final-kaf-1", "נָסִיךְ"], ["ך", "final-kaf-2", "שְׂרוֹךְ"], ["כ", "kaf-1", "כַּדּוּר"], ["כ", "kaf-2", "כֶּלֶב"], ["ל", "lamed-1", "לִימוֹן"], ["ל", "lamed-2", "לֵיצָן"], ["ם", "final-mem-1", "גֶּשֶׁם"], ["ם", "final-mem-2", "יָם"], ["מ", "mem-1", "מַיִם"], ["מ", "mem-2", "מֶלֶךְ"], ["ן", "final-nun-1", "עָנָן"], ["ן", "final-nun-2", "שֵׁן"], ["נ", "nun-1", "נַעַל"], ["נ", "nun-2", "נֵר"], ["ס", "samekh-1", "סוּס"], ["ס", "samekh-2", "סֵפֶר"], ["ע", "ayin-1", "עוּגָה"], ["ע", "ayin-2", "עַיִן"], ["ף", "final-pe-1", "אַף"], ["ף", "final-pe-2", "מַדָּף"], ["פ", "pe-1", "פֶּה"], ["פ", "pe-2", "פִּיל"], ["ץ", "final-tsadi-1", "עֵץ"], ["ץ", "final-tsadi-2", "קוֹץ"], ["צ", "tsadi-1", "צָב"], ["צ", "tsadi-2", "צַלַּחַת"], ["ק", "qof-1", "קוֹף"], ["ק", "qof-2", "קַטָּר"], ["ר", "resh-1", "רֹאשׁ"], ["ר", "resh-2", "רַכֶּבֶת"], ["ש", "shin-1", "שֶׁמֶשׁ"], ["ש", "shin-2", "שֵׁן"], ["ת", "tav-1", "תִּינוֹק"], ["ת", "tav-2", "תַּפּוּחַ"]].forEach(([L, f, word])=>CUE_SETS[L].push({id:"card-"+f, photo:true, img:`art/cues/letters/${f}.jpg`, word, label:"כרטיס תמונה"}));
-/* a drawing for each vowel of a letter (Eran, 2026-12-29). For now only פ with a dagesh, to try it. The key is the letter's own vowel;
-   "s" is a letter without one (shva). It stands in place of the letter's chosen cue while settings.byVowel is on; the choice itself stays saved.
-   פֶּרַח is written with segol; tzere and segol are one sound here. */
+/* a drawing for each vowel of a letter (Eran, 2026-12-29: first only פ, then all the letters). The key is the letter's own vowel;
+   "s" is a letter with a shva that opens a syllable. A letter that closes a syllable has no entry of its own and keeps the chosen cue
+   (רְחוֹב starts with "re", so at the end of a word it would teach the wrong sound), and so does a vowel that has no drawing yet.
+   It stands in place of the letter's chosen cue; the choice itself stays saved. settings.byVowel: "on" all the letters, "pe" only פ, "off" none.
+   Tzere and segol are one sound here, and so are kamatz and patah. */
 const CUE_BY_VOWEL = {
-  "פ":{i:D_("pizza","פִּיצָה"), a:D_("cow","פָּרָה"), e:I_("flower","פֶּרַח"), o:D_("popcorn","פּוֹפְּקוֹרְן"), u:D_("purim","פּוּרִים"), s:D_("piano","פְּסַנְתֵּר")}
+  "א":{i:D_("island","אִי"), a:I_("chest","אַרְגָּז"), e:D_("fire","אֵשׁ"), o:D_("ori","אוֹרִי")},
+  "ב":{i:D_("building","בִּנְיָן"), a:D_("house","בַּיִת"), e:I_("cegg","בֵּיצָה"), s:D_("pool","בְּרֵכָה")},
+  "ג":{i:D_("guitar","גִּיטָרָה"), a:D_("camel","גָּמָל"), e:D_("carrot","גֶּזֶר"), o:D_("goal","גּוֹל"), u:D_("cub","גּוּר"), s:D_("icecream","גְּלִידָה")},
+  "ד":{a:D_("fish","דָּג"), e:D_("door","דֶּלֶת"), o:I_("dolphin","דּוֹלְפִין"), s:I_("honey","דְּבַשׁ")},
+  "ה":{i:D_("hippo","הִיפּוֹפּוֹטָם"), a:D_("mountain","הַר"), e:D_("wheel","הֶגֶה"), u:D_("hoop","הוּלָה־הוּפ")},
+  "ו":{i:D_("curtain","וִילוֹן"), e:D_("rose","וֶרֶד")},
+  "ז":{a:D_("gold","זָהָב"), e:D_("zebra","זֶבְּרָה"), o:D_("zombie","זוֹמְבִּי"), s:D_("fly","זְבוּב")},
+  "ח":{i:I_("wheat","חִטָּה"), a:D_("cat","חָתוּל"), e:I_("sword","חֶרֶב"), o:D_("beach","חוֹף"), u:D_("thread","חוּט")},
+  "ט":{i:D_("rocket","טִיל"), a:D_("ring","טַבַּעַת"), e:D_("phone","טֶלֶפוֹן"), o:D_("toaster","טוֹסְטֶר"), s:D_("tractor","טְרַקְטוֹר")},
+  "י":{a:D_("hand","יָד"), e:D_("boy","יֶלֶד"), s:D_("vegetables","יְרָקוֹת")},
+  "כ":{a:D_("ball","כַּדּוּר"), e:D_("dog","כֶּלֶב"), o:D_("star","כּוֹכָב")},
+  "ל":{i:D_("lemon","לִימוֹן"), a:I_("torch","לַפִּיד"), e:D_("heart","לֵב"), o:D_("no","לֹא"), u:D_("coop","לוּל"), s:I_("latke","לְבִיבָה")},
+  "מ":{i:D_("juice","מִיץ"), a:I_("map","מַפָּה"), e:D_("king","מֶלֶךְ"), s:D_("car","מְכוֹנִית")},
+  "נ":{a:D_("snake","נָחָשׁ"), e:D_("candle","נֵר"), u:D_("bulb","נוּרָה"), s:D_("ant","נְמָלָה")},
+  "ס":{i:I_("boat","סִירָה"), a:D_("basket","סַל"), e:D_("book","סֵפֶר"), u:D_("horse","סוּס"), s:I_("squirrel","סְנָאִי")},
+  "ע":{a:I_("eye","עַיִן"), e:I_("log","עֵץ"), o:D_("raven","עוֹרֵב"), u:D_("cake","עוּגָה")},
+  "פ":{i:D_("pizza","פִּיצָה"), a:D_("cow","פָּרָה"), e:I_("flower","פֶּרַח"), o:D_("popcorn","פּוֹפְּקוֹרְן"), u:D_("purim","פּוּרִים"), s:D_("piano","פְּסַנְתֵּר")},
+  "צ":{i:D_("bird","צִפּוֹר"), a:D_("turtle","צָב"), u:D_("cliff","צוּק"), s:D_("frog","צְפַרְדֵּעַ")},
+  "ק":{i:D_("wall","קִיר"), a:I_("helmet","קַסְדָּה"), e:I_("bow","קֶשֶׁת"), o:D_("monkey","קוֹף"), s:D_("cards","קְלָפִים")},
+  "ר":{i:D_("pomegranate","רִמּוֹן"), a:D_("train","רַכֶּבֶת"), o:D_("robot","רוֹבּוֹט"), s:D_("street","רְחוֹב")},
+  "ש":{i:I_("potion","שִׁקּוּי"), a:D_("clock","שָׁעוֹן"), e:D_("sun","שֶׁמֶשׁ"), o:D_("chocolate","שׁוֹקוֹלָד"), u:I_("fox","שׁוּעָל"), s:D_("puddle","שְׁלוּלִית")},
+  "ת":{i:D_("bag","תִּיק"), a:D_("apple","תַּפּוּחַ"), o:D_("drum","תּוֹף"), u:D_("strawberry","תּוּת"), s:D_("octopus","תְּמָנוּן")}
 };
 const CUE_KEYS = [...LETTERS, ...FINALS, "rafe:ב", "rafe:כ", "rafe:פ", ...["a","i","e","o","u"].map(v=>"vowel:"+v)];
 let cueChoices = {};
@@ -1552,7 +1575,8 @@ const cueKind = k => k.startsWith("vowel:") ? "vowel" : k.startsWith("rafe:") ? 
 /* pictures the parent loaded on this tablet (IndexedDB ori-cue-images, never uploaded): extra options after the built-in ones */
 const CUSTOM = {};
 const cueOptions = k => (CUE_SETS[k]||[]).concat(CUSTOM[k]||[]);
-const cueByVowel = (k, v) => settings.byVowel!=="off" && v && CUE_BY_VOWEL[k] ? CUE_BY_VOWEL[k][v] : null;
+const hasByVowel = k => !!CUE_BY_VOWEL[k] && (settings.byVowel==="pe" ? k==="פ" : settings.byVowel!=="off");
+const cueByVowel = (k, v) => v && hasByVowel(k) ? CUE_BY_VOWEL[k][v]||null : null;
 const cueChoice = (k, v) => cueByVowel(k, v) || cueOptions(k).find(o=>o.id===cueChoices[k]) || cueOptions(k)[0];
 const letterColor = L => ["#7E95AA","#C9862A","#9C4A1E","#CF8080"][L.charCodeAt(0)%4];
 /* underline the letter the cue is about: for finals and soft ב/כ/פ it is not the first letter of the word */
@@ -1626,7 +1650,8 @@ function cueItems(unit){
 
     if(!l.carrier && !l.silent && "בכפ".includes(l.ch) && !l.marks.includes("ּ")) items.push({type:"rafe", letter:l.ch});
     else if(!l.carrier && !l.silent && CUE_SETS[l.ch] && !/[׳']/.test(l.marks)) { const c = A.letters[i+1], vav = c && c.carrier && c.ch==="ו" ? c : null; /* the letter's own vowel, also when it sits on the next ו */
-      items.push({type:"letter", letter:l.ch, v:l.v || (vav ? (vav.shuruk ? "u" : "o") : "s"), m:l.ch+l.marks+(vav ? vav.ch+vav.marks : "")}); }
+      const ends = i>0 && i===A.letters.length-1 && A.vowelAt<i && "חעה".includes(l.ch) && l.marks.includes("ַ"); /* רוּחַ: the patah is heard before the letter, so the letter closes the syllable */
+      items.push({type:"letter", letter:l.ch, v:(ends ? "" : l.v) || (vav ? (vav.shuruk ? "u" : "o") : i===0 && l.marks.includes("ְ") ? "s" : ""), m:l.ch+l.marks+(vav ? vav.ch+vav.marks : "")}); }
     if(i===A.vowelAt && A.vowel) items.push({type:"vowel", v:A.vowel});
   });
   return items;
@@ -2116,8 +2141,8 @@ function paintCuePick(){
   const k=cpKey, kind=cueKind(k), cur=cueChoice(k), i=CUE_KEYS.indexOf(k);
   const what = kind==="vowel" ? `<b style="color:${VOWEL[k.slice(6)].hex}">${VOWEL[k.slice(6)].mark}</b> (${cueLabel(k)})` : kind==="rafe" ? `<b>${k.slice(5)}</b> בלי נקודה` : kind==="final" ? `<b>${k}</b> סופית` : `<b>${k}</b>`;
   $("cpTitle").textContent = cueLabel(k);
-  body.innerHTML = `<div class="cpq">אֵיזֶה רֶמֶז הֲכִי עוֹזֵר לְךָ? ${what}</div>${CUE_BY_VOWEL[k] && settings.byVowel!=="off" ? `
-    <div style="text-align:center;font-size:19px;line-height:1.45;color:var(--ink-on-dark)">עכשיו לאות ${k} יש ציור לכל תנועה, והוא מופיע בזמן הקריאה במקום הבחירה כאן. משנים את זה בהגדרות, תחת "רמזים".</div>` : ""}
+  body.innerHTML = `<div class="cpq">אֵיזֶה רֶמֶז הֲכִי עוֹזֵר לְךָ? ${what}</div>${hasByVowel(k) ? `
+    <div style="text-align:center;font-size:19px;line-height:1.45;color:var(--ink-on-dark)">עכשיו לאות ${k} יש ציור לפי התנועה, והוא מופיע בזמן הקריאה במקום הבחירה כאן. הבחירה כאן מופיעה כשהאות סוגרת הברה, או כשעוד אין ציור לתנועה. משנים את זה בהגדרות, תחת "רמזים".</div>` : ""}
     <div class="cpopts cues">${cueOptions(k).map(o=>`<button class="cpopt${o===cur?" on":""}" data-opt="${o.id}">${cueCard(k,o,"")}<span>${o.teacher?"הרמז של המורה":o.rafe?"הכרטיס של הצליל":o.id==="mouth"?"צורת הפה":o.id==="mark"?"רק הסימן":o.id==="face"?"פרצוף של הצליל":o.photo?o.label:o.custom?`<span class="cpdel" data-del="${o.dbid}" role="button">🗑 הסר</span>`:""}</span><span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span></button>`).join("")}</div>
     <div class="cpload" style="justify-content:center"><label>➕ הוסף תמונה משלך ל${cueMark(k)}<input type="file" id="cpLoadOne" accept="image/*" multiple hidden></label></div>
     <section class="sec cprec"><h3>הַצְּלִיל שֶׁל ${cueMark(k)}</h3>
