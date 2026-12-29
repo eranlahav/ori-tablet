@@ -1294,7 +1294,7 @@ const STORIES = [
   {id:"island", title:"אוֹרִי וְהָאִי שֶׁל הַקֻּבִּיּוֹת", short:"הָאִי", art:"art/", day:[1,2,3,4,10], cover:10, pages:PAGES_ISLAND},
   {id:"panda", title:"אוֹרִי וְהַפַּנְדָּה", short:"הַפַּנְדָּה", art:"art/s2/", day:[1,2,3,4,5,6,7,8], cover:7, pages:PAGES_PANDA},
   {id:"villager", title:"אוֹרִי וְהַכַּפְרִי", short:"הַכַּפְרִי", art:"art/s3/", day:[1,2,3,4,5,6,7,8,9], cover:8, pages:PAGES_VILLAGER},
-  {id:"cave", title:"פֶּרֶק 4: הַמְּעָרָה", short:"הַמְּעָרָה", art:"art/s4/", day:[], cover:7, pages:PAGES_CAVE},
+  {id:"cave", title:"פֶּרֶק 4: הַמְּעָרָה", short:"הַמְּעָרָה", art:"art/s4/", ext:"webp", day:[], cover:7, pages:PAGES_CAVE},
   {id:"sword", title:"פֶּרֶק 5: הַחֶרֶב", short:"הַחֶרֶב", art:"art/s5/", day:[2,3,4,5,6,7,8], cover:8, pages:PAGES_SWORD},
   {id:"night", title:"פֶּרֶק 6: הַלַּיְלָה בַּכְּפָר", short:"הַלַּיְלָה", art:"art/s6/", day:[], cover:8, pages:PAGES_NIGHT},
   {id:"diamonds", title:"פֶּרֶק 7: הַדַּיְמוֹנְדִּים", short:"הַדַּיְמוֹנְדִּים", art:"art/s7/", day:[2], cover:8, pages:PAGES_DIAMONDS},
@@ -1315,9 +1315,9 @@ const STORIES = [
   {id:"guy", title:"פֶּרֶק 22: גַּיְא וְהַנֶּתֶרַיְט", short:"הַנֶּתֶרַיְט", art:"art/s22/", day:[], cover:9, pages:PAGES_GUY},
   {id:"jockey", title:"פֶּרֶק 23: צִ׳יקֶן ג׳וֹקִי", short:"צִ׳יקֶן ג׳וֹקִי", art:"art/s23/", day:[], cover:7, pages:PAGES_JOCKEY},
   {id:"aquarium", title:"פֶּרֶק 24: הָאַקְוַרְיוּם", short:"הָאַקְוַרְיוּם", art:"art/s24/", day:[], cover:10, pages:PAGES_AXOLOTL},
-  {id:"sea", title:"פֶּרֶק 25: הַמַּסָּע לַיָּם", short:"לֵב הַיָּם", art:"art/s25/", day:[], cover:5, pages:PAGES_SEA},
-  {id:"breeze", title:"פֶּרֶק 26: הַמַּסָּע לַבְּרִיז", short:"הַבְּרִיז", art:"art/s26/", day:[], cover:5, pages:PAGES_BREEZE},
-  {id:"jungle", title:"פֶּרֶק 27: הַמַּסָּע לַגּ׳וּנְגֶּל", short:"הַגּ׳וּנְגֶּל", art:"art/s27/", day:[], cover:10, pages:PAGES_JUNGLE}
+  {id:"sea", title:"פֶּרֶק 25: הַמַּסָּע לַיָּם", short:"לֵב הַיָּם", art:"art/s25/", ext:"webp", day:[], cover:5, pages:PAGES_SEA},
+  {id:"breeze", title:"פֶּרֶק 26: הַמַּסָּע לַבְּרִיז", short:"הַבְּרִיז", art:"art/s26/", ext:"webp", day:[], cover:5, pages:PAGES_BREEZE},
+  {id:"jungle", title:"פֶּרֶק 27: הַמַּסָּע לַגּ׳וּנְגֶּל", short:"הַגּ׳וּנְגֶּל", art:"art/s27/", ext:"webp", day:[], cover:10, pages:PAGES_JUNGLE}
 ];
 /* Ori's name in the story (Eran, 2026-11-18): pages written with the name may carry `me` (first person, no name).
    Parent panel → "השם של אורי בסיפור" switches them; the default is with the name. */
@@ -1533,8 +1533,8 @@ function cueItems(unit){
 /* ---------- art ---------- */
 function artHTML(n, revealed, bees){
   if(STORIES[BOOK].school) return `<div class="sart">${SCHOOL_ICON}</div>`; /* school texts have no pictures */
-  const A = STORIES[BOOK].art;
-  const pic = st => `<picture><source media="(orientation: portrait)" srcset="${A}p${n}-${st}-wide.svg"><img src="${A}p${n}-${st}-tall.svg" alt=""></picture>`;
+  const A = STORIES[BOOK].art, X = STORIES[BOOK].ext||"svg"; /* ext: a story whose pictures are rendered images */
+  const pic = st => `<picture><source media="(orientation: portrait)" srcset="${A}p${n}-${st}-wide.${X}"><img src="${A}p${n}-${st}-tall.${X}" alt=""></picture>`;
   const day = STORIES[BOOK].day.includes(n);
   return `<div style="position:absolute;inset:0">${pic("base")}</div><div class="reveal${revealed?" on":""}" style="position:absolute;inset:0">${pic("reveal")}</div>` +
     (bees && day ? `<span class="bee bee1" style="left:40%;top:63%"></span><span class="bee bee2" style="left:58%;top:66%"></span><span class="bee bee3" style="left:47%;top:71%"></span>` : "");
@@ -1685,7 +1685,7 @@ function gotoPage(i){
   log("page_start"); startStep();
   preload(S.page+2);
 }
-function preload(n){ if(n>PAGES.length || STORIES[BOOK].school) return; const portrait=matchMedia("(orientation: portrait)").matches; ["base","reveal"].forEach(st=>{ const im=new Image(); im.src=`${STORIES[BOOK].art}p${n}-${st}-${portrait?"wide":"tall"}.svg`; }); }
+function preload(n){ if(n>PAGES.length || STORIES[BOOK].school) return; const portrait=matchMedia("(orientation: portrait)").matches; ["base","reveal"].forEach(st=>{ const im=new Image(); im.src=`${STORIES[BOOK].art}p${n}-${st}-${portrait?"wide":"tall"}.${STORIES[BOOK].ext||"svg"}`; }); }
 function begin(withRec){
   newSession(); quietOverride=null; const first = startPage;
   $("start").hidden=true; $("end").hidden=true; $("app").hidden=false;
