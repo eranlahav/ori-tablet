@@ -1307,6 +1307,53 @@ const PAGES_JUNGLE = [
   {reveal:3, words:[W("גַּם",["גַּם"]),ORI,W("וְגַיְא",["וְ","גַיְא"]),W("רוֹקְדִים!",["רוֹקְ","דִים"])],
      me:{reveal:3, words:[W("גַּם",["גַּם"]),W("גַּיְא",["גַּיְא"]),W("וַאֲנִי",["וַ","אֲ","נִי"]),W("רוֹקְדִים!",["רוֹקְ","דִים"])]}}
 ];
+/* episodes 28-30 (2026-12-29: three more adventures with Guy, one focus per story, the first on the letter פ, few repeats of the
+   two names, and no English game names written in Hebrew letters).
+   Level of 19-27: short pages (2-6 words), at most one mid-word closed syllable per page in the name version (פִּטְרִיָּה, פִּתְאוֹם, פִּלְפֵּל, לַיְלָה).
+   Each name appears once per story; the rest is told without names. No soft כ/ך, no sin, no ף, no word ending in a stolen patach. */
+/* episode 28: a mushroom island and a pizza. Focus: פּ, only the hard one (with a dagesh), and never the soft one, so in this story the letter always sounds the same. */
+const PAGES_PIZZA = [
+  {reveal:3, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("אִי",["אִי"]),W("חָדָשׁ!",["חָ","דָשׁ"])]},
+  {reveal:2, item:"mushroom", words:[W("מָה",["מָה"]),W("זֶה?",["זֶה"]),W("פִּטְרִיָּה",["פִּטְ","רִ","יָּה"]),W("גְּדוֹלָה!",["גְּ","דוֹ","לָה"])]},
+  {reveal:2, words:[W("פִּתְאוֹם",["פִּתְ","אוֹם"]),W("בָּאָה",["בָּ","אָה"]),W("פָּרָה",["פָּ","רָה"]),W("אֲדֻמָּה!",["אֲ","דֻ","מָּה"])]},
+  {reveal:3, words:[W("עַל",["עַל"]),W("הַפָּרָה",["הַ","פָּ","רָה"]),W("יֵשׁ",["יֵשׁ"]),W("פִּטְרִיָּה!",["פִּטְ","רִ","יָּה"])]},
+  {reveal:2, words:[W("גַּיְא",["גַּיְא"]),W("רָצָה",["רָ","צָה"]),W("פִּיצָה.",["פִּי","צָה"])]},
+  {reveal:3, words:[W("פִּלְפֵּל",["פִּלְ","פֵּל"]),W("אָדֹם,",["אָ","דֹם"]),W("פִּלְפֵּל",["פִּלְ","פֵּל"]),W("צָהֹב!",["צָ","הֹב"])]},
+  {reveal:3, item:"pizza", words:[ORI,W("פָּתַח",["פָּ","תַח"]),W("אֶת",["אֶת"]),W("הַתַּנּוּר.",["הַ","תַּ","נּוּר"])],
+     me:{reveal:2, words:[W("פָּתַחְתִּי",["פָּ","תַחְ","תִּי"]),W("אֶת",["אֶת"]),W("הַתַּנּוּר.",["הַ","תַּ","נּוּר"])]}},
+  {reveal:3, words:[W("מִי",["מִי"]),W("לָקַח",["לָ","קַח"]),W("אֶת",["אֶת"]),W("הַפִּיצָה?",["הַ","פִּי","צָה"])]},
+  {reveal:2, words:[W("לַפָּרָה",["לַ","פָּ","רָה"]),W("יֵשׁ",["יֵשׁ"]),W("פֶּה",["פֶּה"]),W("גָּדוֹל!",["גָּ","דוֹל"])]},
+  {reveal:3, words:[W("עוֹד",["עוֹד"]),W("פִּיצָה,",["פִּי","צָה"]),W("גַּם",["גַּם"]),W("לַפָּרָה!",["לַ","פָּ","רָה"])]}
+];
+/* episode 29: a rocket to a castle in the clouds. Focus: ט (in episodes 1-27 only one word started with it: טָעַם). Soft ב in טוֹב gets the v card, as in כֶּלֶב. */
+const PAGES_ROCKET = [
+  {reveal:2, item:"rocket", words:[W("גַּיְא",["גַּיְא"]),W("בָּנָה",["בָּ","נָה"]),W("טִיל!",["טִיל"])]},
+  {reveal:3, words:[W("שָׁלוֹשׁ,",["שָׁ","לוֹשׁ"]),W("שְׁתַּיִם,",["שְׁ","תַּ","יִם"]),W("אַחַת,",["אַ","חַת"]),W("טָסִים!",["טָ","סִים"])]},
+  {reveal:1, words:[W("הַטִּיל",["הַ","טִּיל"]),W("טָס",["טָס"]),W("מַהֵר!",["מַ","הֵר"])]},
+  {reveal:2, words:[W("לְאָן",["לְ","אָן"]),W("טָסִים?",["טָ","סִים"]),W("לַטִּירָה!",["לַ","טִּי","רָה"])]},
+  {reveal:2, words:[W("בַּטִּירָה",["בַּ","טִּי","רָה"]),W("גָּר",["גָּר"]),W("עֲנָק!",["עֲ","נָק"])]},
+  {reveal:4, words:[W("הוּא",["הוּא"]),W("עֲנָק",["עֲ","נָק"]),W("טוֹב.",["טוֹב"]),W("הוּא",["הוּא"]),W("רָעֵב!",["רָ","עֵב"])]},
+  {reveal:3, words:[ORI,W("טִגֵּן",["טִ","גֵּן"]),W("לוֹ",["לוֹ"]),W("בֵּיצָה.",["בֵּי","צָה"])],
+     me:{reveal:2, words:[W("טִגַּנְתִּי",["טִ","גַּנְ","תִּי"]),W("לוֹ",["לוֹ"]),W("בֵּיצָה.",["בֵּי","צָה"])]}},
+  {reveal:2, words:[W("הָעֲנָק",["הָ","עֲ","נָק"]),W("טָעַם:",["טָ","עַם"]),W("טָעִים",["טָ","עִים"]),W("מְאֹד!",["מְ","אֹד"])]},
+  {reveal:3, item:"ring", words:[W("הָעֲנָק",["הָ","עֲ","נָק"]),W("נָתַן",["נָ","תַן"]),W("לָהֶם",["לָ","הֶם"]),W("טַבַּעַת!",["טַ","בַּ","עַת"])],
+     me:{reveal:3, words:[W("הָעֲנָק",["הָ","עֲ","נָק"]),W("נָתַן",["נָ","תַן"]),W("לָנוּ",["לָ","נוּ"]),W("טַבַּעַת!",["טַ","בַּ","עַת"])]}},
+  {reveal:1, words:[W("לַיְלָה",["לַיְ","לָה"]),W("טוֹב,",["טוֹב"]),W("עֲנָק",["עֲ","נָק"]),W("טוֹב!",["טוֹב"])]}
+];
+/* episode 30: a purple rock, a crystal cave under it and a squirrel. Focus: ס. Something to learn: ask before you take, and say sorry. */
+const PAGES_SQUIRREL = [
+  {reveal:3, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("סֶלַע",["סֶ","לַע"]),W("סָגֹל!",["סָ","גֹל"])]},
+  {reveal:3, words:[W("מִתַּחַת",["מִ","תַּ","חַת"]),W("לַסֶּלַע",["לַ","סֶּ","לַע"]),W("יֵשׁ",["יֵשׁ"]),W("סֻלָּם!",["סֻ","לָּם"])]},
+  {reveal:2, words:[W("גַּיְא",["גַּיְא"]),W("יָרַד",["יָ","רַד"]),W("בַּסֻּלָּם.",["בַּ","סֻּ","לָּם"])]},
+  {reveal:2, words:[W("הַכֹּל",["הַ","כֹּל"]),W("פֹּה",["פֹּה"]),W("סָגֹל!",["סָ","גֹל"])]},
+  {reveal:3, words:[W("יֵשׁ",["יֵשׁ"]),W("פֹּה",["פֹּה"]),W("סַל",["סַל"]),W("אֱגוֹזִים!",["אֱ","גוֹ","זִים"])]},
+  {reveal:2, item:"nut", words:[ORI,W("לָקַח",["לָ","קַח"]),W("אֱגוֹז",["אֱ","גוֹז"]),W("מֵהַסַּל.",["מֵ","הַ","סַּל"])],
+     me:{reveal:1, words:[W("לָקַחְתִּי",["לָ","קַחְ","תִּי"]),W("אֱגוֹז",["אֱ","גוֹז"]),W("מֵהַסַּל.",["מֵ","הַ","סַּל"])]}},
+  {reveal:2, words:[W("פִּתְאוֹם",["פִּתְ","אוֹם"]),W("בָּא",["בָּא"]),W("סְנָאִי!",["סְ","נָ","אִי"])]},
+  {reveal:1, words:[W("הַסְּנָאִי",["הַ","סְּ","נָ","אִי"]),W("כּוֹעֵס:",["כּוֹ","עֵס"]),W("הַסַּל",["הַ","סַּל"]),W("שֶׁלִּי!",["שֶׁ","לִּי"])]},
+  {reveal:0, words:[W("סְלִיחָה,",["סְ","לִי","חָה"]),W("סְנָאִי!",["סְ","נָ","אִי"])]},
+  {reveal:1, item:"squirrel", words:[W("הַסְּנָאִי",["הַ","סְּ","נָ","אִי"]),W("סָלַח.",["סָ","לַח"]),W("חֲבֵרִים!",["חֲ","בֵ","רִים"])]}
+];
 /* collectible items: one slot each in the room; a page that gives an item says item:"id" or item:["id",count].
    future:true = waits for a later episode (shown as a silhouette, so there is something to look forward to). */
 const ITEMS = [
@@ -1323,6 +1370,7 @@ const ITEMS = [
   {id:"menorah", name:"חֲנֻכִּיָּה"}, {id:"latke", name:"לְבִיבָה"}, {id:"sevivon", name:"סְבִיבוֹן"}, {id:"tear", name:"דִּמְעַת גָּאסְט"}, {id:"ghelmet", name:"קַסְדַּת זָהָב"}, {id:"potion", name:"שִׁקּוּי"},
   {id:"netherite", name:"נֶתֶרַיְט"}, {id:"cegg", name:"בֵּיצָה"}, {id:"chicken", name:"תַּרְנְגֹלֶת"}, {id:"bucket", name:"דְּלִי מַיִם"}, {id:"axolotl", name:"אַקְסוֹלוֹטְל"},
   {id:"dolphin", name:"דּוֹלְפִין"}, {id:"seaheart", name:"לֵב הַיָּם"}, {id:"breezerod", name:"בְּרִיז רוֹד"}, {id:"mace", name:"מֵיס"}, {id:"parrot", name:"תֻּכִּי"}, {id:"disc", name:"דִּיסְק"},
+  {id:"mushroom", name:"פִּטְרִיָּה"}, {id:"pizza", name:"פִּיצָה"}, {id:"rocket", name:"טִיל"}, {id:"ring", name:"טַבַּעַת"}, {id:"nut", name:"אֱגוֹז"}, {id:"squirrel", name:"סְנָאִי"},
   {id:"eye", name:"עַיִן", future:true}, {id:"egg", name:"בֵּיצַת דְּרָקוֹן", future:true}
 ];
 const ITEM = Object.fromEntries(ITEMS.map(i=>[i.id,i]));
@@ -1354,7 +1402,10 @@ const STORIES = [
   {id:"aquarium", title:"פֶּרֶק 24: הָאַקְוַרְיוּם", short:"הָאַקְוַרְיוּם", art:"art/s24/", day:[], cover:10, pages:PAGES_AXOLOTL},
   {id:"sea", title:"פֶּרֶק 25: הַמַּסָּע לַיָּם", short:"לֵב הַיָּם", art:"art/s25/", ext:"webp", day:[], cover:5, pages:PAGES_SEA},
   {id:"breeze", title:"פֶּרֶק 26: הַמַּסָּע לַבְּרִיז", short:"הַבְּרִיז", art:"art/s26/", ext:"webp", day:[], cover:5, pages:PAGES_BREEZE},
-  {id:"jungle", title:"פֶּרֶק 27: הַמַּסָּע לַגּ׳וּנְגֶּל", short:"הַגּ׳וּנְגֶּל", art:"art/s27/", ext:"webp", day:[], cover:10, pages:PAGES_JUNGLE}
+  {id:"jungle", title:"פֶּרֶק 27: הַמַּסָּע לַגּ׳וּנְגֶּל", short:"הַגּ׳וּנְגֶּל", art:"art/s27/", ext:"webp", day:[], cover:10, pages:PAGES_JUNGLE},
+  {id:"pizza", title:"פֶּרֶק 28: הַפִּיצָה", short:"הַפִּיצָה", art:"art/s28/", ext:"webp", day:[], cover:9, pages:PAGES_PIZZA},
+  {id:"rocket", title:"פֶּרֶק 29: הַטִּיל וְהָעֲנָק", short:"הַטִּיל", art:"art/s29/", ext:"webp", day:[], cover:3, pages:PAGES_ROCKET},
+  {id:"squirrel", title:"פֶּרֶק 30: הַסֶּלַע הַסָּגֹל", short:"הַסֶּלַע הַסָּגֹל", art:"art/s30/", ext:"webp", day:[], cover:10, pages:PAGES_SQUIRREL}
 ];
 /* Ori's name in the story (Eran, 2026-11-18): pages written with the name may carry `me` (first person, no name).
    Parent panel → "השם של אורי בסיפור" switches them; the default is with the name. */
@@ -2239,7 +2290,7 @@ applySettings(); checkRecover(); preload(1); loadSounds(); loadImages();
 const GAMES = [ {id:"wordpick", name:"מָה מָצָאתִי?", icons:["diamond","axolotl"]}, {id:"pairs", name:"זוּגוֹת", icons:["bow","arrow"]} ];
 const GAME_SLOTS = 2; /* placeholder stations shown as "בְּקָרוֹב" */
 /* items that look alike or are the same thing never stand side by side */
-const LOOKALIKE = [["map","dmap","tmap","recipe"],["treasure","gold"],["helmet","ghelmet"],["pickaxe","dpick"],["iron","netherite"],["potato","latke"],["dog","fox"],["snowball","cegg","egg"],["tear","ice"],["honey","potion"],["log","sign"],["firerod","breezerod"],["dolphin","fish"],["parrot","chicken"],["seaheart","diamond"]];
+const LOOKALIKE = [["map","dmap","tmap","recipe"],["treasure","gold"],["helmet","ghelmet"],["pickaxe","dpick"],["iron","netherite"],["potato","latke","nut"],["dog","fox","squirrel"],["snowball","cegg","egg"],["tear","ice"],["honey","potion"],["log","sign"],["firerod","breezerod"],["dolphin","fish"],["parrot","chicken"],["seaheart","diamond"]];
 const lookalike = (a,b) => LOOKALIKE.some(g=>g.includes(a)&&g.includes(b));
 const bareWord = w => w.replace(/[֑-ׇ]/g,"");
 const ROUND = 5;
