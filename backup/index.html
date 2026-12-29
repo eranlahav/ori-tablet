@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>גיבוי של אורי</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#221c30;color:#f4ead6;font:18px/1.6 Alef,Arial,sans-serif;color-scheme:dark}
+main{max-width:760px;margin:auto;padding:28px 18px 60px}
+h1{font-size:34px;line-height:1.2;margin:0 0 6px}h2{font-size:22px;margin:30px 0 8px}p{margin:0 0 12px}
+button,.file{display:inline-block;font:700 20px/1.2 inherit;font-family:inherit;border:0;border-radius:16px;padding:16px 24px;min-height:56px;cursor:pointer;background:#3f9a56;color:#fff}
+.file{background:#4a3f66}.file input{position:absolute;opacity:0;width:1px;height:1px}
+button:focus-visible,.file:focus-within{outline:4px solid #f2a541;outline-offset:3px}button:disabled{opacity:.5}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0}dt,dd{margin:0;padding:9px 0;border-bottom:1px solid #514569}dd{font-weight:700;text-align:end}
+.bar{height:18px;border-radius:9px;background:#3b3152;overflow:hidden}.bar i{display:block;height:100%;background:#6ff9f6}
+.soft{color:#c5bad1;font-size:16px}#say,#same{font-weight:700;min-height:1.6em}
+</style></head><body><main>
+<h1>גיבוי של אורי</h1><p class="soft">העמוד רק קורא ושומר עותק. הוא לא משנה ולא מוחק דבר, ושום דבר לא נשלח מכאן.</p>
+<p><button id="save" type="button" disabled>לשמור קובץ גיבוי</button></p><p id="say" role="status"></p>
+<h2>מה יש לו</h2><dl id="have"></dl>
+<h2>כמה מקום תפוס</h2><div class="bar"><i id="fill" style="width:0"></i></div><p id="room"></p><p class="soft">המקום המלא הוא הערכה, לפי מה שנהוג בדפדפן.</p>
+<h2>לבדוק שהקובץ תקין</h2><p>אחרי השמירה בוחרים את הקובץ, והעמוד משווה אותו למה שיש בטאבלט.</p>
+<label class="file">לבחור קובץ<input id="pick" type="file" accept=".json,application/json"></label><p id="same" role="status"></p>
+<p class="soft">בקובץ יש גם את התמונה של אורי ואת ההקלטות של הרמזים, אם יש כאלה. כדאי לשמור אותו במקום פרטי. סרטונים של הקראה לא נכללים.</p>
+</main><script>
+{
+'use strict';
+const $ = id => document.getElementById(id), FULL = 5200000, DBS = [['ori-cue-sounds', 's'], ['ori-cue-images', 'i']];
+const json = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const keys = () => Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)).filter(k => k.startsWith('ori.')).sort();
+const num = n => Number(n || 0).toLocaleString('he');
+
+/* what the browser keeps outside localStorage: sounds and pictures that a parent added. A database that is not there is not created */
+async function open(name) { if (indexedDB.databases) { const all = await indexedDB.databases(); if (!all.some(d => d.name === name)) return null; }
+  return new Promise((yes, no) => { let made = false; const q = indexedDB.open(name); q.onupgradeneeded = () => { made = true; q.transaction.abort(); }; q.onsuccess = () => yes(q.result); q.onerror = e => { e.preventDefault(); made ? yes(null) : no(q.error); }; q.onblocked = () => no(new Error('blocked')); }); }
+const b64 = async b => { const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+async function pack(v) { if (v instanceof Blob) return { blob: await b64(v), type: v.type }; if (v instanceof ArrayBuffer) return { blob: await b64(new Blob([v])), type: '', buffer: 1 };
+  if (Array.isArray(v)) return Promise.all(v.map(pack)); if (v && typeof v === 'object') { const o = {}; for (const k in v) o[k] = await pack(v[k]); return o; } return v; }
+async function store(name, box) { const db = await open(name); if (!db) return []; try { if (!db.objectStoreNames.contains(box)) return [];
+  const rows = await new Promise((yes, no) => { const out = [], q = db.transaction(box).objectStore(box).openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return yes(out); out.push([c.key, c.value]); c.continue(); }; q.onerror = () => no(q.error); });
+  return Promise.all(rows.map(async ([k, v]) => [k, await pack(v)])); } finally { db.close(); } }
+async function everything() { const data = {}; for (const k of keys()) data[k] = localStorage.getItem(k); const more = {}; for (const [n, box] of DBS) more[n] = await store(n, box); return { app: 'ori-backup', v: 1, made: new Date().toISOString(), data, more }; }
+
+function show() {
+  const p = json('ori.t3.progress', {}), w = json('ori.write.v1', {}), reads = json('ori.t3.letterReads', {}), books = Object.entries(p.books || {}).filter(([k]) => !k.startsWith('school-')), pages = books.map(([, b]) => Object.keys(b.done || {}).length);
+  const lines = [['דפים שקרא בסיפורים', pages.reduce((a, b) => a + b, 0)], ['סיפורים שהתחיל', pages.filter(Boolean).length], ['מילים שונות שקרא', Object.keys(p.seen || {}).length], ['כוכבים', p.stars], ['אותיות שקרא שלוש פעמים ויותר', Object.values(reads).filter(n => n >= 3).length], ['אמרלדים בכתיבה', w.gems], ['אותיות שהשלים בכתיבה', Object.values(w.letters || {}).filter(l => l.done).length]];
+  $('have').replaceChildren(...lines.flatMap(([a, b]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = a; d.textContent = num(b); return [t, d]; }));
+  let all = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); all += k.length + localStorage.getItem(k).length; } const log = (localStorage.getItem('ori.tab.sessions') || '').length, pc = n => Math.round(100 * n / FULL);
+  $('fill').style.width = Math.min(100, pc(all)) + '%'; $('room').textContent = `תפוס בערך ${pc(all)} אחוז. מתוכם ${pc(log)} הם יומן הקריאה.`;
+}
+let made = null;
+$('save').onclick = async () => { $('save').disabled = true; $('say').textContent = 'אוסף…'; try { made = await everything(); const a = document.createElement('a'), d = new Date(), two = n => String(n).padStart(2, '0'); a.href = URL.createObjectURL(new Blob([JSON.stringify(made)], { type: 'application/json' })); a.download = `ori-backup-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); $('say').textContent = 'הקובץ נשלח להורדות. עכשיו כדאי לבדוק אותו למטה.'; } catch { $('say').textContent = 'לא הצלחתי לאסוף הכול, ולכן לא נשמר קובץ.'; } $('save').disabled = false; };
+$('pick').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const x = JSON.parse(await f.text()), now = await everything(); if (x.app !== 'ori-backup') throw 0; const n = Object.keys(now.data).filter(k => x.data[k] !== now.data[k]).length, m = DBS.filter(([d]) => JSON.stringify(x.more[d]) !== JSON.stringify(now.more[d])).length;
+  $('same').textContent = n + m ? 'הקובץ תקין, אבל מאז נשמרו דברים חדשים או שונים. כדאי לשמור קובץ חדש.' : 'הקובץ תקין, והכול נמצא בו.'; } catch { $('same').textContent = 'זה לא קובץ גיבוי של אורי, או שהוא נפגם.'; } };
+if (!keys().length) $('say').textContent = 'אין כאן שום דבר של אורי. צריך לפתוח את העמוד בטאבלט שלו, באותו דפדפן.'; else $('save').disabled = false;
+show();
+}
+</script></body></html>
