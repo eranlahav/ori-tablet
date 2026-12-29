@@ -23,7 +23,7 @@ dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0}dt,dd{margin:0;pad
 </main><script>
 {
 'use strict';
-const $ = id => document.getElementById(id), FULL = 5200000, DBS = [['ori-cue-sounds', 's'], ['ori-cue-images', 'i']];
+const $ = id => document.getElementById(id), FULL = 5200000, DBS = [['ori-cue-sounds', 's'], ['ori-cue-images', 'i'], ['ori-log', 's']];
 const json = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const keys = () => Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i)).filter(k => k.startsWith('ori.')).sort();
 const num = n => Number(n || 0).toLocaleString('he');
@@ -48,7 +48,7 @@ function show() {
 }
 let made = null;
 $('save').onclick = async () => { $('save').disabled = true; $('say').textContent = 'אוסף…'; try { made = await everything(); const a = document.createElement('a'), d = new Date(), two = n => String(n).padStart(2, '0'); a.href = URL.createObjectURL(new Blob([JSON.stringify(made)], { type: 'application/json' })); a.download = `ori-backup-${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); $('say').textContent = 'הקובץ נשלח להורדות. עכשיו כדאי לבדוק אותו למטה.'; } catch { $('say').textContent = 'לא הצלחתי לאסוף הכול, ולכן לא נשמר קובץ.'; } $('save').disabled = false; };
-$('pick').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const x = JSON.parse(await f.text()), now = await everything(); if (x.app !== 'ori-backup') throw 0; const n = Object.keys(now.data).filter(k => x.data[k] !== now.data[k]).length, m = DBS.filter(([d]) => JSON.stringify(x.more[d]) !== JSON.stringify(now.more[d])).length;
+$('pick').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const x = JSON.parse(await f.text()), now = await everything(); if (x.app !== 'ori-backup') throw 0; const n = Object.keys(now.data).filter(k => x.data[k] !== now.data[k]).length, m = DBS.filter(([d]) => JSON.stringify(x.more[d] || []) !== JSON.stringify(now.more[d])).length;
   $('same').textContent = n + m ? 'הקובץ תקין, אבל מאז נשמרו דברים חדשים או שונים. כדאי לשמור קובץ חדש.' : 'הקובץ תקין, והכול נמצא בו.'; } catch { $('same').textContent = 'זה לא קובץ גיבוי של אורי, או שהוא נפגם.'; } };
 if (!keys().length) $('say').textContent = 'אין כאן שום דבר של אורי. צריך לפתוח את העמוד בטאבלט שלו, באותו דפדפן.'; else $('save').disabled = false;
 show();
