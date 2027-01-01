@@ -1765,12 +1765,34 @@ async function moveLogNow(force){
   return true;
 }
 /* a save that did not fit: make room and try again; if it still does not fit, say so on the screen until it does */
-function retrySaves(){ UNSAVED.forEach((raw,k)=>{ try{ localStorage.setItem(k,raw); UNSAVED.delete(k); }catch(e){} }); if(LOG_DEBT.size) saveLog(); return !UNSAVED.size && !LOG_DEBT.size; }
+function retrySaves(){ UNSAVED.forEach((raw,k)=>{ if(JOINED[k]) return void JOINED[k](); try{ localStorage.setItem(k,raw); UNSAVED.delete(k); }catch(e){} }); if(LOG_DEBT.size) saveLog(); return !UNSAVED.size && !LOG_DEBT.size; }
 function saveFailed(){
   if(rescue) return; clearTimeout(rescueNext); rescue=setTimeout(async ()=>{ let ok=false;
     try{ ok=retrySaves(); if(!ok && now()-rescueAt>30000){ rescueAt=now(); await moveLog(true); ok=retrySaves(); } }catch(e){}
     rescue=0; $("saveNote").hidden=ok; if(!ok) rescueNext=setTimeout(saveFailed, 10000); }, 0);
 }
+
+/* ---------- two windows on one tablet (2027-01-01) ----------
+   A window that was left open holds the progress of the moment it was opened. Its next star used to be written over everything that was done since in a newer window.
+   Now every write first looks whether somebody else wrote since this window last read or wrote. If so the two are joined: what was added here is added to what is there.
+   Each write of progress carries a number, "ver", higher than the one it came after. The letters have none: there every entry is a letter that is counted. */
+const SEEN_RAW = {}, JOINED = {};
+/* base: what both started from. sum: a number is a count, so both additions stay. Without it a number is a mark, and the higher one stays */
+function joinTwo(base, mine, theirs, sum, deep){
+  const obj = x => !!x && typeof x==="object" && !Array.isArray(x), num = x => x==null ? 0 : x;
+  if([mine,theirs].every(x=>x==null || typeof x==="number") && (base==null || typeof base==="number")) return sum ? Math.max(0, num(theirs)+num(mine)-num(base)) : mine==null ? (theirs===base ? undefined : theirs) : theirs==null ? (mine===base ? undefined : mine) : Math.max(mine,theirs);
+  if(obj(mine) && obj(theirs)){ const out={}, b=obj(base)?base:{}; new Set([...Object.keys(theirs),...Object.keys(mine)]).forEach(k=>{ const v=joinTwo(b[k], mine[k], theirs[k], sum && (deep || typeof (mine[k]??theirs[k])==="number"), deep); if(v!==undefined && !(v===0 && mine[k]==null && theirs[k]==null)) out[k]=v; }); return out; }
+  const was=JSON.stringify(base); return JSON.stringify(theirs)===was ? mine : JSON.stringify(mine)===was ? theirs : mine==null ? theirs : mine;
+}
+/* k: the key. get/put: the value this window holds. counts: every number in it is a count (not only the ones at the top). stamp: it carries "ver" */
+function together(k, get, put, counts, stamp){
+  try{ SEEN_RAW[k]=localStorage.getItem(k); }catch(e){}
+  return JOINED[k] = ()=>{
+    try{ const raw=localStorage.getItem(k); if(raw!=null && raw!==SEEN_RAW[k]){ const there=JSON.parse(raw); if(there && typeof there==="object"){ const ver=Math.max(there.ver||0, get().ver||0); put(joinTwo(JSON.parse(SEEN_RAW[k]||"{}"), get(), there, true, counts)); if(stamp) get().ver=ver; SEEN_RAW[k]=raw; } } }catch(e){} /* unreadable there: this window's own is written, as always */
+    if(stamp) get().ver=(get().ver||0)+1;
+    const ok=store.set(k, get()); if(ok) SEEN_RAW[k]=JSON.stringify(get()); return ok; };
+}
+const saveReads = together("ori.t3.letterReads", ()=>reads, v=>{ reads=v; }, true, false);
 
 /* ---------- painting ---------- */
 const curPage = () => PAGES[S.page];
@@ -1845,7 +1867,7 @@ function wordDone(){ PROG.words++; PROG.seen[wordKey(curWord()[0])]=1; saveProg(
   }
   nextWord();
 }
-function countReads(units){ units.forEach(u=>cueItems(u).forEach(it=>{ if(it.type==="letter") reads[it.letter]=(reads[it.letter]||0)+1; })); store.set("ori.t3.letterReads",reads); }
+function countReads(units){ units.forEach(u=>cueItems(u).forEach(it=>{ if(it.type==="letter") reads[it.letter]=(reads[it.letter]||0)+1; })); saveReads(); }
 function onOk(){
   if(!S || $("flash").classList.contains("on") || tooSoon(STEP_GUARD_MS)) return; PROG.stars++; saveProg();
   S.stats.correct++; log("mark",{outcome:"correct", ms_on_step:now()-S.t0}); reward();
@@ -1919,7 +1941,7 @@ const bookDone = () => doneOf(BOOK);
 const wordKey = w => strip(w).replace(/[?]/g,"");
 const ALL_WORDS = [...new Set(STORIES.flatMap(b=>b.pages.flatMap(p=>p.words.map(w=>wordKey(w[0])))))];
 const TOTAL_PAGES = STORIES.reduce((a,b)=>a+b.pages.length,0);
-function saveProg(){ store.set("ori.t3.progress", PROG); }
+const saveProg = together("ori.t3.progress", ()=>PROG, v=>{ PROG=v; }, false, true);
 /* items owned = sum over every finished page that gives one (nothing extra is stored) */
 function inventory(){ const inv={}; STORIES.forEach((b,i)=>{ const D=doneOf(i); b.pages.forEach((p,j)=>{ const pi=pageItem(p); if(pi && D[j+1]) inv[pi.id]=(inv[pi.id]||0)+pi.n; }); }); return inv; }
 function itemToast(pi){ const it=ITEM[pi.id]; if(!it) return; const t=$("itemToast");
@@ -2272,7 +2294,7 @@ document.querySelectorAll("[data-set]").forEach(g=>g.addEventListener("click",e=
 $("gear").onclick=openP; $("recBadge").onclick=openP; $("closeP").onclick=closeP;
 $("veil").onclick=e=>{ if(e.target===$("veil")) closeP(); };
 $("scale").oninput=e=>{ settings.scale=+e.target.value; saveSettings(); };
-$("resetFade").onclick=()=>{ reads={}; store.set("ori.t3.letterReads",reads); $("resetFade").textContent="אופס ✓"; };
+$("resetFade").onclick=()=>{ reads={}; saveReads(); $("resetFade").textContent="אופס ✓"; };
 $("pRecStart").onclick=startRec; $("pRecStop").onclick=stopRec; $("pPreview").onchange=attachPreview;
 $("savedList").onclick=e=>{ const s=e.target.dataset.save, sl=e.target.dataset.savelog, sh=e.target.dataset.share; if(s!=null){ const r=REC.saved[+s]; download(r.blob,r.name);} if(sl!=null){ const r=REC.saved[+sl]; download(r.logBlob,r.logName);} if(sh!=null){ const r=REC.saved[+sh]; const f=new File([r.blob],r.name,{type:r.blob.type}); if(navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(()=>{}); } };
 $("prevPage").onclick=()=>{ $("veil").hidden=true; if(S){ $("end").hidden=true; $("app").hidden=false; gotoPage(S.page-1);} };
@@ -2475,7 +2497,7 @@ function gStars(box){ if(matchMedia("(prefers-reduced-motion: reduce)").matches)
     s.innerHTML='<svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z" fill="#F2A541" stroke="#C97A12" stroke-width="1"/></svg>';
     box.appendChild(s); setTimeout(()=>s.remove(),1000); } }
 const PRAISE = ["יָפֶה!","מְצֻיָּן!","כָּל הַכָּבוֹד!","נָכוֹן!"];
-function saveGW(){ store.set("ori.games.wordpick", GW); }
+const saveGW = together("ori.games.wordpick", ()=>GW, v=>{ GW=v; }, true, true);
 $("gFrames").addEventListener("click",e=>{ const f=e.target.closest(".gframe"); if(!f || !GR || GR.busy || f.classList.contains("out")) return;
   const id=f.dataset.id, t=GR.targets[GR.i], r=GW.words[t]||(GW.words[t]={ok:0,miss:0});
   if(id!==t){ GR.tries++; if(GR.tries===1){ r.miss++; saveGW(); }
@@ -2528,7 +2550,7 @@ const PAIRS_LEVELS = [4,6,12,20], PAIRS_BOARDS = {4:3, 6:2, 12:1, 20:1};
 let PAIRS_SAVE = store.get("ori.games.pairs", {rounds:{}, words:{}});
 if(!PAIRS_SAVE.rounds) PAIRS_SAVE.rounds={}; if(!PAIRS_SAVE.words) PAIRS_SAVE.words={};
 let pairsSet = null, pairsGame = null; /* pairsGame: {cards, boards, b, words:[entries], board:[entries], left, sel, busy, found:[entries]} */
-function pairsSave(){ store.set("ori.games.pairs", PAIRS_SAVE); }
+const pairsSave = together("ori.games.pairs", ()=>PAIRS_SAVE, v=>{ PAIRS_SAVE=v; }, true, true);
 function pairsWords(setId){
   if(setId==="mine") return gPool().map(i=>({...PAIRS_I(i.id), w:i.name, id:i.id}));
   const v=PAIRS_VOWELS.find(x=>x.id===setId); return v ? v.words.map(([w,kind,id])=>({...(kind==="i"?PAIRS_I(id):PAIRS_C(id)), w, id})) : []; }
